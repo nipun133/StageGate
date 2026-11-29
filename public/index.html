@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795956179813"></script>
+  <script src="topics-data.js?v=1795957112070"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1662,7 +1662,7 @@
         const pre = el.parentElement;
         if (!pre.classList.contains('example-output-code') && !pre.querySelector('.copy-code-btn')) {
           const copyBtn = document.createElement('button');
-          copyBtn.className = 'copy-code-btn absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[10px] text-zinc-300 font-mono transition';
+          copyBtn.className = 'copy-code-btn select-none absolute top-1.5 right-1.5 px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[10px] text-zinc-300 font-mono transition';
           copyBtn.textContent = 'Copy';
           copyBtn.onclick = () => {
             navigator.clipboard.writeText(el.innerText);
