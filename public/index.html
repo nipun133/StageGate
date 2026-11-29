@@ -572,19 +572,19 @@
 <body class="bg-black text-white font-sans antialiased selection:bg-white selection:text-black w-full overflow-x-hidden">
 
   <!-- Mobile-Optimized Pure Black Header -->
-  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-800 px-3.5 sm:px-6 py-2.5 w-full">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+  <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-800 px-2.5 sm:px-6 py-2.5 w-full">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
       
-      <!-- Left: Menu & Brand (No truncation on mobile) -->
-      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+      <!-- Left: Menu & Brand -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
         <button id="mobileMenuBtn" aria-label="Open Menu" class="lg:hidden p-1.5 rounded-lg bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800 shrink-0 cursor-pointer">
           <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </button>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-sm border border-amber-500/20 flex items-center justify-center shrink-0">⚡</div>
-          <span class="text-sm font-bold text-white tracking-tight whitespace-nowrap">Stage Gate</span>
-          <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800 font-mono">SQL &amp; PL/SQL</span>
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-xs sm:text-sm border border-amber-500/20 flex items-center justify-center shrink-0">⚡</div>
+          <span class="text-xs sm:text-sm font-bold text-white tracking-tight whitespace-nowrap truncate">Stage Gate</span>
+          <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800 font-mono shrink-0">SQL &amp; PL/SQL</span>
         </div>
       </div>
 
@@ -593,7 +593,7 @@
         <!-- Live Cloud Sync Status Indicator -->
         <div id="cloudSyncIndicator" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all duration-300 shrink-0"></div>
 
-        <button id="headerSqlRevisionBtn" type="button" title="Open SQL Revision" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+        <button id="headerSqlRevisionBtn" type="button" title="Open SQL Revision" class="flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
           </svg>
@@ -601,7 +601,7 @@
           <span id="headerSqlRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
         </button>
 
-        <button id="headerPlsqlRevisionBtn" type="button" title="Open PL/SQL Revision" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+        <button id="headerPlsqlRevisionBtn" type="button" title="Open PL/SQL Revision" class="flex items-center gap-1 sm:gap-1.5 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
           </svg>
@@ -711,7 +711,7 @@
             </div>
             <div class="truncate">
               <div id="sidebarPracticalsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
-                <span>Practical Questions</span>
+                <span>SQL Practical Questions</span>
                 <span id="sidebarPracticalsDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-400"></span>
               </div>
             </div>
@@ -1436,7 +1436,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795933551728"></script>
+  <script src="topics-data.js?v=1795934028943"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
