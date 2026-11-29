@@ -589,28 +589,30 @@
       </div>
 
       <!-- Right: Uniform Neutral Pills + Search + Auth (Desktop) -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <!-- Live Cloud Sync Status Indicator -->
         <div id="cloudSyncIndicator" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all duration-300 shrink-0"></div>
 
-        <button id="headerPracticalsBtn" type="button" title="Open 41 Practical Questions" class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+        <button id="headerPracticalsBtn" type="button" title="Open 41 Practical Questions" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"/>
             <polyline points="8 6 2 12 8 18"/>
           </svg>
-          <span class="hidden sm:inline">Practicals</span>
+          <span class="hidden xl:inline">Practicals</span>
           <span id="headerPracticalsBadge" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">41</span>
         </button>
 
-        <button id="headerHardRevisionBtn" type="button" title="Open Revision Sheet" class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
-          </svg>
-          <span class="hidden sm:inline">Revision</span>
-          <span id="headerRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
+        <button id="headerSqlRevisionBtn" type="button" title="Open SQL Revision" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
+          <span class="font-mono text-[10px] sm:text-[11px] tracking-tight">SQL</span>
+          <span id="headerSqlRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
         </button>
 
-        <div class="relative hidden sm:block w-40 md:w-52">
+        <button id="headerPlsqlRevisionBtn" type="button" title="Open PL/SQL Revision" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
+          <span class="font-mono text-[10px] sm:text-[11px] tracking-tight">PL</span>
+          <span id="headerPlsqlRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
+        </button>
+
+        <div class="relative hidden sm:block w-36 md:w-48">
           <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
           <input 
             id="searchInput" 
@@ -666,26 +668,43 @@
         </button>
       </div>
 
-      <!-- Pinned Views: Revision Sheet & Practical Questions (Uniform neutral until active) -->
-      <div class="px-3 pt-3 pb-2.5 border-b border-zinc-800 space-y-2">
-        <button id="sidebarHardRevisionBtn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+      <!-- Pinned Views: SQL Revision, PL/SQL Revision & Practical Questions (All uniform neutral until active) -->
+      <div class="px-3 pt-3 pb-2.5 border-b border-zinc-800 space-y-1.5">
+        <button id="sidebarSqlRevisionBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div id="sidebarRevisionIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+            <div id="sidebarSqlRevisionIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
               </svg>
             </div>
             <div class="truncate">
-              <div id="sidebarRevisionTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
-                <span>Revision Sheet</span>
-                <span id="sidebarRevisionDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <div id="sidebarSqlRevisionTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>SQL Revision</span>
+                <span id="sidebarSqlRevisionDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               </div>
             </div>
           </div>
-          <span id="sidebarRevisionCount" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">0</span>
+          <span id="sidebarSqlRevisionCount" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">0</span>
         </button>
 
-        <button id="sidebarPracticalsBtn" type="button" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+        <button id="sidebarPlsqlRevisionBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarPlsqlRevisionIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarPlsqlRevisionTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>PL/SQL Revision</span>
+                <span id="sidebarPlsqlRevisionDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarPlsqlRevisionCount" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">0</span>
+        </button>
+
+        <button id="sidebarPracticalsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarPracticalsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1420,7 +1439,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795932778693"></script>
+  <script src="topics-data.js?v=1795933219798"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1493,13 +1512,13 @@
 
       if (sidebarPracticals) {
         if (window.isPracticalsActive) {
-          sidebarPracticals.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-amber-950/60 via-zinc-900 to-zinc-900 border border-amber-500/60 text-white shadow-lg shadow-amber-950/40 cursor-pointer";
+          sidebarPracticals.className = "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-amber-950/60 via-zinc-900 to-zinc-900 border border-amber-500/60 text-white shadow-lg shadow-amber-950/40 cursor-pointer";
           if (sidebarPracticalsIconBox) sidebarPracticalsIconBox.className = "w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/40";
           if (sidebarPracticalsTitle) sidebarPracticalsTitle.className = "font-bold text-white text-xs tracking-tight flex items-center gap-1.5";
           if (sidebarPracticalsDot) sidebarPracticalsDot.classList.remove('hidden');
           if (sidebarPracticalsBadge) sidebarPracticalsBadge.className = "px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-mono font-bold shrink-0";
         } else {
-          sidebarPracticals.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer";
+          sidebarPracticals.className = "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer";
           if (sidebarPracticalsIconBox) sidebarPracticalsIconBox.className = "w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700";
           if (sidebarPracticalsTitle) sidebarPracticalsTitle.className = "font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5";
           if (sidebarPracticalsDot) sidebarPracticalsDot.classList.add('hidden');
@@ -1511,45 +1530,80 @@
       const headerPracticalsBadge = document.getElementById('headerPracticalsBadge');
       if (headerPracticals) {
         if (window.isPracticalsActive) {
-          headerPracticals.className = "flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400 text-amber-300 text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm";
+          headerPracticals.className = "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400 text-amber-300 text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm";
           if (headerPracticalsBadge) headerPracticalsBadge.className = "font-mono text-[10px] font-bold bg-amber-500/30 text-amber-200 px-1.5 py-0.2 rounded-full border border-amber-500/40";
         } else {
-          headerPracticals.className = "flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0";
+          headerPracticals.className = "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0";
           if (headerPracticalsBadge) headerPracticalsBadge.className = "font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700";
         }
       }
 
-      // Update Revision Sheet button state (uniformly neutral by default, emerald only when active)
-      const sidebarHardRev = document.getElementById('sidebarHardRevisionBtn');
-      const sidebarRevIconBox = document.getElementById('sidebarRevisionIconBox');
-      const sidebarRevTitle = document.getElementById('sidebarRevisionTitle');
-      const sidebarRevDot = document.getElementById('sidebarRevisionDot');
-      const sidebarRevBadge = document.getElementById('sidebarRevisionCount');
-      if (sidebarHardRev) {
-        if (window.isHardRevisionActive) {
-          sidebarHardRev.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-emerald-950/60 via-zinc-900 to-zinc-900 border border-emerald-500/60 text-white shadow-lg shadow-emerald-950/40 cursor-pointer";
-          if (sidebarRevIconBox) sidebarRevIconBox.className = "w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/40";
-          if (sidebarRevTitle) sidebarRevTitle.className = "font-bold text-white text-xs tracking-tight flex items-center gap-1.5";
-          if (sidebarRevDot) sidebarRevDot.classList.remove('hidden');
-          if (sidebarRevBadge) sidebarRevBadge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold shrink-0";
+      const isSqlRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'SQL');
+      const isPlsqlRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'PLSQL');
+
+      function applySidebarBtnState(btn, iconBox, titleEl, dotEl, badgeEl, active, color) {
+        if (!btn) return;
+        if (active) {
+          btn.className = color === 'sky'
+            ? "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-sky-950/60 via-zinc-900 to-zinc-900 border border-sky-500/60 text-white shadow-lg shadow-sky-950/40 cursor-pointer"
+            : "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-emerald-950/60 via-zinc-900 to-zinc-900 border border-emerald-500/60 text-white shadow-lg shadow-emerald-950/40 cursor-pointer";
+          if (iconBox) iconBox.className = color === 'sky'
+            ? "w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 border border-sky-500/40"
+            : "w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/40";
+          if (titleEl) titleEl.className = "font-bold text-white text-xs tracking-tight flex items-center gap-1.5";
+          if (dotEl) dotEl.classList.remove('hidden');
+          if (badgeEl) badgeEl.className = color === 'sky'
+            ? "px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[10px] font-mono font-bold shrink-0"
+            : "px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold shrink-0";
         } else {
-          sidebarHardRev.className = "w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer";
-          if (sidebarRevIconBox) sidebarRevIconBox.className = "w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700";
-          if (sidebarRevTitle) sidebarRevTitle.className = "font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5";
-          if (sidebarRevDot) sidebarRevDot.classList.add('hidden');
-          if (sidebarRevBadge) sidebarRevBadge.className = "px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0";
+          btn.className = "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer";
+          if (iconBox) iconBox.className = "w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700";
+          if (titleEl) titleEl.className = "font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5";
+          if (dotEl) dotEl.classList.add('hidden');
+          if (badgeEl) badgeEl.className = "px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0";
         }
       }
 
-      const headerRevision = document.getElementById('headerHardRevisionBtn');
-      const headerRevisionBadge = document.getElementById('headerRevisionCount');
-      if (headerRevision) {
-        if (window.isHardRevisionActive) {
-          headerRevision.className = "flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400 text-emerald-300 text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm";
-          if (headerRevisionBadge) headerRevisionBadge.className = "font-mono text-[10px] font-bold bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded-full border border-emerald-500/40";
-        } else {
-          headerRevision.className = "flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0";
-          if (headerRevisionBadge) headerRevisionBadge.className = "font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700";
+      applySidebarBtnState(
+        document.getElementById('sidebarSqlRevisionBtn'),
+        document.getElementById('sidebarSqlRevisionIconBox'),
+        document.getElementById('sidebarSqlRevisionTitle'),
+        document.getElementById('sidebarSqlRevisionDot'),
+        document.getElementById('sidebarSqlRevisionCount'),
+        isSqlRevActive, 'emerald'
+      );
+      applySidebarBtnState(
+        document.getElementById('sidebarPlsqlRevisionBtn'),
+        document.getElementById('sidebarPlsqlRevisionIconBox'),
+        document.getElementById('sidebarPlsqlRevisionTitle'),
+        document.getElementById('sidebarPlsqlRevisionDot'),
+        document.getElementById('sidebarPlsqlRevisionCount'),
+        isPlsqlRevActive, 'sky'
+      );
+
+      const hSqlRev = document.getElementById('headerSqlRevisionBtn');
+      const hSqlRevBadge = document.getElementById('headerSqlRevisionCount');
+      if (hSqlRev) {
+        hSqlRev.className = isSqlRevActive
+          ? "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400 text-emerald-300 text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
+          : "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0";
+        if (hSqlRevBadge) {
+          hSqlRevBadge.className = isSqlRevActive
+            ? "font-mono text-[10px] font-bold bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded-full border border-emerald-500/40"
+            : "font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700";
+        }
+      }
+
+      const hPlsqlRev = document.getElementById('headerPlsqlRevisionBtn');
+      const hPlsqlRevBadge = document.getElementById('headerPlsqlRevisionCount');
+      if (hPlsqlRev) {
+        hPlsqlRev.className = isPlsqlRevActive
+          ? "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400 text-sky-300 text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
+          : "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0";
+        if (hPlsqlRevBadge) {
+          hPlsqlRevBadge.className = isPlsqlRevActive
+            ? "font-mono text-[10px] font-bold bg-sky-500/30 text-sky-200 px-1.5 py-0.2 rounded-full border border-sky-500/40"
+            : "font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700";
         }
       }
 
@@ -1939,11 +1993,13 @@
     copyAllBtn.onclick = () => {
       if (window.isHardRevisionActive) {
         const data = getAllHighlightsData();
-        if (data.totalCount === 0) {
+        const revTrack = window.activeRevisionView || 'SQL';
+        const trackTopics = data.topics.filter(t => t.track === revTrack);
+        if (trackTopics.length === 0) {
           return;
         }
-        let text = '# Stage Gate - Revision Sheet\n\n';
-        data.topics.forEach(t => {
+        let text = `# Stage Gate - ${revTrack === 'PLSQL' ? 'PL/SQL' : 'SQL'} Revision Sheet\n\n`;
+        trackTopics.forEach(t => {
           text += `## ${t.topicTitle}\n\n`;
           t.concepts.forEach(c => {
             text += `### ${c.conceptTitle}\n`;
@@ -3352,15 +3408,21 @@
         }
       });
 
-      return { topics: result, totalCount: totalCount };
+      const sqlCount = result.filter(t => t.track === 'SQL').reduce((sum, t) => sum + t.concepts.length, 0);
+      const plsqlCount = result.filter(t => t.track === 'PLSQL').reduce((sum, t) => sum + t.concepts.length, 0);
+      return { topics: result, totalCount: totalCount, sqlCount: sqlCount, plsqlCount: plsqlCount };
     }
 
     window.updateHardRevisionBadges = function() {
       const data = getAllHighlightsData();
-      const headerCount = document.getElementById('headerRevisionCount');
-      const sidebarCount = document.getElementById('sidebarRevisionCount');
-      if (headerCount) headerCount.textContent = data.totalCount;
-      if (sidebarCount) sidebarCount.textContent = data.totalCount;
+      const hSql = document.getElementById('headerSqlRevisionCount');
+      const sSql = document.getElementById('sidebarSqlRevisionCount');
+      const hPlsql = document.getElementById('headerPlsqlRevisionCount');
+      const sPlsql = document.getElementById('sidebarPlsqlRevisionCount');
+      if (hSql) hSql.textContent = data.sqlCount;
+      if (sSql) sSql.textContent = data.sqlCount;
+      if (hPlsql) hPlsql.textContent = data.plsqlCount;
+      if (sPlsql) sPlsql.textContent = data.plsqlCount;
       return data;
     };
 
@@ -3415,6 +3477,7 @@
       const jump = window.lastRevisionJump;
       hideRevisionReturnButton();
       if (jump) {
+        if (jump.revTrack) window.activeRevisionView = jump.revTrack;
         loadHardRevision(false, jump.cardId, jump.scrollY);
         window.lastRevisionJump = null;
       } else {
@@ -3568,7 +3631,7 @@
           }
         }
 
-        // If no cards left across the entire sheet, render the empty state without scrolling to top
+        // If no cards left on current revision sheet, render empty state without scrolling to top
         const remainingCards = contentContainer.querySelectorAll('.snippet-card');
         if (remainingCards.length === 0) {
           loadHardRevision(false);
@@ -3787,34 +3850,41 @@
       reader.readAsText(file);
     };
 
-    window.activeRevisionTrack = 'ALL';
-    window.setRevisionTrack = function(tr) {
-      window.activeRevisionTrack = tr;
-      window.loadHardRevision(false);
+    window.activeRevisionView = 'SQL';
+    window.loadRevisionSheet = function(track, shouldScroll = true, targetCardId = null, fallbackScrollY = null) {
+      if (track === 'SQL' || track === 'PLSQL') {
+        window.activeRevisionView = track;
+      }
+      window.loadHardRevision(shouldScroll, targetCardId, fallbackScrollY);
     };
 
     window.loadHardRevision = function(shouldScroll = true, targetCardId = null, fallbackScrollY = null) {
+      const revTrack = (window.activeRevisionView === 'PLSQL') ? 'PLSQL' : 'SQL';
+      window.activeRevisionView = revTrack;
       window.isHardRevisionActive = true;
       window.isPracticalsActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
+      const hashName = revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision';
       try {
-        localStorage.setItem('stage_gate_active_view', 'hard-revision');
+        localStorage.setItem('stage_gate_active_view', hashName);
         if (history.replaceState) {
-          history.replaceState(null, '', '#revision');
+          history.replaceState(null, '', '#' + hashName);
         } else {
-          location.hash = 'revision';
+          location.hash = hashName;
         }
       } catch (e) {}
       const data = getAllHighlightsData();
-      const sqlTopicCount = data.topics.filter(t => t.track === 'SQL').reduce((sum, t) => sum + t.concepts.length, 0);
-      const plsqlTopicCount = data.topics.filter(t => t.track === 'PLSQL').reduce((sum, t) => sum + t.concepts.length, 0);
       const firstPlsqlIdx = topics.findIndex(t => t.track === 'PLSQL');
+      const isPlsqlView = revTrack === 'PLSQL';
+      const filteredRevTopics = data.topics.filter(t => t.track === revTrack);
 
       topicBadge.classList.remove('hidden');
-      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
-      topicBadge.textContent = 'SQL & PL/SQL BOOKMARKS';
-      currentTopicTitle.textContent = 'Revision Sheet';
+      topicBadge.className = isPlsqlView
+        ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-400'
+        : 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
+      topicBadge.textContent = isPlsqlView ? 'PL/SQL BOOKMARKS' : 'SQL BOOKMARKS';
+      currentTopicTitle.textContent = isPlsqlView ? 'PL/SQL Revision' : 'SQL Revision';
       if (downloadRevisionBtn) {
         downloadRevisionBtn.classList.remove('hidden');
         downloadRevisionBtn.classList.add('flex');
@@ -3824,26 +3894,27 @@
 
       renderNav(); // Updates active styles in sidebar
 
-      if (data.totalCount === 0) {
+      if (filteredRevTopics.length === 0) {
+        const emptyStartIdx = (isPlsqlView && firstPlsqlIdx !== -1) ? firstPlsqlIdx : 0;
+        const emptyBtnLabel = isPlsqlView ? 'Browse PL/SQL Topics →' : 'Browse SQL Topics →';
+        const emptyTitle = isPlsqlView ? 'Your PL/SQL Revision Sheet is Empty' : 'Your SQL Revision Sheet is Empty';
+        const iconAccent = isPlsqlView ? 'bg-sky-500/10 border-sky-500/20 text-sky-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400';
+        const btnAccent = isPlsqlView ? 'bg-sky-500 hover:bg-sky-400 text-black' : 'bg-emerald-500 hover:bg-emerald-400 text-black';
         contentContainer.innerHTML = `
           <div class="py-12 px-4 text-center rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col items-center justify-center my-6">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
+            <div class="w-14 h-14 rounded-2xl border flex items-center justify-center mb-4 ${iconAccent}">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
               </svg>
             </div>
-            <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Your Revision Sheet is Empty</h3>
+            <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">${emptyTitle}</h3>
             <p class="text-xs sm:text-sm text-zinc-400 max-w-md mt-2 leading-relaxed">
-              While reading any SQL or PL/SQL topic, select tricky traps, exceptions, or rules and click <span class="text-emerald-400 font-semibold">Highlight</span> to save them here for quick exam review.
+              While reading any ${isPlsqlView ? 'PL/SQL' : 'SQL'} topic, select tricky traps, exceptions, or rules and click <span class="text-emerald-400 font-semibold">Highlight</span> to save them here.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-              <button onclick="loadTopic(0)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold transition cursor-pointer">
-                Browse SQL Topics →
+              <button onclick="loadTopic(${emptyStartIdx})" class="px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${btnAccent}">
+                ${emptyBtnLabel}
               </button>
-              ${firstPlsqlIdx !== -1 ? `
-              <button onclick="loadTopic(${firstPlsqlIdx})" class="px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 text-xs font-semibold transition cursor-pointer">
-                Browse PL/SQL Topics →
-              </button>` : ''}
               ${window.isAdminAuthenticated ? `
               <label class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white border border-zinc-700 text-xs font-semibold transition cursor-pointer flex items-center gap-2" title="Restore highlights from a backup file">
                 <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -3855,46 +3926,18 @@
           </div>
         `;
       } else {
-        const revTrack = window.activeRevisionTrack || 'ALL';
-        const filteredRevTopics = revTrack === 'ALL'
-          ? data.topics
-          : data.topics.filter(t => t.track === revTrack);
-
-        const tabBtnClass = (active, accent) => active
-          ? (accent === 'sky'
-              ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-500/30 cursor-pointer transition'
-              : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 cursor-pointer transition')
-          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 cursor-pointer transition';
-
         let html = `
-          <div class="space-y-5 pt-1">
-            <div class="flex flex-wrap items-center gap-2 pb-1">
-              <button type="button" onclick="setRevisionTrack('ALL')" class="${tabBtnClass(revTrack === 'ALL', 'emerald')}">All (${data.totalCount})</button>
-              <button type="button" onclick="setRevisionTrack('SQL')" class="${tabBtnClass(revTrack === 'SQL', 'emerald')}">SQL (${sqlTopicCount})</button>
-              <button type="button" onclick="setRevisionTrack('PLSQL')" class="${tabBtnClass(revTrack === 'PLSQL', 'sky')}">PL/SQL (${plsqlTopicCount})</button>
-            </div>
+          <div class="space-y-6 pt-1">
         `;
-
-        if (filteredRevTopics.length === 0) {
-          html += `
-            <div class="py-10 px-4 text-center rounded-2xl bg-zinc-900/40 border border-zinc-800/80 text-xs sm:text-sm text-zinc-400">
-              No ${revTrack === 'PLSQL' ? 'PL/SQL' : 'SQL'} concepts highlighted yet. Open any ${revTrack === 'PLSQL' ? 'PL/SQL' : 'SQL'} topic and highlight traps to save them here.
-            </div>
-          `;
-        }
 
         filteredRevTopics.forEach(t => {
           const isPl = t.track === 'PLSQL';
           const dotColor = isPl ? 'bg-sky-400' : 'bg-emerald-400';
-          const trackBadge = isPl
-            ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20 text-[9px] font-mono shrink-0">PL/SQL</span>'
-            : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[9px] font-mono shrink-0">SQL</span>';
           html += `
             <div class="topic-card bg-zinc-950/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
               <div class="px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
-                  ${trackBadge}
                   <span class="text-xs font-bold text-white uppercase tracking-wider truncate">${escapeHtml(t.topicTitle)}</span>
                 </div>
                 <button onclick="loadTopic(${t.topicIndex})" class="shrink-0 text-[11px] font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 hover:underline cursor-pointer">
@@ -4004,7 +4047,8 @@
             scrollY: window.scrollY,
             cardId: cardId,
             topicIndex: topicIndex,
-            conceptNum: conceptNum
+            conceptNum: conceptNum,
+            revTrack: window.activeRevisionView || 'SQL'
           });
         });
       });
@@ -4053,30 +4097,26 @@
       }
     };
 
-    const headerHardRevisionBtn = document.getElementById('headerHardRevisionBtn');
-    const sidebarHardRevisionBtn = document.getElementById('sidebarHardRevisionBtn');
+    const headerSqlRevBtn = document.getElementById('headerSqlRevisionBtn');
+    const headerPlsqlRevBtn = document.getElementById('headerPlsqlRevisionBtn');
+    const sidebarSqlRevBtn = document.getElementById('sidebarSqlRevisionBtn');
+    const sidebarPlsqlRevBtn = document.getElementById('sidebarPlsqlRevisionBtn');
 
-    if (headerHardRevisionBtn) {
-      headerHardRevisionBtn.addEventListener('click', () => {
-        if (window.lastRevisionJump) {
-          returnToHardRevisionLocation();
-        } else {
-          loadHardRevision(true);
-        }
-      });
-    }
-    if (sidebarHardRevisionBtn) {
-      sidebarHardRevisionBtn.addEventListener('click', () => {
-        if (window.lastRevisionJump) {
-          returnToHardRevisionLocation();
-        } else {
-          loadHardRevision(true);
-        }
-        closeSidebar();
-      });
+    function openRevisionTrack(track) {
+      if (window.lastRevisionJump && window.lastRevisionJump.revTrack === track) {
+        returnToHardRevisionLocation();
+      } else {
+        window.lastRevisionJump = null;
+        loadRevisionSheet(track, true);
+      }
     }
 
-    // Restore active view (Topic or Hard Revision) across page reloads
+    if (headerSqlRevBtn) headerSqlRevBtn.addEventListener('click', () => openRevisionTrack('SQL'));
+    if (headerPlsqlRevBtn) headerPlsqlRevBtn.addEventListener('click', () => openRevisionTrack('PLSQL'));
+    if (sidebarSqlRevBtn) sidebarSqlRevBtn.addEventListener('click', () => { openRevisionTrack('SQL'); closeSidebar(); });
+    if (sidebarPlsqlRevBtn) sidebarPlsqlRevBtn.addEventListener('click', () => { openRevisionTrack('PLSQL'); closeSidebar(); });
+
+    // Restore active view (Topic, SQL/PLSQL Revision, or Practicals) across page reloads
     function restoreInitialView() {
       renderNav();
       updateHardRevisionBadges();
@@ -4084,8 +4124,11 @@
       const hash = (location.hash || '').replace(/^#/, '').trim();
       let restored = false;
 
-      if (hash === 'hard-revision' || hash === 'revision') {
-        loadHardRevision(true);
+      if (hash === 'sql-revision' || hash === 'hard-revision' || hash === 'revision') {
+        loadRevisionSheet('SQL', true);
+        restored = true;
+      } else if (hash === 'plsql-revision') {
+        loadRevisionSheet('PLSQL', true);
         restored = true;
       } else if (hash === 'practicals') {
         loadPracticalsView();
@@ -4100,8 +4143,11 @@
 
       if (!restored) {
         const savedView = localStorage.getItem('stage_gate_active_view');
-        if (savedView === 'hard-revision') {
-          loadHardRevision(true);
+        if (savedView === 'sql-revision' || savedView === 'hard-revision') {
+          loadRevisionSheet('SQL', true);
+          restored = true;
+        } else if (savedView === 'plsql-revision') {
+          loadRevisionSheet('PLSQL', true);
           restored = true;
         } else if (savedView === 'practicals') {
           loadPracticalsView();
@@ -4354,8 +4400,10 @@
 
     window.addEventListener('hashchange', () => {
       const hash = (location.hash || '').replace(/^#/, '').trim();
-      if (hash === 'hard-revision' || hash === 'revision') {
-        if (!window.isHardRevisionActive) loadHardRevision(true);
+      if (hash === 'sql-revision' || hash === 'hard-revision' || hash === 'revision') {
+        if (!window.isHardRevisionActive || window.activeRevisionView !== 'SQL') loadRevisionSheet('SQL', true);
+      } else if (hash === 'plsql-revision') {
+        if (!window.isHardRevisionActive || window.activeRevisionView !== 'PLSQL') loadRevisionSheet('PLSQL', true);
       } else if (hash === 'practicals') {
         if (!window.isPracticalsActive) loadPracticalsView();
       } else if (hash) {
