@@ -483,16 +483,16 @@
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
 
     ::selection {
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: rgba(56, 189, 248, 0.32) !important;
+      color: inherit;
     }
     ::-moz-selection {
-      background: #ffffff !important;
-      color: #000000 !important;
+      background: rgba(56, 189, 248, 0.32) !important;
+      color: inherit;
     }
   </style>
 </head>
-<body class="bg-black text-white font-sans antialiased selection:bg-white selection:text-black w-full overflow-x-hidden">
+<body class="bg-black text-white font-sans antialiased w-full overflow-x-hidden">
 
   <!-- Mobile-Optimized Pure Black Header -->
   <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-zinc-800 px-2.5 sm:px-6 py-2.5 w-full">
@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795941437800"></script>
+  <script src="topics-data.js?v=1795947106434"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
