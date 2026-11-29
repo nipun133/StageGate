@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Deloitte Stage Gate — SQL Master Notes</title>
-  <meta name="description" content="Comprehensive Oracle SQL Revision Notes for Deloitte Stage Gate Exam">
+  <title>Deloitte Stage Gate — SQL & PL/SQL Master Notes</title>
+  <meta name="description" content="Comprehensive Oracle SQL & PL/SQL Revision Notes for Deloitte Stage Gate Exam">
   
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%200%20100%20100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -584,7 +584,7 @@
         <div class="flex items-center gap-2 truncate">
           <div class="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 font-bold text-sm border border-amber-500/20 flex items-center justify-center shrink-0">⚡</div>
           <span class="text-sm font-bold text-white tracking-tight truncate">Stage Gate Notes</span>
-          <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Oracle SQL</span>
+          <span class="hidden md:inline-block text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">Oracle SQL & PL/SQL</span>
         </div>
       </div>
 
@@ -657,7 +657,7 @@
       class="fixed inset-y-0 left-0 z-50 w-72 lg:w-76 bg-black border-r border-zinc-800 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out flex flex-col pt-12 lg:pt-0"
     >
       <div class="lg:hidden flex justify-between items-center px-4 py-3 border-b border-zinc-800">
-        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">15 Topics</span>
+        <span id="mobileSidebarTopicCount" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">15 Topics</span>
         <button id="closeSidebarBtn" class="p-1 rounded-lg text-zinc-400 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -701,13 +701,21 @@
         </button>
       </div>
 
+      <!-- Track Switcher: SQL vs PL/SQL -->
+      <div class="px-3 pt-2.5 pb-1">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-900/90 border border-zinc-800">
+          <button id="trackSqlBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SQL</button>
+          <button id="trackPlsqlBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">PL/SQL</button>
+        </div>
+      </div>
+
       <div class="p-3 flex-1 overflow-y-auto space-y-1" id="topicsNav">
         <!-- Injected via JS -->
       </div>
 
       <div class="p-3 border-t border-zinc-800 text-[11px] text-zinc-500 flex items-center justify-between">
         <span>Oracle 19c/21c</span>
-        <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-emerald-400 font-mono">15 Topics</span>
+        <span id="sidebarTopicCountBadge" class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-emerald-400 font-mono">15 Topics</span>
       </div>
     </aside>
 
@@ -1395,9 +1403,10 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795856433439"></script>
+  <script src="topics-data.js?v=1795929092790"></script>
   <script>
     let currentTopicIndex = 0;
+    window.activeTrack = 'SQL';
     const topics = window.STAGE_GATE_DATA || [];
 
     const renderer = new marked.Renderer();
@@ -1435,6 +1444,34 @@
 
     function renderNav(filter = '') {
       topicsNav.innerHTML = '';
+
+      const sqlCount = topics.filter(t => (t.track || 'SQL') === 'SQL' && t.id !== 'general_knowledge').length;
+      const plsqlCount = topics.filter(t => t.track === 'PLSQL').length;
+
+      const trackSqlBtn = document.getElementById('trackSqlBtn');
+      const trackPlsqlBtn = document.getElementById('trackPlsqlBtn');
+      if (trackSqlBtn && trackPlsqlBtn) {
+        if (window.activeTrack === 'PLSQL') {
+          trackPlsqlBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sky-500/15 text-sky-400 border border-sky-500/30";
+          trackSqlBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent";
+        } else {
+          trackSqlBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
+          trackPlsqlBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent";
+        }
+      }
+
+      const mobCountEl = document.getElementById('mobileSidebarTopicCount');
+      const footCountEl = document.getElementById('sidebarTopicCountBadge');
+      const countText = window.activeTrack === 'PLSQL'
+        ? (plsqlCount + ' PL/SQL ' + (plsqlCount === 1 ? 'Topic' : 'Topics'))
+        : (sqlCount + ' SQL Topics');
+      if (mobCountEl) mobCountEl.textContent = countText;
+      if (footCountEl) {
+        footCountEl.textContent = countText;
+        footCountEl.className = window.activeTrack === 'PLSQL'
+          ? 'px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-sky-400 font-mono'
+          : 'px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-emerald-400 font-mono';
+      }
 
       // Update sidebar Practical Questions button active state
       const sidebarPracticals = document.getElementById('sidebarPracticalsBtn');
@@ -1482,25 +1519,38 @@
       }
 
       topics.forEach((topic, idx) => {
-        if (filter && !topic.title.toLowerCase().includes(filter.toLowerCase()) && !topic.content.toLowerCase().includes(filter.toLowerCase())) {
+        const topicTrack = topic.track || 'SQL';
+        if (filter) {
+          if (!topic.title.toLowerCase().includes(filter.toLowerCase()) && !topic.content.toLowerCase().includes(filter.toLowerCase())) {
+            return;
+          }
+        } else if (topicTrack !== window.activeTrack) {
           return;
         }
 
         const btn = document.createElement('button');
         const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && idx === currentTopicIndex;
+        const isPlsql = topicTrack === 'PLSQL';
+        const activeBorder = isPlsql ? 'border-sky-400' : 'border-emerald-400';
+        const activeText = isPlsql ? 'text-sky-400' : 'text-emerald-400';
+        const activeDot = isPlsql ? 'bg-sky-400' : 'bg-emerald-400';
         btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition flex items-center justify-between gap-2 ${
           isActive 
-            ? 'bg-zinc-900 text-white font-semibold border-l-2 border-emerald-400 pl-3' 
+            ? `bg-zinc-900 text-white font-semibold border-l-2 ${activeBorder} pl-3` 
             : 'text-zinc-400 hover:text-white hover:bg-zinc-900 border-l-2 border-transparent'
         }`;
 
         const iconName = topic.id === 'general_knowledge' ? 'brain' : 'book-open';
+        const searchTrackTag = (filter && isPlsql) ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20 text-[9px] font-mono shrink-0">PL/SQL</span>' : '';
         btn.innerHTML = `
           <div class="flex items-center gap-2 truncate">
-            <i data-lucide="${iconName}" class="w-3.5 h-3.5 flex-shrink-0 ${isActive ? 'text-emerald-400' : 'text-zinc-500'}"></i>
+            <i data-lucide="${iconName}" class="w-3.5 h-3.5 flex-shrink-0 ${isActive ? activeText : 'text-zinc-500'}"></i>
             <span class="truncate">${topic.title}</span>
           </div>
-          ${isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${searchTrackTag}
+            ${isActive ? `<span class="w-1.5 h-1.5 rounded-full ${activeDot} shrink-0"></span>` : ''}
+          </div>
         `;
 
         btn.onclick = () => {
@@ -1691,6 +1741,7 @@
       }
       currentTopicIndex = index;
       const topic = topics[index];
+      window.activeTrack = topic.track || 'SQL';
 
       // Persist active topic view across page reloads
       try {
@@ -1704,10 +1755,20 @@
 
       currentTopicTitle.textContent = topic.title;
       topicBadge.classList.remove('hidden');
-      if (topic.id === 'general_knowledge') {
-        topicBadge.textContent = 'ENGINE ESSENTIALS';
+      if (topic.track === 'PLSQL') {
+        const plsqlList = topics.filter(t => t.track === 'PLSQL');
+        const plsqlPos = plsqlList.indexOf(topic) + 1;
+        topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-400';
+        topicBadge.textContent = `PL/SQL • TOPIC ${plsqlPos} OF ${plsqlList.length}`;
       } else {
-        topicBadge.textContent = `TOPIC ${index} OF 15`;
+        topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
+        if (topic.id === 'general_knowledge') {
+          topicBadge.textContent = 'ENGINE ESSENTIALS';
+        } else {
+          const sqlList = topics.filter(t => (t.track || 'SQL') === 'SQL' && t.id !== 'general_knowledge');
+          const sqlPos = sqlList.indexOf(topic) + 1;
+          topicBadge.textContent = `TOPIC ${sqlPos} OF ${sqlList.length}`;
+        }
       }
       if (downloadRevisionBtn) {
         downloadRevisionBtn.classList.add('hidden');
@@ -1772,17 +1833,23 @@
         if (footerRetBtn) {
           footerRetBtn.onclick = () => returnToHardRevisionLocation();
         }
+        const trackIndices = topics
+          .map((t, i) => ((t.track || 'SQL') === (topic.track || 'SQL') ? i : -1))
+          .filter(i => i !== -1);
+        const posInTrack = trackIndices.indexOf(index);
+        const prevTrackIdx = posInTrack > 0 ? trackIndices[posInTrack - 1] : -1;
+        const nextTrackIdx = (posInTrack !== -1 && posInTrack < trackIndices.length - 1) ? trackIndices[posInTrack + 1] : -1;
         const pBtn = document.getElementById('prevBtn');
         const nBtn = document.getElementById('nextBtn');
         if (pBtn) {
-          pBtn.disabled = index === 0;
-          pBtn.style.opacity = index === 0 ? '0.35' : '1';
-          pBtn.onclick = () => loadTopic(currentTopicIndex - 1);
+          pBtn.disabled = prevTrackIdx === -1;
+          pBtn.style.opacity = prevTrackIdx === -1 ? '0.35' : '1';
+          pBtn.onclick = () => { if (prevTrackIdx !== -1) loadTopic(prevTrackIdx); };
         }
         if (nBtn) {
-          nBtn.disabled = index === topics.length - 1;
-          nBtn.style.opacity = index === topics.length - 1 ? '0.35' : '1';
-          nBtn.onclick = () => loadTopic(currentTopicIndex + 1);
+          nBtn.disabled = nextTrackIdx === -1;
+          nBtn.style.opacity = nextTrackIdx === -1 ? '0.35' : '1';
+          nBtn.onclick = () => { if (nextTrackIdx !== -1) loadTopic(nextTrackIdx); };
         }
       }
 
@@ -1801,6 +1868,21 @@
       sidebar.classList.add('-translate-x-full');
       sidebarOverlay.classList.add('hidden');
     }
+    const trackSqlBtnEl = document.getElementById('trackSqlBtn');
+    const trackPlsqlBtnEl = document.getElementById('trackPlsqlBtn');
+    if (trackSqlBtnEl) {
+      trackSqlBtnEl.onclick = () => {
+        window.activeTrack = 'SQL';
+        renderNav(searchInput.value || mobileSearchInput.value);
+      };
+    }
+    if (trackPlsqlBtnEl) {
+      trackPlsqlBtnEl.onclick = () => {
+        window.activeTrack = 'PLSQL';
+        renderNav(searchInput.value || mobileSearchInput.value);
+      };
+    }
+
     mobileMenuBtn.onclick = openSidebar;
     closeSidebarBtn.onclick = closeSidebar;
     sidebarOverlay.onclick = closeSidebar;
@@ -3706,7 +3788,7 @@
             </div>
             <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Your Hard Revision Sheet is Empty</h3>
             <p class="text-xs sm:text-sm text-zinc-400 max-w-md mt-2 leading-relaxed">
-              While reading any of the 15 topics, select tricky traps, exceptions, or clauses and click <span class="text-emerald-400 font-semibold">Highlight</span>. They will automatically gather here for high-speed pre-exam revision without doom scrolling!
+              While reading any SQL or PL/SQL topic, select tricky traps, exceptions, or clauses and click <span class="text-emerald-400 font-semibold">Highlight</span>. They will automatically gather here for high-speed pre-exam revision without doom scrolling!
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
               <button onclick="loadTopic(0)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-semibold transition cursor-pointer shadow-lg shadow-emerald-500/20">

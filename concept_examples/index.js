@@ -15,5 +15,6 @@ module.exports = {
   ddl_and_constraints: require('./ddl_and_constraints'),
   views_and_other_objects: require('./views_and_other_objects'),
   advanced_sql: require('./advanced_sql'),
-  general_knowledge: require('./general_knowledge')
+  general_knowledge: require('./general_knowledge'),
+  plsql_blocks_architecture: require('./plsql_blocks_architecture')
 };

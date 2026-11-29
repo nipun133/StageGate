@@ -21,6 +21,10 @@ const TOPIC_ORDER = [
   { id: 'advanced_sql', title: '15. Advanced SQL (Window Functions)', folder: 'advanced_sql' }
 ];
 
+const PLSQL_TOPIC_ORDER = [
+  { id: 'plsql_blocks_architecture', title: '1. PL/SQL Architecture & Blocks', folder: 'plsql_blocks_architecture' }
+];
+
 const topicsData = [];
 
 for (const t of TOPIC_ORDER) {
@@ -31,6 +35,24 @@ for (const t of TOPIC_ORDER) {
       id: t.id,
       title: t.title,
       folder: t.folder,
+      track: 'SQL',
+      content: rawContent,
+      examples: allConceptExamples[t.folder] || {}
+    });
+  } else {
+    console.warn(`Warning: ${notePath} not found!`);
+  }
+}
+
+for (const t of PLSQL_TOPIC_ORDER) {
+  const notePath = path.join(__dirname, 'PLSQL', t.folder, 'NOTES.md');
+  if (fs.existsSync(notePath)) {
+    const rawContent = fs.readFileSync(notePath, 'utf8');
+    topicsData.push({
+      id: t.id,
+      title: t.title,
+      folder: t.folder,
+      track: 'PLSQL',
       content: rawContent,
       examples: allConceptExamples[t.folder] || {}
     });
