@@ -1,94 +1,101 @@
 # PL/SQL Architecture & Block Structure - Notes
 
 ## 1. PL/SQL vs. SQL Engines & Context Switching
-- **What is PL/SQL?**: Oracle's **Procedural Language** extension to SQL. It combines declarative SQL power with procedural capabilities (variables, conditional branching, loops, and structured error handling).
-- **Dual-Engine Architecture**:
-  - **PL/SQL Engine**: Processes procedural statements (`IF`, `LOOP`, variable assignments `:=`, exceptions).
-  - **SQL Engine**: Processes SQL statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`).
-- **Context Switching**:
-  - Whenever a PL/SQL block executes a SQL statement, the PL/SQL engine pauses, sends the SQL query across to the SQL engine, waits for execution, and receives the result back. This handoff is called a **Context Switch**.
-  - **Performance Trap**: Placing SQL statements inside a row-by-row loop (e.g., 10,000 loop iterations = 10,000 context switches) degrades performance drastically. Bulk processing (`BULK COLLECT` and `FORALL`) minimizes context switching.
-- **SQL vs. PL/SQL Comparison**:
+- **What is PL/SQL?**: Oracle's **Procedural Language** extension to SQL. Plainly, SQL asks *what* data you want, while PL/SQL adds programming logic around SQL—variables, `IF/ELSE` branching, loops, functions, and error handling.
+- **How the Two Engines Work Together**:
+  - **PL/SQL Engine**: Runs programming logic (`IF`, loops, `:=` variable assignments, exception handling).
+  - **SQL Engine**: Executes database statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `MERGE`).
+- **Context Switching (The Performance Trap)**:
+  - Every time a PL/SQL block hits a SQL statement, the PL/SQL engine pauses, hands that SQL query over to the SQL engine, waits for it to finish, and gets the result back. That handoff is called a **Context Switch**.
+  - **Example Trap**: Putting an `UPDATE` inside a 10,000-row loop forces **10,000 separate trips** between engines—very slow! Using one bulk SQL statement or `BULK COLLECT`/`FORALL` drops it to **1 trip**.
+- **SQL vs. PL/SQL Quick Comparison**:
   | Feature | SQL | PL/SQL |
   | :--- | :--- | :--- |
-  | **Paradigm** | Declarative (what data to fetch) | Procedural (step-by-step logic & flow) |
-  | **Execution Unit** | Single statement at a time | Full compiled block sent in one network call |
-  | **Flow Control / Error Trapping** | None (`CASE` only for expressions) | `IF`, Loops, Exceptions, Variables, Subprograms |
-  | **Direct DDL / DCL** | Permitted (`CREATE`, `GRANT`, etc.) | **Forbidden directly** (must use Dynamic SQL) |
+  | **Style** | Tells Oracle *what* result you want | Tells Oracle *how* step-by-step (variables, loops, `IF`) |
+  | **Execution** | Runs one query at a time | Sends an entire block to the DB in one call |
+  | **Logic & Error Catching** | No loops or `TRY/CATCH` | Full `IF`, loops, and `EXCEPTION` handlers |
+  | **Direct DDL / DCL** | Allowed (`CREATE`, `TRUNCATE`, `GRANT`) | **Not allowed directly** (must wrap in `EXECUTE IMMEDIATE`) |
 
 ## 2. Anonymous Block Structure (DECLARE, BEGIN, EXCEPTION, END)
+- **What is an Anonymous Block?**: An unnamed, one-time PL/SQL script that you run right away (not saved inside the database).
 - **Block Sections**:
   ```sql
-  DECLARE          -- Optional: variables, constants, cursors, user exceptions
+  DECLARE          -- Optional: create variables, constants, cursors, custom exceptions
     v_message VARCHAR2(50) := 'Hello PL/SQL';
-  BEGIN            -- Mandatory: executable procedural & SQL statements
+  BEGIN            -- Mandatory: main code that actually executes
     DBMS_OUTPUT.PUT_LINE(v_message);
-  EXCEPTION        -- Optional: runtime error handlers
+  EXCEPTION        -- Optional: catches runtime errors so the block doesn't crash
     WHEN OTHERS THEN
       DBMS_OUTPUT.PUT_LINE(SQLERRM);
-  END;             -- Mandatory: terminates block
-  /                -- Client runner command to execute the block
+  END;             -- Mandatory: ends the block
+  /                -- Tells SQL*Plus / SQL Developer to compile and run the block
   ```
 - **Section Rules**:
   - Only `BEGIN ... END;` is **mandatory**; `DECLARE` and `EXCEPTION` are **optional**.
-  - **Empty Block Compilation Trap**: A block must contain **at least one executable statement** inside `BEGIN ... END;`. Leaving `BEGIN END;` empty raises:
+  - **Empty Block Trap**: You must put **at least one executable statement** inside `BEGIN ... END;`. Leaving `BEGIN END;` empty fails compilation with:
     `PLS-00103: Encountered the symbol "END" when expecting one of the following...`.
-  - **Placeholder Fix**: Use `NULL;` (`BEGIN NULL; END;`) when a valid no-op statement is needed.
+  - **Fix (`NULL;`)**: Write `BEGIN NULL; END;` when you intentionally want a placeholder that does nothing.
 - **Anonymous Blocks vs. Named Subprograms**:
-  - **Anonymous Blocks**: Unnamed, not stored in the database, compiled and executed on demand every time they run.
-  - **Named Subprograms** *(Procedures, Functions, Packages, Triggers)*: Compiled once, stored in the database Data Dictionary, and reusable across sessions.
+  - **Anonymous Blocks**: No name, not stored in the database, re-compiled from scratch every time you run them.
+  - **Named Subprograms** *(Procedures, Functions, Packages, Triggers)*: Saved and compiled once inside the database so any session/app can call them by name anytime.
 
-## 3. Lexical Rules, Assignment (:=) & Execution Terminators
-- **Assignment vs. Equality Trap**:
-  - Assignment strictly uses colon-equals **`:=`** (`v_bonus := 500;`).
-  - Comparison/equality strictly uses **`=`** (`IF v_bonus = 500 THEN`).
-  - Attempting assignment with `=` (e.g., `v_bonus = 500;`) fails to compile with `PLS-00103`.
-- **Statement Terminator (`;`) vs. Block Runner (`/`)**:
-  - Every individual statement inside the block (including `DECLARE` lines and `END;`) terminates with a semicolon **`;`**.
-  - In SQL*Plus and SQL Developer, hitting Enter after `END;` does **not** execute the block—a forward slash **`/`** on its own line is required to compile and execute the PL/SQL block.
-- **Identifiers & Comments**:
-  - Identifiers must start with a letter (max 30 bytes prior to 12.2, 128 bytes in Oracle 12.2+/19c) and are case-insensitive unless double-quoted (`"MyVar"`).
-  - Comments: Single-line `-- comment` and multi-line `/* comment */`.
-- **Single Quotes & Alternative Quoting (`q'[...]'`)**:
-  - String literals use single quotes `'...'`. Apostrophes inside strings must be doubled (`'It''s Oracle'`) or wrapped with the `q` operator (`q'[It's Oracle]'`); unescaped apostrophes raise `ORA-01756: quoted string not properly terminated`.
+## 3. Basic Syntax Rules, Assignment (:=) & Terminators
+- **Assignment (`:=`) vs. Comparison (`=`) Trap**:
+  - To store a value in a variable, always use **`:=`** (`v_bonus := 500;`).
+  - To compare two values in a condition, use **`=`** (`IF v_bonus = 500 THEN`).
+  - Mistakenly writing `v_bonus = 500;` to assign a value fails compilation with `PLS-00103`.
+- **Semicolon (`;`) vs. Forward Slash (`/`)**:
+  - Every individual statement inside the block (each variable line in `DECLARE`, statements in `BEGIN`, and `END;`) ends with **`;`**.
+  - In SQL*Plus / SQL Developer, `;` after `END;` only closes the block text—you must put **`/`** on a new line to actually run the block.
+- **Variable Naming Rules (Identifiers) & Comments**:
+  - Names must start with a letter (max 30 chars before Oracle 12.2, 128 chars in 12.2+/19c) and are case-insensitive (`v_sal` = `V_SAL`) unless wrapped in double quotes (`"MyVar"`).
+  - Comments: `-- single-line comment` and `/* multi-line comment */`.
+- **Handling Apostrophes in Strings (`q'[...]'`)**:
+  - Strings use single quotes `'...'`. An apostrophe inside text (like `Oracle's`) breaks the string (`ORA-01756: quoted string not properly terminated`) unless you either double it (`'Oracle''s'`) or use the **`q` quote operator** (`q'[Oracle's]'`).
 
-## 4. Nested Blocks, Variable Scope & Qualification Labels
-- **Nesting**: A complete `DECLARE ... BEGIN ... EXCEPTION ... END;` block can be nested anywhere inside the `BEGIN` or `EXCEPTION` section of an outer block.
-- **Scope & Visibility Rules**:
-  - **Outer → Inner**: Variables declared in an outer block are **visible** to all nested inner blocks.
-  - **Inner → Outer**: Variables declared inside an inner block are **destroyed when the inner block ends** and are strictly invisible to the outer block. Referencing an inner variable from the outer block raises:
+## 4. Nested Blocks, Variable Scope & Block Labels
+- **Nested Blocks**: You can place a complete inner `DECLARE ... BEGIN ... EXCEPTION ... END;` block inside the `BEGIN` or `EXCEPTION` section of an outer block.
+- **Who Can See Whose Variables (Scope)**:
+  - **Outer → Inner (Allowed)**: Any variable declared in the outer block can be used inside nested inner blocks.
+  - **Inner → Outer (Forbidden)**: Variables declared inside an inner block **exist only while that inner block runs** and are destroyed at its `END;`. Trying to read an inner variable from the outer block fails compilation with:
     `PLS-00201: identifier '...' must be declared`.
-- **Variable Shadowing & Block Labels (`<<label>>`)**:
-  - If an inner block declares a variable with the **exact same name** as an outer block variable, the inner declaration **shadows (hides)** the outer variable within that inner block.
-  - To access the outer block's shadowed variable from inside the inner block, label the outer block with `<<outer_blk>>` and qualify the variable: `outer_blk.v_name`.
-- **Declaration Order Trap**: A variable must be declared before it is referenced in another declaration or statement (forward references fail compilation).
+- **Same-Name Shadowing & Block Labels (`<<label>>`)**:
+  - If an inner block declares a variable with the **exact same name** (`v_bonus`) as an outer block variable, the inner variable temporarily **hides (shadows)** the outer one while inside the inner block.
+  - To still read the outer block's hidden variable from inside the inner block, put a label like `<<outer_blk>>` right before the outer `DECLARE` and access it as `outer_blk.v_bonus`.
+- **Declaration Order Trap**: Always declare a variable *before* another variable tries to use it (e.g., `v_a NUMBER := v_b; v_b NUMBER := 5;` fails compilation because `v_b` isn't created yet).
 
-## 5. Output & Environment (DBMS_OUTPUT & Bind Variables)
-- **`DBMS_OUTPUT.PUT_LINE`**:
-  - Built-in package procedure used to print lines to an in-memory buffer.
-  - **Silent Output Trap**: Output stays invisible unless the client enables `SET SERVEROUTPUT ON;` in the session.
-  - **`DBMS_OUTPUT.PUT` vs. `PUT_LINE`**: `PUT` appends text without a newline and does not display anything until `DBMS_OUTPUT.NEW_LINE` or `PUT_LINE` is invoked.
-  - **The `BOOLEAN` Print Trap**: `PUT_LINE` accepts `VARCHAR2` (and implicitly converts `NUMBER` and `DATE`), **but SQL/PLSQL cannot implicitly convert `BOOLEAN` to text**. Calling `DBMS_OUTPUT.PUT_LINE(v_flag)` on a `BOOLEAN` raises:
-    `PLS-00306: wrong number or types of arguments in call to 'PUT_LINE'`.
-- **Bind (Host) Variables**:
-  - Declared outside PL/SQL in the client environment (`VARIABLE g_total NUMBER;`) and accessed inside PL/SQL with a colon prefix (`:g_total := 100;`).
-  - Retain their values after the anonymous block finishes (`PRINT g_total;`).
-- **Substitution Variables (`&var`)**:
-  - Resolved by the client **before** sending code to the PL/SQL compiler. Character inputs must be wrapped in single quotes (`v_name VARCHAR2(30) := '&input_name';`).
+## 5. Printing Output, Bind Variables & User Input (&var)
+- **Printing Output (`DBMS_OUTPUT.PUT_LINE`)**:
+  - Built-in package procedure that prints text lines from PL/SQL.
+  - **Silent Output Trap**: Nothing appears on screen unless you enable `SET SERVEROUTPUT ON;` first in SQL*Plus / SQL Developer.
+  - **`PUT` vs. `PUT_LINE`**: `PUT` prints text on the *same line* without a newline and won't flush until `PUT_LINE` or `NEW_LINE` is called.
+  - **`BOOLEAN` Print Trap**: `PUT_LINE` can print text, numbers, and dates, **but PL/SQL cannot directly convert `BOOLEAN` (`TRUE`/`FALSE`) into text**. Calling `DBMS_OUTPUT.PUT_LINE(v_flag)` fails with:
+    `PLS-00306: wrong number or types of arguments in call to 'PUT_LINE'` (use an `IF` or `CASE` to print `'TRUE'`/`'FALSE'`).
+- **Bind (Host) Variables (`VARIABLE` & `:var`)**:
+  - Variables created **outside** PL/SQL (in SQL*Plus / SQL Developer) so you can hold values across multiple blocks or print results after a block ends.
+  - **How to use**: Declare outside with `VARIABLE g_total NUMBER;`, access inside PL/SQL with a colon (`:g_total := 100;`), and display outside with `PRINT g_total;`.
+- **Substitution Variables (`&var`) — Taking User Input**:
+  - Used when you want the tool (SQL*Plus / SQL Developer) to **ask/prompt the user to enter a value at runtime** before running the block.
+  - **How it works**: Before sending your code to the Oracle compiler, the client swaps `&input_name` with whatever the user typed! (`&var` asks every time; `&&var` asks once and remembers the value for the session.)
+  - **The Missing-Quotes Trap on Text Inputs**:
+    - For **numbers**, write `v_id NUMBER := &enter_emp_id;` → if user types `100`, code becomes `v_id NUMBER := 100;` (works!).
+    - For **strings/dates**, you **MUST wrap `'&var'` in single quotes**: `v_name VARCHAR2(30) := '&enter_name';`.
+    - Why? If you omit quotes (`v_name VARCHAR2(30) := &enter_name;`) and user types `Steven`, Oracle compiles `v_name VARCHAR2(30) := Steven;`—treating `Steven` as a missing variable name and crashing with `PLS-00201: identifier 'STEVEN' must be declared`!
 
-## 6. Legal vs. Illegal SQL Directly Inside Static PL/SQL & EXECUTE IMMEDIATE
-- **Directly Permitted in Static PL/SQL**:
-  - Single-row queries **using `INTO`**: `SELECT col INTO v_var FROM table ...;`
+## 6. Legal vs. Illegal SQL Inside Static PL/SQL & EXECUTE IMMEDIATE
+- **What Runs Directly in Normal (Static) PL/SQL**:
+  - Single-row queries **with `INTO`**: `SELECT salary INTO v_sal FROM employees WHERE employee_id = 100;`
   - DML statements: `INSERT`, `UPDATE`, `DELETE`, `MERGE`.
   - Transaction Control (TCL): `COMMIT`, `ROLLBACK`, `SAVEPOINT`.
-- **Strictly Illegal Directly in Static PL/SQL**:
-  1. **Bare `SELECT` without `INTO`**: Running `SELECT salary FROM employees;` inside `BEGIN ... END;` fails compilation with:
-     `PLS-00428: an INTO clause is expected in this SELECT statement`.
+- **What FAILS If Written Directly in Normal PL/SQL**:
+  1. **Plain `SELECT` without `INTO`**: Writing `SELECT salary FROM employees;` directly inside `BEGIN ... END;` fails compilation with:
+     `PLS-00428: an INTO clause is expected in this SELECT statement` (Oracle needs to know which variable gets the column values).
   2. **Direct DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`) & DCL (`GRANT`, `REVOKE`)**:
-     - Directly writing `TRUNCATE TABLE temp_audit;` inside `BEGIN ... END;` raises:
+     - Writing `TRUNCATE TABLE temp_audit;` directly fails compilation with:
        `PLS-00103: Encountered the symbol "TRUNCATE" when expecting one of the following...`.
-     - **Why**: Static PL/SQL validates object names and dependencies at compile time; DDL modifies schema metadata dynamically.
-- **Executing DDL / Dynamic SQL (`EXECUTE IMMEDIATE`)**:
-  - Syntax: `EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_audit';` (or with bind values: `EXECUTE IMMEDIATE 'SELECT salary FROM employees WHERE employee_id = :1' INTO v_sal USING v_id;`).
-  - **Semicolon Trap**: Never put a trailing semicolon `;` inside a dynamic SQL string (`'TRUNCATE TABLE t;'` raises `ORA-00911: invalid character`). Only dynamic PL/SQL blocks (`'BEGIN proc; END;'`) need `;` inside.
-  - **Identifier Bind Trap**: Bind placeholders (`:1`) in `USING` work only for **values**, never table/column names (`ORA-00903: invalid table name`).
+     - **Why**: Normal PL/SQL checks all table and column names before running; commands that create, drop, or alter tables must run dynamically at runtime instead.
+- **How to Run DDL / Dynamic SQL (`EXECUTE IMMEDIATE`)**:
+  - Wrap the SQL command as a text string: `EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_audit';`.
+  - Passing values dynamically uses bind placeholders (`:1`) + `USING`: `EXECUTE IMMEDIATE 'SELECT salary FROM employees WHERE employee_id = :1' INTO v_sal USING v_id;`.
+  - **Semicolon Trap**: Never put `;` inside the SQL text string (`'TRUNCATE TABLE t;'` raises `ORA-00911: invalid character`). Only dynamic PL/SQL blocks (`'BEGIN my_proc; END;'`) keep `;` inside the quotes.
+  - **Table/Column Bind Trap**: `:1` in `USING` only works for **data values** (`WHERE id = :1`), never table or column names (`ORA-00903: invalid table name`).

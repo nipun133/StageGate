@@ -1,9 +1,9 @@
 # Packages (Spec, Body & State) - Notes
 
 ## 1. Package Specification vs. Package Body
-- **What is a Package?**: A named schema container grouping logically related types, variables, constants, cursors, exceptions, procedures, and functions together.
-- **Two Separate Database Objects**:
-  1. **Package Specification (Spec)**: Declares the **public interface** (header signatures, public variables, public cursors, exceptions). Must be compiled **first**:
+- **What is a Package?**: A named folder/container in the database that groups related variables, constants, cursors, exceptions, procedures, and functions together in one organized unit.
+- **Two Separate Parts**:
+  1. **Package Specification (Spec — The Public Menu)**: Lists **what outsiders are allowed to see and call** (procedure/function headers, public variables/constants). Must be compiled **first**:
      ```sql
      CREATE OR REPLACE PACKAGE emp_pkg IS
        c_min_sal CONSTANT NUMBER := 3000;
@@ -11,10 +11,10 @@
      END emp_pkg;
      /
      ```
-  2. **Package Body**: Implements every subprogram declared in the Spec, and can contain **private** variables/helper procedures invisible outside the package:
+  2. **Package Body (The Private Kitchen)**: Contains the **actual code** for everything promised in the Spec, plus any **private** helper variables/procedures that external code cannot see or call directly:
      ```sql
      CREATE OR REPLACE PACKAGE BODY emp_pkg IS
-       v_private_counter NUMBER := 0; -- Private variable
+       v_private_counter NUMBER := 0; -- Hidden from callers outside the package!
        PROCEDURE raise_pay (p_emp_id NUMBER, p_amt NUMBER) IS
        BEGIN
          UPDATE employees SET salary = salary + p_amt WHERE employee_id = p_emp_id;
@@ -22,22 +22,23 @@
      END emp_pkg;
      /
      ```
-- **Compilation & Dependency Advantage**:
-  - Modifying and recompiling **only the Package Body** does **NOT invalidate** external procedures, functions, or triggers that call the package!
-  - Modifying the **Package Spec** invalidates both its Body and dependent external callers.
+- **Recompilation Benefit**:
+  - Fixing a bug inside **only the Package Body** does **NOT break or invalidate** other procedures/triggers that call the package (because the public Spec headers didn't change!).
+  - Changing the **Package Spec** invalidates its Body and dependent external callers.
 
 ## 2. Bodiless Packages & Session State
-- **Bodiless Packages**:
-  - A Package Specification containing only public constants, scalar variables, types, or exceptions (with **zero** procedures, functions, or cursors) requires **no Package Body**. Ideal for global application constants (`app_const.c_tax_rate`).
-- **Package Session State Persistence**:
-  - Package-level variables persist in session memory for the **entire lifetime of the user session** (until disconnect), isolated per user session.
-  - **`COMMIT` / `ROLLBACK` Rule**: Transaction control does **not** reset package variables!
-- **One-Time Initialization Block**: Adding an anonymous `BEGIN ... END pkg_name;` section at the bottom of the Package Body runs automatically **once per session** when the package is first referenced.
+- **Bodiless Packages (Spec Only)**:
+  - If a Package Spec holds *only* shared constants, variables, types, or exceptions (and **zero** procedures/functions/cursors needing code), you don't create a Body at all! Great for storing shared app constants (`app_constants.c_gst_rate`).
+- **Package Session State (Variables Remember Values Between Calls!)**:
+  - Normal variables inside a procedure disappear when the procedure finishes.
+  - **Package-level variables** stay alive in memory for **your entire login session** until you disconnect (keeping their latest value across multiple calls!). Each connected user gets their own private copy.
+  - **`COMMIT` / `ROLLBACK` Trap**: Committing or rolling back SQL changes does **NOT** reset package variables!
+- **One-Time Initialization Block**: Adding an anonymous `BEGIN ... END pkg_name;` section at the very bottom of the Package Body runs **automatically once per session** the first time anyone touches the package (perfect for loading lookup config once).
 
 ## 3. Subprogram Overloading Rules & Ambiguity Traps
-- **Definition**: Declaring two or more procedures or functions with the **exact same name** inside the same package (or local block), differing in parameter count, order, or datatype **family**.
+- **What is Overloading?**: Creating two or more procedures or functions with the **exact same name** inside the same package that accept different inputs (e.g., `find_emp(100)` looks up by ID, while `find_emp('King')` looks up by name).
 - **3 Classic Overloading Traps**:
-  1. **Return Type Only Trap**: Two functions with identical parameters differing **only** by their `RETURN` datatype fail compilation.
+  1. **Return Type Only Trap**: Two functions with identical parameter lists differing *only* in their `RETURN` datatype fail compilation.
   2. **Parameter Name or Mode Only Trap**: Differing only by parameter names (`p_a` vs `p_b`) or modes (`IN` vs `OUT`) is illegal!
-  3. **Same Datatype Family Trap (`PLS-00307`)**: Overloading with types from the **same family** (`NUMBER` vs `INTEGER` vs `PLS_INTEGER`, or `CHAR` vs `VARCHAR2`) compiles cleanly in the Spec—but fails when called with:
+  3. **Same Datatype Family Trap (`PLS-00307`)**: Overloading with types from the **same family** (`NUMBER` vs `INTEGER` vs `PLS_INTEGER`, or `CHAR` vs `VARCHAR2`) compiles without error in the Spec—but crashes when someone calls it because Oracle can't decide which one to run:
      `PLS-00307: too many declarations of '...' match this call`!

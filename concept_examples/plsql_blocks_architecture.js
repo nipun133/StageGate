@@ -49,7 +49,15 @@ module.exports = {
       "output": "Calculated tax: 450\n\n     G_TAX\n----------\n       450"
     },
     {
-      "sql": "-- Exam Trap: Passing a BOOLEAN variable directly to DBMS_OUTPUT.PUT_LINE\nDECLARE\n  v_is_valid BOOLEAN := TRUE;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_is_valid);\nEND;\n/",
+      "sql": "-- Taking User Input: Substitution variables (&var) prompt the user before the block runs\n-- Notice single quotes around '&enter_name' for text, no quotes needed for numeric &enter_id\nDECLARE\n  v_id   NUMBER := &enter_emp_id;       -- User enters: 100\n  v_name VARCHAR2(30) := '&enter_name'; -- User enters: King\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Entered ID: ' || v_id || ', Name: ' || v_name);\nEND;\n/",
+      "output": "Enter value for enter_emp_id: 100\nEnter value for enter_name: King\nEntered ID: 100, Name: King"
+    },
+    {
+      "sql": "-- Exam Trap 1: Forgetting single quotes around a text substitution variable ('&var')\nDECLARE\n  v_name VARCHAR2(30) := &enter_name; -- User types King -> becomes v_name := King;\nBEGIN\n  NULL;\nEND;\n/",
+      "output": "PLS-00201: identifier 'KING' must be declared\nCause: Without quotes around '&enter_name', Oracle treats the typed text as an undeclared identifier."
+    },
+    {
+      "sql": "-- Exam Trap 2: Passing a BOOLEAN variable directly to DBMS_OUTPUT.PUT_LINE\nDECLARE\n  v_is_valid BOOLEAN := TRUE;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_is_valid);\nEND;\n/",
       "output": "PLS-00306: wrong number or types of arguments in call to 'PUT_LINE'\nCause: BOOLEAN has no implicit string conversion in Oracle; use a CASE expression or IF statement."
     }
   ],
@@ -63,7 +71,7 @@ module.exports = {
       "output": "PLS-00428: an INTO clause is expected in this SELECT statement"
     },
     {
-      "sql": "-- Exam Trap 2: Trailing ';' inside dynamic SQL string or binding table name with USING\nBEGIN\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_copy;';\nEND;\n/",
+      "sql": "-- Exam Trap 2: Trailing ';' inside dynamic SQL string raises ORA-00911\nBEGIN\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_copy;';\nEND;\n/",
       "output": "ORA-00911: invalid character"
     }
   ]

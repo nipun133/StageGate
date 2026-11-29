@@ -13,7 +13,11 @@ module.exports = {
   ],
   "3": [
     {
-      "sql": "-- Standard: User-defined exception vs RAISE_APPLICATION_ERROR (-20000..-20999)\nDECLARE\n  v_sal NUMBER := -500;\nBEGIN\n  IF v_sal < 0 THEN\n    RAISE_APPLICATION_ERROR(-20001, 'Salary cannot be negative!');\n  END IF;\nEND;\n/",
+      "sql": "-- Pattern 1: User-defined EXCEPTION declared, manually raised with RAISE, and caught locally\nDECLARE\n  e_invalid_sal EXCEPTION;\n  v_sal         NUMBER := -500;\nBEGIN\n  IF v_sal < 0 THEN\n    RAISE e_invalid_sal;\n  END IF;\nEXCEPTION\n  WHEN e_invalid_sal THEN\n    DBMS_OUTPUT.PUT_LINE('Caught custom rule: Salary must be positive!');\nEND;\n/",
+      "output": "Caught custom rule: Salary must be positive!"
+    },
+    {
+      "sql": "-- Pattern 2: RAISE_APPLICATION_ERROR sends custom code (-20000..-20999) + message to caller\nDECLARE\n  v_sal NUMBER := -500;\nBEGIN\n  IF v_sal < 0 THEN\n    RAISE_APPLICATION_ERROR(-20001, 'Salary cannot be negative!');\n  END IF;\nEND;\n/",
       "output": "ORA-20001: Salary cannot be negative!"
     },
     {
@@ -31,6 +35,10 @@ module.exports = {
     {
       "sql": "-- Exam Trap: Error in DECLARE section bypasses the same block's EXCEPTION handler!\nBEGIN\n  DECLARE\n    v_code VARCHAR2(2) := 'TOOLONG'; -- Fails in DECLARE!\n  BEGIN\n    NULL;\n  EXCEPTION\n    WHEN VALUE_ERROR THEN\n      DBMS_OUTPUT.PUT_LINE('Inner handler NEVER runs!');\n  END;\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Caught only by the OUTER block handler!');\nEND;\n/",
       "output": "Caught only by the OUTER block handler!"
+    },
+    {
+      "sql": "-- Standard: Logging an error and using bare RAISE; to re-throw the exact exception outward\nBEGIN\n  DECLARE\n    v_res NUMBER;\n  BEGIN\n    v_res := 10 / 0;\n  EXCEPTION\n    WHEN ZERO_DIVIDE THEN\n      DBMS_OUTPUT.PUT_LINE('Step 1: Logged divide-by-zero locally...');\n      RAISE; -- Re-throws the exact same ZERO_DIVIDE outward\n  END;\nEXCEPTION\n  WHEN ZERO_DIVIDE THEN\n    DBMS_OUTPUT.PUT_LINE('Step 2: Outer block also notified via RAISE!');\nEND;\n/",
+      "output": "Step 1: Logged divide-by-zero locally...\nStep 2: Outer block also notified via RAISE!"
     }
   ]
 };
