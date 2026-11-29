@@ -69,7 +69,7 @@
       .markdown-body h1 { font-size: 1.85rem; }
     }
 
-    /* Concept Header: White with Accent Bar & Pinned Mastery Button */
+    /* Concept Header: White with Accent Bar */
     .markdown-body h2 {
       font-size: 1.25rem;
       font-weight: 700;
@@ -77,85 +77,8 @@
       margin-bottom: 0.75rem;
       color: #ffffff;
       line-height: 1.35;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      flex-wrap: nowrap;
-      gap: 0.75rem;
       border-left: 3px solid #27272a;
       padding-left: 0.65rem;
-      padding-right: 0.35rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .markdown-body h2.concept-mastered {
-      border-left-color: #10b981;
-    }
-
-    .markdown-body h2 .concept-title-text {
-      flex: 1 1 auto;
-      min-width: 0;
-      word-break: break-word;
-    }
-
-    /* Mastery Tracker Button: Fixed Dimensions, Zero Growing, No Edge Clipping */
-    .concept-mastery-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-      width: 58px;
-      min-width: 58px;
-      height: 26px;
-      padding-top: 2px;
-      padding-bottom: 0;
-      padding-left: 0.35rem;
-      padding-right: 0.35rem;
-      line-height: 1;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #ffffff !important;
-      background-color: #18181b;
-      border: 1px solid #52525b;
-      border-radius: 9999px;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      margin-top: 0.1rem;
-      margin-right: 4px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .concept-mastery-btn:hover {
-      background-color: #27272a;
-      border-color: #71717a;
-    }
-
-    .concept-mastery-btn:active {
-      background-color: #3f3f46;
-    }
-
-    /* Green when 5/5 reached */
-    .concept-mastery-btn.mastered {
-      background-color: rgba(16, 185, 129, 0.2) !important;
-      border-color: #10b981 !important;
-      color: #34d399 !important;
-      box-shadow: 0 0 6px rgba(16, 185, 129, 0.3);
-    }
-
-    .concept-mastery-btn.mastered:hover {
-      background-color: rgba(16, 185, 129, 0.3) !important;
-    }
-
-    .concept-mastery-btn .check-icon {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #10b981;
-      line-height: 1;
     }
 
     /* Permanent Exam Focus Highlight: Crisp Emerald Mint (Zero Layout Shift / Zero Word Wrapping Shift) */
@@ -1121,9 +1044,6 @@
           if (floatBtn) floatBtn.classList.add('hidden');
         }
         if (changed) {
-          if (typeof window.refreshCurrentTopicVisuals === 'function') {
-            window.refreshCurrentTopicVisuals();
-          }
           if (window.isHardRevisionActive && typeof window.loadHardRevision === 'function') {
             window.loadHardRevision(false);
           }
@@ -1149,18 +1069,6 @@
       }
 
       window.StageGateSync = {
-        saveScore: async (storageKey, score) => {
-          if (!window.isAdminAuthenticated) return false;
-          return enqueueWrite(async () => {
-            try {
-              await setDoc(masteryDocRef, { [storageKey]: score }, { merge: true });
-              return true;
-            } catch (err) {
-              console.warn("Firestore save error:", err);
-              return false;
-            }
-          });
-        },
         saveHighlights: async (storageKey, list, opTs = Date.now()) => {
           if (!window.isAdminAuthenticated) return false;
           return enqueueWrite(async () => {
@@ -1221,41 +1129,11 @@
           if (k.startsWith('stage_gate_highlights_')) allHighlightKeys.add(k);
         }
 
-        let changedScores = false;
         let changedHighlights = false;
         const isInitialSnapshot = !window.__hasReceivedInitialSnapshot;
         window.__hasReceivedInitialSnapshot = true;
 
         const isAdmin = Boolean(window.isAdminAuthenticated);
-
-        // 1. Sync mastery scores
-        if (isAdmin) {
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (k && k.startsWith('stage_gate_mastery_')) {
-              const rawVal = localStorage.getItem(k);
-              if (!(k in firestoreData) && rawVal) {
-                serverUpdates[k] = parseInt(rawVal, 10) || rawVal;
-              }
-            }
-          }
-        } else {
-          for (let i = localStorage.length - 1; i >= 0; i--) {
-            const k = localStorage.key(i);
-            if (k && k.startsWith('stage_gate_mastery_') && !(k in firestoreData)) {
-              localStorage.removeItem(k);
-              changedScores = true;
-            }
-          }
-        }
-        for (const [key, val] of Object.entries(firestoreData)) {
-          if (key.startsWith('stage_gate_mastery_')) {
-            if (localStorage.getItem(key) !== val.toString()) {
-              localStorage.setItem(key, val.toString());
-              changedScores = true;
-            }
-          }
-        }
 
         // Clean expired volatile RAM deletions
         const recentDeletions = window._recentlyDeletedSnippets || {};
@@ -1407,9 +1285,6 @@
           }
         }
 
-        if (changedScores && typeof window.refreshCurrentTopicVisuals === 'function') {
-          window.refreshCurrentTopicVisuals();
-        }
         if (isInitialSnapshot || changedHighlights) {
           if (typeof window.refreshCurrentTopicHighlights === 'function') {
             window.refreshCurrentTopicHighlights();
@@ -1436,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795934028943"></script>
+  <script src="topics-data.js?v=1795936500378"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1729,94 +1604,6 @@
       });
     }
 
-    function injectConceptMasteryTrackers(topicId) {
-      const h2Elements = Array.from(contentContainer.querySelectorAll('h2'));
-      h2Elements.forEach((h2) => {
-        const match = h2.textContent.match(/^(\d+)\./);
-        if (!match) return;
-        const conceptNum = parseInt(match[1]);
-        const storageKey = `stage_gate_mastery_${topicId}_${conceptNum}`;
-
-        const existingBtn = h2.querySelector('.concept-mastery-btn');
-        if (existingBtn && typeof existingBtn.syncScore === 'function') {
-          existingBtn.syncScore();
-          return;
-        }
-
-        let score = parseInt(localStorage.getItem(storageKey) || '0', 10);
-        if (isNaN(score) || score < 0) score = 0;
-        if (score > 5) score = 5;
-
-        const titleSpan = document.createElement('span');
-        titleSpan.className = 'concept-title-text';
-        titleSpan.innerHTML = h2.innerHTML;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'concept-mastery-btn';
-
-        function updateVisuals() {
-          btn.title = window.isAdminAuthenticated
-            ? 'Click to increment revision score (0 to 5)'
-            : 'Read-only (Admin login required to modify score)';
-          btn.style.cursor = window.isAdminAuthenticated ? 'pointer' : 'default';
-          btn.innerHTML = score === 5 ? `5/5 <span class="check-icon">✓</span>` : `${score}/5`;
-          if (score === 5) {
-            btn.classList.add('mastered');
-            h2.classList.add('concept-mastered');
-            if (window.isAdminAuthenticated) {
-              clearConceptHighlights(topicId, conceptNum);
-            }
-          } else {
-            btn.classList.remove('mastered');
-            h2.classList.remove('concept-mastered');
-          }
-        }
-
-        btn.syncScore = function() {
-          score = parseInt(localStorage.getItem(storageKey) || '0', 10);
-          if (isNaN(score) || score < 0) score = 0;
-          if (score > 5) score = 5;
-          updateVisuals();
-        };
-
-        updateVisuals();
-
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (!window.isAdminAuthenticated) return;
-          score = (score >= 5) ? 0 : score + 1;
-          localStorage.setItem(storageKey, score.toString());
-          updateVisuals();
-          if (window.StageGateSync && window.StageGateSync.saveScore) {
-            window.StageGateSync.saveScore(storageKey, score);
-          }
-        });
-
-        btn.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          if (!window.isAdminAuthenticated) return;
-          score = (score <= 0) ? 5 : score - 1;
-          localStorage.setItem(storageKey, score.toString());
-          updateVisuals();
-          if (window.StageGateSync && window.StageGateSync.saveScore) {
-            window.StageGateSync.saveScore(storageKey, score);
-          }
-        });
-
-        h2.innerHTML = '';
-        h2.appendChild(titleSpan);
-        h2.appendChild(btn);
-      });
-    }
-
-    window.refreshCurrentTopicVisuals = function() {
-      if (topics[currentTopicIndex]) {
-        injectConceptMasteryTrackers(topics[currentTopicIndex].id);
-      }
-    };
-
     function loadTopic(index, isFromJump = false) {
       if (index < 0 || index >= topics.length) return;
       window.isHardRevisionActive = false;
@@ -1887,10 +1674,7 @@
         }
       });
 
-      // 2. Inject concept mastery trackers
-      injectConceptMasteryTrackers(topic.id);
-
-      // 3. Apply concept highlights AFTER syntax highlighting is finished so hljs never wipes marks!
+      // 2. Apply concept highlights AFTER syntax highlighting is finished so hljs never wipes marks!
       applyAllConceptHighlights(topic.id);
 
       const topicNavFooter = document.getElementById('topicNavFooter');
@@ -2244,7 +2028,7 @@
         return;
       }
 
-      if (startNode.closest('.concept-mastery-btn') || startNode.closest('h2') || startNode.closest('.examples-wrapper') || startNode.closest('.copy-code-btn')) {
+      if (startNode.closest('h2') || startNode.closest('.examples-wrapper') || startNode.closest('.copy-code-btn')) {
         return;
       }
 
@@ -2304,7 +2088,7 @@
 
       while (walker.nextNode()) {
         const node = walker.currentNode;
-        if (node.parentElement && (node.parentElement.classList.contains('concept-mastery-btn') || node.parentElement.classList.contains('exam-focus-highlight'))) {
+        if (node.parentElement && node.parentElement.classList.contains('exam-focus-highlight')) {
           continue;
         }
         try {
@@ -2788,7 +2572,6 @@
               tn.parentElement.closest('.copy-code-btn') || 
               tn.parentElement.closest('.summary-chevron') || 
               tn.parentElement.closest('.examples-close-btn') || 
-              tn.parentElement.closest('.concept-mastery-btn') || 
               tn.parentElement.closest('.exam-focus-highlight')
             )) {
               continue;
