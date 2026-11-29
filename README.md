@@ -29,6 +29,23 @@ Comprehensive preparation materials, interactive web application, topic notes, a
 
 ---
 
+## ⚡ Curriculum & Topic Notes (`PLSQL/`)
+
+1. **[PL/SQL Architecture & Blocks](PLSQL/plsql_blocks_architecture/NOTES.md)** — Engines & context switching, `DECLARE/BEGIN/EXCEPTION/END`, `:=` vs `=`, `/` runner, scope & `<<label>>`, `DBMS_OUTPUT` & `BOOLEAN` trap, DDL restriction (`PLS-00428`, `PLS-00103`).
+2. **[Variables, Constants & Anchored Types](PLSQL/plsql_variables_datatypes/NOTES.md)** — `VARCHAR2(32767)` vs `4000`, `PLS_INTEGER`, `BOOLEAN`, `CONSTANT` & `NOT NULL` traps (`PLS-00322`, `PLS-00218`), `%TYPE` & `%ROWTYPE`.
+3. **[Control Structures](PLSQL/plsql_control_structures/NOTES.md)** — `IF`/`ELSIF`, `CASE` statement (`ORA-06592`) vs expression, `LOOP`/`WHILE`/`FOR` (`REVERSE`, `PLS-00363`), `CONTINUE`, `GOTO`, `NULL;`.
+4. **[SQL in PL/SQL & Implicit Cursors](PLSQL/plsql_sql_and_implicit_cursors/NOTES.md)** — `SELECT ... INTO` (`ORA-01403`, `ORA-01422`), variable-column naming trap, DML/`TCL`, `SQL%FOUND`, `SQL%NOTFOUND`, `SQL%ROWCOUNT`, `SQL%ISOPEN`.
+5. **[Records, Collections & Bulk SQL](PLSQL/plsql_records_and_collections/NOTES.md)** — `%ROWTYPE` vs `RECORD`, Associative Arrays, Nested Tables, `VARRAY`s, methods & sparse traps, `BULK COLLECT` & `FORALL`.
+6. **[Explicit Cursors & SYS_REFCURSOR](PLSQL/plsql_explicit_cursors/NOTES.md)** — 4-stage lifecycle, `%NOTFOUND` placement trap, Cursor `FOR` loops, parameterized cursors, `FOR UPDATE`/`WHERE CURRENT OF` (`ORA-01002`), `SYS_REFCURSOR`.
+7. **[Exception Handling & Propagation](PLSQL/plsql_exception_handling/NOTES.md)** — Predefined exceptions, `PRAGMA EXCEPTION_INIT`, user exceptions, `RAISE_APPLICATION_ERROR(-20000..-20999)`, `SQLCODE`/`SQLERRM`, `DECLARE` block trap.
+8. **[Stored Procedures & Parameters](PLSQL/plsql_procedures/NOTES.md)** — `IN`/`OUT`/`IN OUT`, positional/named/mixed notation, `NOCOPY`, `AUTHID DEFINER` vs `CURRENT_USER`, `PLS-00363`.
+9. **[Stored Functions & SQL Callability](PLSQL/plsql_functions/NOTES.md)** — Mandatory `RETURN` (`ORA-06503`), SQL purity rules (`ORA-14551`, no `BOOLEAN` in SQL), `DETERMINISTIC` & `RESULT_CACHE`.
+10. **[Packages (Spec, Body & State)](PLSQL/plsql_packages/NOTES.md)** — Spec vs Body compilation dependency, bodiless packages, session state (`ORA-04068`), init block, forward declarations, overloading (`PLS-00307`).
+11. **[Database Triggers & Mutating Tables](PLSQL/plsql_triggers/NOTES.md)** — Statement vs row timing, `:NEW`/`:OLD` (`ORA-04082`, `ORA-04084`), `INSERTING`/`UPDATING`/`DELETING`, `PRAGMA AUTONOMOUS_TRANSACTION`, `ORA-04091` & Compound Triggers, `INSTEAD OF`.
+12. **[Dynamic SQL & Dependencies](PLSQL/plsql_dynamic_sql/NOTES.md)** — `EXECUTE IMMEDIATE ... INTO ... USING`, bind-variable identifier trap (`ORA-00903`), `DBMS_ASSERT`, `USER_DEPENDENCIES` & invalidation.
+
+---
+
 ## 🤖 Agent Guidelines (`AGENTS.md`)
 The repository contains the strict execution protocols and teaching rules in [AGENTS.md](AGENTS.md):
 - Core mission & technology focus (Oracle DB exclusively).

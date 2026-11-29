@@ -55,8 +55,8 @@
 ## 4. Nested Blocks, Variable Scope & Qualification Labels
 - **Nesting**: A complete `DECLARE ... BEGIN ... EXCEPTION ... END;` block can be nested anywhere inside the `BEGIN` or `EXCEPTION` section of an outer block.
 - **Scope & Visibility Rules**:
-  - **Outer $\rightarrow$ Inner**: Variables declared in an outer block are **visible** to all nested inner blocks.
-  - **Inner $\rightarrow$ Outer**: Variables declared inside an inner block are **destroyed when the inner block ends** and are strictly invisible to the outer block. Referencing an inner variable from the outer block raises:
+  - **Outer → Inner**: Variables declared in an outer block are **visible** to all nested inner blocks.
+  - **Inner → Outer**: Variables declared inside an inner block are **destroyed when the inner block ends** and are strictly invisible to the outer block. Referencing an inner variable from the outer block raises:
     `PLS-00201: identifier '...' must be declared`.
 - **Variable Shadowing & Block Labels (`<<label>>`)**:
   - If an inner block declares a variable with the **exact same name** as an outer block variable, the inner declaration **shadows (hides)** the outer variable within that inner block.

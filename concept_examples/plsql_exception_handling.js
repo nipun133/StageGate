@@ -1,0 +1,36 @@
+module.exports = {
+  "1": [
+    {
+      "sql": "-- Exam Distinction: String conversion error in PL/SQL raises VALUE_ERROR; in SQL raises INVALID_NUMBER\nDECLARE\n  v_num NUMBER;\nBEGIN\n  v_num := TO_NUMBER('ABC'); -- Procedural conversion\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Caught VALUE_ERROR (ORA-06502) in PL/SQL');\n  WHEN INVALID_NUMBER THEN\n    DBMS_OUTPUT.PUT_LINE('Caught INVALID_NUMBER (ORA-01722)');\nEND;\n/",
+      "output": "Caught VALUE_ERROR (ORA-06502) in PL/SQL"
+    }
+  ],
+  "2": [
+    {
+      "sql": "-- Standard: Associating a non-predefined ORA error (-2292) via PRAGMA EXCEPTION_INIT\nDECLARE\n  e_child_found EXCEPTION;\n  PRAGMA EXCEPTION_INIT(e_child_found, -2292);\nBEGIN\n  DELETE FROM departments WHERE department_id = 90;\nEXCEPTION\n  WHEN e_child_found THEN\n    DBMS_OUTPUT.PUT_LINE('ORA-02292 Caught: Child employee records exist!');\nEND;\n/",
+      "output": "ORA-02292 Caught: Child employee records exist!"
+    }
+  ],
+  "3": [
+    {
+      "sql": "-- Standard: User-defined exception vs RAISE_APPLICATION_ERROR (-20000..-20999)\nDECLARE\n  v_sal NUMBER := -500;\nBEGIN\n  IF v_sal < 0 THEN\n    RAISE_APPLICATION_ERROR(-20001, 'Salary cannot be negative!');\n  END IF;\nEND;\n/",
+      "output": "ORA-20001: Salary cannot be negative!"
+    },
+    {
+      "sql": "-- Exam Trap: Using error number outside -20000..-20999 raises ORA-21000\nBEGIN\n  RAISE_APPLICATION_ERROR(-25000, 'Out of range');\nEND;\n/",
+      "output": "ORA-21000: error number argument to raise_application_error of -25000 is out of range"
+    }
+  ],
+  "4": [
+    {
+      "sql": "-- Standard: Assign SQLCODE and SQLERRM to variables before logging into SQL table\nDECLARE\n  v_err_code NUMBER;\n  v_err_msg  VARCHAR2(200);\n  v_res      NUMBER;\nBEGIN\n  v_res := 10 / 0;\nEXCEPTION\n  WHEN OTHERS THEN\n    v_err_code := SQLCODE;\n    v_err_msg  := SUBSTR(SQLERRM, 1, 200);\n    DBMS_OUTPUT.PUT_LINE('Code: ' || v_err_code || ' | Msg: ' || v_err_msg);\nEND;\n/",
+      "output": "Code: -1476 | Msg: ORA-01476: divisor is equal to zero"
+    }
+  ],
+  "5": [
+    {
+      "sql": "-- Exam Trap: Error in DECLARE section bypasses the same block's EXCEPTION handler!\nBEGIN\n  DECLARE\n    v_code VARCHAR2(2) := 'TOOLONG'; -- Fails in DECLARE!\n  BEGIN\n    NULL;\n  EXCEPTION\n    WHEN VALUE_ERROR THEN\n      DBMS_OUTPUT.PUT_LINE('Inner handler NEVER runs!');\n  END;\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Caught only by the OUTER block handler!');\nEND;\n/",
+      "output": "Caught only by the OUTER block handler!"
+    }
+  ]
+};

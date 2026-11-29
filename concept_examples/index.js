@@ -16,5 +16,16 @@ module.exports = {
   views_and_other_objects: require('./views_and_other_objects'),
   advanced_sql: require('./advanced_sql'),
   general_knowledge: require('./general_knowledge'),
-  plsql_blocks_architecture: require('./plsql_blocks_architecture')
+  plsql_blocks_architecture: require('./plsql_blocks_architecture'),
+  plsql_variables_datatypes: require('./plsql_variables_datatypes'),
+  plsql_control_structures: require('./plsql_control_structures'),
+  plsql_sql_and_implicit_cursors: require('./plsql_sql_and_implicit_cursors'),
+  plsql_records_and_collections: require('./plsql_records_and_collections'),
+  plsql_explicit_cursors: require('./plsql_explicit_cursors'),
+  plsql_exception_handling: require('./plsql_exception_handling'),
+  plsql_procedures: require('./plsql_procedures'),
+  plsql_functions: require('./plsql_functions'),
+  plsql_packages: require('./plsql_packages'),
+  plsql_triggers: require('./plsql_triggers'),
+  plsql_dynamic_sql: require('./plsql_dynamic_sql')
 };

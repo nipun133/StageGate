@@ -22,7 +22,18 @@ const TOPIC_ORDER = [
 ];
 
 const PLSQL_TOPIC_ORDER = [
-  { id: 'plsql_blocks_architecture', title: '1. PL/SQL Architecture & Blocks', folder: 'plsql_blocks_architecture' }
+  { id: 'plsql_blocks_architecture', title: '1. PL/SQL Architecture & Blocks', folder: 'plsql_blocks_architecture' },
+  { id: 'plsql_variables_datatypes', title: '2. Variables, Constants & Anchored Types', folder: 'plsql_variables_datatypes' },
+  { id: 'plsql_control_structures', title: '3. Control Structures (IF, CASE & Loops)', folder: 'plsql_control_structures' },
+  { id: 'plsql_sql_and_implicit_cursors', title: '4. SQL in PL/SQL & Implicit Cursors', folder: 'plsql_sql_and_implicit_cursors' },
+  { id: 'plsql_records_and_collections', title: '5. Records, Collections & Bulk SQL', folder: 'plsql_records_and_collections' },
+  { id: 'plsql_explicit_cursors', title: '6. Explicit Cursors & SYS_REFCURSOR', folder: 'plsql_explicit_cursors' },
+  { id: 'plsql_exception_handling', title: '7. Exception Handling & Propagation', folder: 'plsql_exception_handling' },
+  { id: 'plsql_procedures', title: '8. Stored Procedures & Parameters', folder: 'plsql_procedures' },
+  { id: 'plsql_functions', title: '9. Stored Functions & SQL Callability', folder: 'plsql_functions' },
+  { id: 'plsql_packages', title: '10. Packages (Spec, Body & State)', folder: 'plsql_packages' },
+  { id: 'plsql_triggers', title: '11. Database Triggers & Mutating Tables', folder: 'plsql_triggers' },
+  { id: 'plsql_dynamic_sql', title: '12. Dynamic SQL & Dependencies', folder: 'plsql_dynamic_sql' }
 ];
 
 const topicsData = [];
