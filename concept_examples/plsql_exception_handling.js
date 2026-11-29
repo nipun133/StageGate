@@ -3,6 +3,10 @@ module.exports = {
     {
       "sql": "-- Exam Distinction: String conversion error in PL/SQL raises VALUE_ERROR; in SQL raises INVALID_NUMBER\nDECLARE\n  v_num NUMBER;\nBEGIN\n  v_num := TO_NUMBER('ABC'); -- Procedural conversion\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Caught VALUE_ERROR (ORA-06502) in PL/SQL');\n  WHEN INVALID_NUMBER THEN\n    DBMS_OUTPUT.PUT_LINE('Caught INVALID_NUMBER (ORA-01722)');\nEND;\n/",
       "output": "Caught VALUE_ERROR (ORA-06502) in PL/SQL"
+    },
+    {
+      "sql": "-- Standard: Catching DUP_VAL_ON_INDEX (ORA-00001) on primary/unique key violation\nBEGIN\n  INSERT INTO departments (department_id, department_name) VALUES (10, 'Duplicate Dept');\nEXCEPTION\n  WHEN DUP_VAL_ON_INDEX THEN\n    DBMS_OUTPUT.PUT_LINE('ORA-00001 Caught: Department ID 10 already exists!');\nEND;\n/",
+      "output": "ORA-00001 Caught: Department ID 10 already exists!"
     }
   ],
   "2": [
@@ -29,6 +33,10 @@ module.exports = {
     {
       "sql": "-- Standard: Assign SQLCODE and SQLERRM to variables before logging into SQL table\nDECLARE\n  v_err_code NUMBER;\n  v_err_msg  VARCHAR2(200);\n  v_res      NUMBER;\nBEGIN\n  v_res := 10 / 0;\nEXCEPTION\n  WHEN OTHERS THEN\n    v_err_code := SQLCODE;\n    v_err_msg  := SUBSTR(SQLERRM, 1, 200);\n    DBMS_OUTPUT.PUT_LINE('Code: ' || v_err_code || ' | Msg: ' || v_err_msg);\nEND;\n/",
       "output": "Code: -1476 | Msg: ORA-01476: divisor is equal to zero"
+    },
+    {
+      "sql": "-- Exam Trap: Placing another WHEN handler after WHEN OTHERS fails compilation\nBEGIN\n  NULL;\nEXCEPTION\n  WHEN OTHERS THEN NULL;\n  WHEN NO_DATA_FOUND THEN NULL;\nEND;\n/",
+      "output": "PLS-00370: OTHERS handler must be last among the exception handlers of a block"
     }
   ],
   "5": [

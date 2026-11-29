@@ -11,6 +11,10 @@ module.exports = {
   ],
   "2": [
     {
+      "sql": "-- Standard: Calling a function inside PL/SQL expression vs inside SQL SELECT\nDECLARE\n  v_bonus NUMBER;\nBEGIN\n  v_bonus := get_bonus(12000);\n  DBMS_OUTPUT.PUT_LINE('PL/SQL Bonus: ' || v_bonus);\nEND;\n/\nSELECT last_name, get_bonus(salary) AS bonus FROM employees WHERE employee_id = 100;",
+      "output": "PL/SQL Bonus: 1800\n\nLAST_NAME   BONUS\n--------- -------\nKing         3600"
+    },
+    {
       "sql": "-- Exam Trap: Calling a function as a standalone procedure statement fails\nBEGIN\n  get_bonus(5000); -- Return value ignored!\nEND;\n/",
       "output": "PLS-00221: 'GET_BONUS' is not a procedure or is undefined"
     }

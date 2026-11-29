@@ -1618,8 +1618,16 @@ window.STAGE_GATE_DATA = [
       ],
       "2": [
         {
-          "sql": "-- Standard: Associative Array (no constructor needed) vs Nested Table (needs constructor + EXTEND)\nDECLARE\n  TYPE t_budget_map IS TABLE OF NUMBER INDEX BY VARCHAR2(20);\n  TYPE t_num_tab    IS TABLE OF NUMBER;\n  v_map  t_budget_map;\n  v_nums t_num_tab := t_num_tab(10, 20);\nBEGIN\n  v_map('IT') := 500000;\n  v_nums.EXTEND;\n  v_nums(3) := 30;\n  DBMS_OUTPUT.PUT_LINE('IT=' || v_map('IT') || ', Count=' || v_nums.COUNT);\nEND;\n/",
-          "output": "IT=500000, Count=3"
+          "sql": "-- 1. Associative Array (INDEX BY): Ready immediately, no constructor or EXTEND needed\nDECLARE\n  TYPE t_budget_map IS TABLE OF NUMBER INDEX BY VARCHAR2(20);\n  v_map t_budget_map;\nBEGIN\n  v_map('IT') := 500000;\n  v_map('HR') := 250000;\n  DBMS_OUTPUT.PUT_LINE('IT Budget = ' || v_map('IT') || ', Keys = ' || v_map.COUNT);\nEND;\n/",
+          "output": "IT Budget = 500000, Keys = 2"
+        },
+        {
+          "sql": "-- 2. Nested Table: Starts NULL, so MUST initialize with constructor + call EXTEND\nDECLARE\n  TYPE t_num_tab IS TABLE OF NUMBER;\n  v_nums t_num_tab := t_num_tab(10, 20); -- Constructor initializes 2 elements\nBEGIN\n  v_nums.EXTEND;       -- Adds 3rd slot\n  v_nums(3) := 30;\n  v_nums.DELETE(2);    -- Nested Table becomes sparse (indices 1 and 3 remain)\n  DBMS_OUTPUT.PUT_LINE('Count=' || v_nums.COUNT || ', Last=' || v_nums(v_nums.LAST));\nEND;\n/",
+          "output": "Count=2, Last=30"
+        },
+        {
+          "sql": "-- 3. VARRAY: Fixed max size, MUST initialize with constructor + call EXTEND, always dense\nDECLARE\n  TYPE t_phones IS VARRAY(3) OF VARCHAR2(15);\n  v_phones t_phones := t_phones('9876543210');\nBEGIN\n  v_phones.EXTEND(2);\n  v_phones(2) := '9123456780';\n  v_phones(3) := '9988776655';\n  DBMS_OUTPUT.PUT_LINE('Count=' || v_phones.COUNT || ', Max Limit=' || v_phones.LIMIT);\nEND;\n/",
+          "output": "Count=3, Max Limit=3"
         },
         {
           "sql": "-- Exam Trap 1: Accessing uninitialized Nested Table or VARRAY\nDECLARE\n  TYPE t_nums IS TABLE OF NUMBER;\n  v_nums t_nums; -- NULL by default\nBEGIN\n  v_nums.EXTEND;\nEND;\n/",
@@ -1634,11 +1642,19 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Standard: Safe sparse traversal using FIRST / NEXT after DELETE(2)\nDECLARE\n  TYPE t_nums IS TABLE OF NUMBER;\n  v_list t_nums := t_nums(10, 20, 30);\n  v_idx  PLS_INTEGER;\nBEGIN\n  v_list.DELETE(2); -- Leaves indices 1 and 3 (sparse!)\n  v_idx := v_list.FIRST;\n  WHILE v_idx IS NOT NULL LOOP\n    DBMS_OUTPUT.PUT_LINE('Index ' || v_idx || ' = ' || v_list(v_idx));\n    v_idx := v_list.NEXT(v_idx);\n  END LOOP;\nEND;\n/",
           "output": "Index 1 = 10\nIndex 3 = 30"
+        },
+        {
+          "sql": "-- Exam Trap: Looping 1..COUNT on a sparse collection crashes with NO_DATA_FOUND\nDECLARE\n  TYPE t_nums IS TABLE OF NUMBER;\n  v_list t_nums := t_nums(10, 20, 30);\nBEGIN\n  v_list.DELETE(2); -- COUNT becomes 2, but index 2 is gone!\n  FOR i IN 1..v_list.COUNT LOOP\n    DBMS_OUTPUT.PUT_LINE(v_list(i)); -- Crashes at i = 2!\n  END LOOP;\nEND;\n/",
+          "output": "10\nORA-01403: no data found"
         }
       ],
       "4": [
         {
-          "sql": "-- Standard: Batched BULK COLLECT (LIMIT + COUNT = 0 exit) + FORALL for 1-switch bulk DML\nDECLARE\n  CURSOR c_emps IS SELECT employee_id FROM employees WHERE department_id = 50;\n  TYPE t_id_tab IS TABLE OF employees.employee_id%TYPE;\n  v_ids t_id_tab;\nBEGIN\n  OPEN c_emps;\n  LOOP\n    FETCH c_emps BULK COLLECT INTO v_ids LIMIT 20;\n    EXIT WHEN v_ids.COUNT = 0;\n    FORALL i IN 1..v_ids.COUNT\n      UPDATE employees SET salary = salary * 1.02 WHERE employee_id = v_ids(i);\n  END LOOP;\n  CLOSE c_emps;\n  ROLLBACK;\nEND;\n/",
+          "sql": "-- Standard: Simple BULK COLLECT + FORALL (1 SQL->PL/SQL switch + 1 PL/SQL->SQL switch)\nDECLARE\n  TYPE t_id_tab IS TABLE OF employees.employee_id%TYPE;\n  v_ids t_id_tab;\nBEGIN\n  SELECT employee_id BULK COLLECT INTO v_ids FROM employees WHERE department_id = 90;\n  FORALL i IN 1..v_ids.COUNT\n    UPDATE employees SET salary = salary * 1.05 WHERE employee_id = v_ids(i);\n  DBMS_OUTPUT.PUT_LINE('Updated ' || SQL%ROWCOUNT || ' rows in 1 FORALL!');\n  ROLLBACK;\nEND;\n/",
+          "output": "Updated 3 rows in 1 FORALL!"
+        },
+        {
+          "sql": "-- Batched Pattern: BULK COLLECT with LIMIT + EXIT WHEN v_ids.COUNT = 0 (never c%NOTFOUND at top!)\nDECLARE\n  CURSOR c_emps IS SELECT employee_id FROM employees WHERE department_id = 50;\n  TYPE t_id_tab IS TABLE OF employees.employee_id%TYPE;\n  v_ids t_id_tab;\nBEGIN\n  OPEN c_emps;\n  LOOP\n    FETCH c_emps BULK COLLECT INTO v_ids LIMIT 20;\n    EXIT WHEN v_ids.COUNT = 0;\n    FORALL i IN 1..v_ids.COUNT\n      UPDATE employees SET salary = salary * 1.02 WHERE employee_id = v_ids(i);\n  END LOOP;\n  CLOSE c_emps;\n  ROLLBACK;\nEND;\n/",
           "output": "PL/SQL procedure successfully completed."
         }
       ]
@@ -1665,12 +1681,20 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Standard: Checking %NOTFOUND immediately after FETCH and tracking %ROWCOUNT\nDECLARE\n  CURSOR c_it IS SELECT last_name FROM employees WHERE department_id = 60;\n  v_name employees.last_name%TYPE;\nBEGIN\n  OPEN c_it;\n  DBMS_OUTPUT.PUT_LINE('Before 1st fetch ROWCOUNT = ' || c_it%ROWCOUNT);\n  LOOP\n    FETCH c_it INTO v_name;\n    EXIT WHEN c_it%NOTFOUND; -- Placed BEFORE processing to avoid duplicate last row!\n    DBMS_OUTPUT.PUT_LINE('Row ' || c_it%ROWCOUNT || ': ' || v_name);\n  END LOOP;\n  CLOSE c_it;\nEND;\n/",
           "output": "Before 1st fetch ROWCOUNT = 0\nRow 1: Hunold\nRow 2: Ernst"
+        },
+        {
+          "sql": "-- Exam Trap: Checking %ROWCOUNT or FETCHing after CLOSE raises INVALID_CURSOR (ORA-01001)\nDECLARE\n  CURSOR c_emp IS SELECT last_name FROM employees;\n  v_name employees.last_name%TYPE;\nBEGIN\n  OPEN c_emp;\n  CLOSE c_emp;\n  FETCH c_emp INTO v_name; -- Cursor is already closed!\nEXCEPTION\n  WHEN INVALID_CURSOR THEN\n    DBMS_OUTPUT.PUT_LINE('ORA-01001 Caught: Cursor is not open!');\nEND;\n/",
+          "output": "ORA-01001 Caught: Cursor is not open!"
         }
       ],
       "3": [
         {
           "sql": "-- Standard: Inline Cursor FOR loop handles record declaration, OPEN, FETCH, EXIT, and CLOSE\nBEGIN\n  FOR r_dept IN (SELECT department_id, department_name FROM departments WHERE department_id <= 20) LOOP\n    DBMS_OUTPUT.PUT_LINE(r_dept.department_id || ' - ' || r_dept.department_name);\n  END LOOP;\nEND;\n/",
           "output": "10 - Administration\n20 - Marketing"
+        },
+        {
+          "sql": "-- Exam Trap: Manually calling OPEN on a cursor used in a Cursor FOR loop\nDECLARE\n  CURSOR c_depts IS SELECT department_id FROM departments;\nBEGIN\n  OPEN c_depts; -- FOR loop also tries to OPEN it!\n  FOR r IN c_depts LOOP\n    NULL;\n  END LOOP;\nEND;\n/",
+          "output": "ORA-06511: PL/SQL: cursor already open"
         }
       ],
       "4": [
@@ -1679,8 +1703,8 @@ window.STAGE_GATE_DATA = [
           "output": "High: King\nDept 20: Hartstein"
         },
         {
-          "sql": "-- Dynamic Pointer: SYS_REFCURSOR opened dynamically (cannot use in Cursor FOR loop)\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name VARCHAR2(50);\nBEGIN\n  OPEN v_rc FOR SELECT last_name FROM employees WHERE employee_id = 100;\n  FETCH v_rc INTO v_name;\n  DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  CLOSE v_rc;\nEND;\n/",
-          "output": "Emp: King"
+          "sql": "-- Dynamic Pointer: Returning SYS_REFCURSOR from a stored procedure via OUT parameter\nCREATE OR REPLACE PROCEDURE get_dept_emps (p_dept_id IN NUMBER, p_rc OUT SYS_REFCURSOR) IS\nBEGIN\n  OPEN p_rc FOR SELECT last_name FROM employees WHERE department_id = p_dept_id;\nEND;\n/\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name employees.last_name%TYPE;\nBEGIN\n  get_dept_emps(60, v_rc);\n  LOOP\n    FETCH v_rc INTO v_name;\n    EXIT WHEN v_rc%NOTFOUND;\n    DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  END LOOP;\n  CLOSE v_rc;\nEND;\n/",
+          "output": "Emp: Hunold\nEmp: Ernst"
         }
       ],
       "5": [
@@ -1702,6 +1726,10 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Exam Distinction: String conversion error in PL/SQL raises VALUE_ERROR; in SQL raises INVALID_NUMBER\nDECLARE\n  v_num NUMBER;\nBEGIN\n  v_num := TO_NUMBER('ABC'); -- Procedural conversion\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Caught VALUE_ERROR (ORA-06502) in PL/SQL');\n  WHEN INVALID_NUMBER THEN\n    DBMS_OUTPUT.PUT_LINE('Caught INVALID_NUMBER (ORA-01722)');\nEND;\n/",
           "output": "Caught VALUE_ERROR (ORA-06502) in PL/SQL"
+        },
+        {
+          "sql": "-- Standard: Catching DUP_VAL_ON_INDEX (ORA-00001) on primary/unique key violation\nBEGIN\n  INSERT INTO departments (department_id, department_name) VALUES (10, 'Duplicate Dept');\nEXCEPTION\n  WHEN DUP_VAL_ON_INDEX THEN\n    DBMS_OUTPUT.PUT_LINE('ORA-00001 Caught: Department ID 10 already exists!');\nEND;\n/",
+          "output": "ORA-00001 Caught: Department ID 10 already exists!"
         }
       ],
       "2": [
@@ -1728,6 +1756,10 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Standard: Assign SQLCODE and SQLERRM to variables before logging into SQL table\nDECLARE\n  v_err_code NUMBER;\n  v_err_msg  VARCHAR2(200);\n  v_res      NUMBER;\nBEGIN\n  v_res := 10 / 0;\nEXCEPTION\n  WHEN OTHERS THEN\n    v_err_code := SQLCODE;\n    v_err_msg  := SUBSTR(SQLERRM, 1, 200);\n    DBMS_OUTPUT.PUT_LINE('Code: ' || v_err_code || ' | Msg: ' || v_err_msg);\nEND;\n/",
           "output": "Code: -1476 | Msg: ORA-01476: divisor is equal to zero"
+        },
+        {
+          "sql": "-- Exam Trap: Placing another WHEN handler after WHEN OTHERS fails compilation\nBEGIN\n  NULL;\nEXCEPTION\n  WHEN OTHERS THEN NULL;\n  WHEN NO_DATA_FOUND THEN NULL;\nEND;\n/",
+          "output": "PLS-00370: OTHERS handler must be last among the exception handlers of a block"
         }
       ],
       "5": [
@@ -1753,11 +1785,15 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Standard: Creating a stored procedure (uses IS, not DECLARE) and invoking inside PL/SQL\nCREATE OR REPLACE PROCEDURE greet_emp (p_name IN VARCHAR2) IS\n  v_prefix VARCHAR2(10) := 'Hello, ';\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_prefix || p_name);\nEND greet_emp;\n/\nBEGIN\n  greet_emp('Steven');\nEND;\n/",
           "output": "Procedure created.\n\nHello, Steven"
+        },
+        {
+          "sql": "-- Client Calls: Executing from SQL*Plus / SQL Developer prompt via EXEC or SQL CALL\nEXEC greet_emp('Neena');\nCALL greet_emp('Lex');",
+          "output": "Hello, Neena\nHello, Lex"
         }
       ],
       "2": [
         {
-          "sql": "-- Standard: Using IN, OUT, and IN OUT parameter modes properly\nCREATE OR REPLACE PROCEDURE calc_bonus (\n  p_sal   IN NUMBER,\n  p_bonus OUT NUMBER,\n  p_total IN OUT NUMBER\n) IS\nBEGIN\n  p_bonus := p_sal * 0.10;\n  p_total := p_total + p_bonus;\nEND;\n/\nDECLARE\n  v_b NUMBER;\n  v_t NUMBER := 1000;\nBEGIN\n  calc_bonus(5000, v_b, v_t);\n  DBMS_OUTPUT.PUT_LINE('Bonus=' || v_b || ', RunningTotal=' || v_t);\nEND;\n/",
+          "sql": "-- Standard: Using IN, OUT, and IN OUT parameter modes properly\nCREATE OR REPLACE PROCEDURE calc_bonus (\n  p_sal   IN NUMBER,\n  p_bonus OUT NUMBER,\n  p_total IN OUT NUMBER\n) IS\nBEGIN\n  p_bonus := p_sal * 0.10;\n  p_total := p_total + p_bonus;\nEND;\n/\nDECLARE\n  v_b NUMBER := 999; -- Will be wiped to NULL on entering OUT parameter!\n  v_t NUMBER := 1000;\nBEGIN\n  calc_bonus(5000, v_b, v_t);\n  DBMS_OUTPUT.PUT_LINE('Bonus=' || v_b || ', RunningTotal=' || v_t);\nEND;\n/",
           "output": "Bonus=500, RunningTotal=1500"
         },
         {
@@ -1795,6 +1831,10 @@ window.STAGE_GATE_DATA = [
         }
       ],
       "2": [
+        {
+          "sql": "-- Standard: Calling a function inside PL/SQL expression vs inside SQL SELECT\nDECLARE\n  v_bonus NUMBER;\nBEGIN\n  v_bonus := get_bonus(12000);\n  DBMS_OUTPUT.PUT_LINE('PL/SQL Bonus: ' || v_bonus);\nEND;\n/\nSELECT last_name, get_bonus(salary) AS bonus FROM employees WHERE employee_id = 100;",
+          "output": "PL/SQL Bonus: 1800\n\nLAST_NAME   BONUS\n--------- -------\nKing         3600"
+        },
         {
           "sql": "-- Exam Trap: Calling a function as a standalone procedure statement fails\nBEGIN\n  get_bonus(5000); -- Return value ignored!\nEND;\n/",
           "output": "PLS-00221: 'GET_BONUS' is not a procedure or is undefined"
@@ -1858,6 +1898,10 @@ window.STAGE_GATE_DATA = [
         {
           "sql": "-- Standard: Row-level trigger uses ':NEW' in body, NO colon inside WHEN clause\nCREATE OR REPLACE TRIGGER trg_cap_check\nBEFORE INSERT OR UPDATE OF salary ON employees\nFOR EACH ROW\nWHEN (NEW.salary > 50000)\nBEGIN\n  RAISE_APPLICATION_ERROR(-20050, 'Salary exceeds company cap of 50000');\nEND;\n/",
           "output": "Trigger created."
+        },
+        {
+          "sql": "-- Exam Trap: Using ':NEW' with a colon inside WHEN clause fails compilation\nCREATE OR REPLACE TRIGGER trg_bad_when\nBEFORE INSERT ON employees\nFOR EACH ROW\nWHEN (:NEW.salary > 50000)\nBEGIN\n  NULL;\nEND;\n/",
+          "output": "ORA-04076: invalid NEW or OLD specification"
         }
       ],
       "2": [

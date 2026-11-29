@@ -13,12 +13,20 @@ module.exports = {
     {
       "sql": "-- Standard: Checking %NOTFOUND immediately after FETCH and tracking %ROWCOUNT\nDECLARE\n  CURSOR c_it IS SELECT last_name FROM employees WHERE department_id = 60;\n  v_name employees.last_name%TYPE;\nBEGIN\n  OPEN c_it;\n  DBMS_OUTPUT.PUT_LINE('Before 1st fetch ROWCOUNT = ' || c_it%ROWCOUNT);\n  LOOP\n    FETCH c_it INTO v_name;\n    EXIT WHEN c_it%NOTFOUND; -- Placed BEFORE processing to avoid duplicate last row!\n    DBMS_OUTPUT.PUT_LINE('Row ' || c_it%ROWCOUNT || ': ' || v_name);\n  END LOOP;\n  CLOSE c_it;\nEND;\n/",
       "output": "Before 1st fetch ROWCOUNT = 0\nRow 1: Hunold\nRow 2: Ernst"
+    },
+    {
+      "sql": "-- Exam Trap: Checking %ROWCOUNT or FETCHing after CLOSE raises INVALID_CURSOR (ORA-01001)\nDECLARE\n  CURSOR c_emp IS SELECT last_name FROM employees;\n  v_name employees.last_name%TYPE;\nBEGIN\n  OPEN c_emp;\n  CLOSE c_emp;\n  FETCH c_emp INTO v_name; -- Cursor is already closed!\nEXCEPTION\n  WHEN INVALID_CURSOR THEN\n    DBMS_OUTPUT.PUT_LINE('ORA-01001 Caught: Cursor is not open!');\nEND;\n/",
+      "output": "ORA-01001 Caught: Cursor is not open!"
     }
   ],
   "3": [
     {
       "sql": "-- Standard: Inline Cursor FOR loop handles record declaration, OPEN, FETCH, EXIT, and CLOSE\nBEGIN\n  FOR r_dept IN (SELECT department_id, department_name FROM departments WHERE department_id <= 20) LOOP\n    DBMS_OUTPUT.PUT_LINE(r_dept.department_id || ' - ' || r_dept.department_name);\n  END LOOP;\nEND;\n/",
       "output": "10 - Administration\n20 - Marketing"
+    },
+    {
+      "sql": "-- Exam Trap: Manually calling OPEN on a cursor used in a Cursor FOR loop\nDECLARE\n  CURSOR c_depts IS SELECT department_id FROM departments;\nBEGIN\n  OPEN c_depts; -- FOR loop also tries to OPEN it!\n  FOR r IN c_depts LOOP\n    NULL;\n  END LOOP;\nEND;\n/",
+      "output": "ORA-06511: PL/SQL: cursor already open"
     }
   ],
   "4": [
@@ -27,8 +35,8 @@ module.exports = {
       "output": "High: King\nDept 20: Hartstein"
     },
     {
-      "sql": "-- Dynamic Pointer: SYS_REFCURSOR opened dynamically (cannot use in Cursor FOR loop)\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name VARCHAR2(50);\nBEGIN\n  OPEN v_rc FOR SELECT last_name FROM employees WHERE employee_id = 100;\n  FETCH v_rc INTO v_name;\n  DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  CLOSE v_rc;\nEND;\n/",
-      "output": "Emp: King"
+      "sql": "-- Dynamic Pointer: Returning SYS_REFCURSOR from a stored procedure via OUT parameter\nCREATE OR REPLACE PROCEDURE get_dept_emps (p_dept_id IN NUMBER, p_rc OUT SYS_REFCURSOR) IS\nBEGIN\n  OPEN p_rc FOR SELECT last_name FROM employees WHERE department_id = p_dept_id;\nEND;\n/\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name employees.last_name%TYPE;\nBEGIN\n  get_dept_emps(60, v_rc);\n  LOOP\n    FETCH v_rc INTO v_name;\n    EXIT WHEN v_rc%NOTFOUND;\n    DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  END LOOP;\n  CLOSE v_rc;\nEND;\n/",
+      "output": "Emp: Hunold\nEmp: Ernst"
     }
   ],
   "5": [

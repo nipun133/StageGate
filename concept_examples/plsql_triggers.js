@@ -3,6 +3,10 @@ module.exports = {
     {
       "sql": "-- Standard: Row-level trigger uses ':NEW' in body, NO colon inside WHEN clause\nCREATE OR REPLACE TRIGGER trg_cap_check\nBEFORE INSERT OR UPDATE OF salary ON employees\nFOR EACH ROW\nWHEN (NEW.salary > 50000)\nBEGIN\n  RAISE_APPLICATION_ERROR(-20050, 'Salary exceeds company cap of 50000');\nEND;\n/",
       "output": "Trigger created."
+    },
+    {
+      "sql": "-- Exam Trap: Using ':NEW' with a colon inside WHEN clause fails compilation\nCREATE OR REPLACE TRIGGER trg_bad_when\nBEFORE INSERT ON employees\nFOR EACH ROW\nWHEN (:NEW.salary > 50000)\nBEGIN\n  NULL;\nEND;\n/",
+      "output": "ORA-04076: invalid NEW or OLD specification"
     }
   ],
   "2": [
