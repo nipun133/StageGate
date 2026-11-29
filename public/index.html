@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795955838162"></script>
+  <script src="topics-data.js?v=1795956179813"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -2088,11 +2088,16 @@
 
       while (walker.nextNode()) {
         const node = walker.currentNode;
-        if (node.parentElement && node.parentElement.classList.contains('exam-focus-highlight')) {
+        const parentEl = node.parentElement;
+        const parentTag = parentEl ? parentEl.tagName : '';
+        if (parentEl && (
+          parentEl.classList.contains('exam-focus-highlight') ||
+          parentTag === 'TABLE' || parentTag === 'THEAD' || parentTag === 'TBODY' || parentTag === 'TFOOT' || parentTag === 'TR'
+        )) {
           continue;
         }
         try {
-          if (range.intersectsNode(node) && node.nodeValue && node.nodeValue.length > 0) {
+          if (range.intersectsNode(node) && node.nodeValue && /\S/.test(node.nodeValue)) {
             targetTextNodes.push(node);
           }
         } catch (e) {
