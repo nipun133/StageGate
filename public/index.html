@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795938711542"></script>
+  <script src="topics-data.js?v=1795940415500"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -2684,6 +2684,210 @@
         }
       }
 
+      // Tier 4: Concept-Scoped Smart Anchor Match (Maps highlights across reworded/updated notes text)
+      const bestRange = findFuzzyRangeInConcept(conceptH2, nextH2, snippet);
+      if (bestRange) return bestRange;
+
+      return null;
+    }
+
+    const HIGHLIGHT_STOPWORDS = new Set([
+      'the','a','an','and','or','of','to','in','is','it','be','as','at','by','for','on','that','this',
+      'with','from','into','you','your','can','are','was','were','will','not','no','if','do','does',
+      'did','has','have','had','may','any','all','only','must','used','use','also','more','than',
+      'then','when','where','which','who','what','how','one','two','its','their','they','while'
+    ]);
+
+    const HIGHLIGHT_SYNONYMS = new Map();
+    [
+      ['resolved','swaps','replaced','substitutes','substituting'],
+      ['client','tool','session'],
+      ['character','strings','string','text','varchar2'],
+      ['wrapped','quotes','quote','quoted'],
+      ['compiler','compiles','compilation','compile'],
+      ['directive','links','link','associating','associate'],
+      ['propagates','propagate','bubbles','outward','upward'],
+      ['mutating','changing','mid-transition','inconsistent'],
+      ['pointer','variable','reusable'],
+      ['input','enter','prompt','prompts','ask'],
+      ['omitting','omitted','leaving','forgetting','forget'],
+      ['raises','raise','crashes','crash','fails','fail','throws'],
+      ['invisible','hidden','secret','private'],
+      ['destroyed','deleted','disappears','disappear']
+    ].forEach((group, idx) => group.forEach(w => HIGHLIGHT_SYNONYMS.set(w, idx)));
+
+    function tokenizeHighlightText(str) {
+      const rawMatches = (str || '').match(/[A-Za-z0-9_:$%&-]+/g) || [];
+      const seen = new Map();
+      for (const raw of rawMatches) {
+        const lower = raw.toLowerCase().replace(/^-+|-+$/g, '');
+        if (!lower) continue;
+        const isCodeToken = /[&:%_0-9]/.test(lower) || /^(ora|pls)-\d+/i.test(lower) || (raw.length >= 3 && raw === raw.toUpperCase() && /[A-Z]/.test(raw));
+        if (!isCodeToken && (lower.length < 3 || HIGHLIGHT_STOPWORDS.has(lower))) continue;
+        const weight = isCodeToken ? 2.5 : 1.0;
+        const prev = seen.get(lower);
+        if (!prev || weight > prev.weight) {
+          seen.set(lower, { token: lower, weight, syn: HIGHLIGHT_SYNONYMS.get(lower) });
+        }
+      }
+      return Array.from(seen.values());
+    }
+
+    function tokensLooselyMatch(a, b) {
+      if (a.token === b.token) return true;
+      if (a.syn !== undefined && a.syn === b.syn) return true;
+      const minLen = Math.min(a.token.length, b.token.length);
+      if (minLen >= 5 && (a.token.startsWith(b.token) || b.token.startsWith(a.token))) return true;
+      return false;
+    }
+
+    function findFuzzyRangeInConcept(conceptH2, nextH2, snippet) {
+      const snipTokens = tokenizeHighlightText(snippet);
+      if (snipTokens.length < 2) return null;
+
+      // Collect semantic leaf units (paragraphs, table cells, code blocks, direct bullet text)
+      const units = [];
+      function pushUnitTextNodes(el, stopAtNestedLists) {
+        const nodes = [];
+        function walk(n) {
+          if (n.nodeType === Node.TEXT_NODE) {
+            if (n.nodeValue && n.nodeValue.trim().length > 0 || (nodes.length > 0 && n.nodeValue)) {
+              if (!n.parentElement || (
+                !n.parentElement.closest('.copy-code-btn') &&
+                !n.parentElement.closest('.summary-chevron') &&
+                !n.parentElement.closest('.examples-close-btn') &&
+                !n.parentElement.closest('.exam-focus-highlight')
+              )) {
+                nodes.push(n);
+              }
+            }
+            return;
+          }
+          if (n.nodeType !== Node.ELEMENT_NODE) return;
+          if (n.matches && (n.matches('.copy-code-btn, .summary-chevron, .examples-close-btn'))) return;
+          if (stopAtNestedLists && n.matches && n.matches('ul, ol')) return;
+          for (let child = n.firstChild; child; child = child.nextSibling) {
+            walk(child);
+          }
+        }
+        walk(el);
+        if (nodes.length > 0) units.push(nodes);
+      }
+
+      let curr = conceptH2.nextSibling;
+      while (curr && curr !== nextH2) {
+        if (curr.nodeType === Node.ELEMENT_NODE) {
+          if (curr.matches('p, h3, pre')) {
+            pushUnitTextNodes(curr, false);
+          } else if (curr.matches('table')) {
+            curr.querySelectorAll('tr').forEach(tr => pushUnitTextNodes(tr, false));
+          } else if (curr.matches('ul, ol')) {
+            curr.querySelectorAll('li').forEach(li => pushUnitTextNodes(li, true));
+          } else {
+            curr.querySelectorAll('p, li, tr, pre, h3').forEach(el => {
+              pushUnitTextNodes(el, el.tagName === 'LI');
+            });
+          }
+        }
+        curr = curr.nextSibling;
+      }
+
+      // Build candidate segments (full unit + individual sentences within unit)
+      const candidates = [];
+      units.forEach(nodes => {
+        let unitText = '';
+        const spans = [];
+        nodes.forEach(n => {
+          const s = unitText.length;
+          unitText += n.nodeValue;
+          spans.push({ node: n, start: s, end: unitText.length });
+        });
+        const trimmed = unitText.trim();
+        if (trimmed.length < 4) return;
+        const leadWs = unitText.length - unitText.trimStart().length;
+        const trailEnd = leadWs + trimmed.length;
+        candidates.push({ text: trimmed, spans, start: leadWs, end: trailEnd });
+
+        // Split multi-sentence units into individual sentence candidates
+        let segStart = 0;
+        const sentenceBreakRe = /(?:[.!?]|\n)\s+/g;
+        let m;
+        while ((m = sentenceBreakRe.exec(unitText)) !== null) {
+          const segEnd = m.index + (m[0].startsWith('\n') ? 0 : 1);
+          const sub = unitText.slice(segStart, segEnd).trim();
+          if (sub.length >= 12) {
+            const subLead = segStart + (unitText.slice(segStart, segEnd).length - unitText.slice(segStart, segEnd).trimStart().length);
+            candidates.push({ text: sub, spans, start: subLead, end: subLead + sub.length });
+          }
+          segStart = m.index + m[0].length;
+        }
+        if (segStart > 0 && segStart < unitText.length) {
+          const tail = unitText.slice(segStart).trim();
+          if (tail.length >= 12) {
+            const subLead = segStart + (unitText.slice(segStart).length - unitText.slice(segStart).trimStart().length);
+            candidates.push({ text: tail, spans, start: subLead, end: subLead + tail.length });
+          }
+        }
+      });
+
+      const totalSnipW = snipTokens.reduce((sum, t) => sum + t.weight, 0);
+      let best = null;
+      let bestScore = 0;
+
+      for (const cand of candidates) {
+        const candTokens = tokenizeHighlightText(cand.text);
+        if (candTokens.length === 0) continue;
+        const totalCandW = candTokens.reduce((sum, t) => sum + t.weight, 0);
+
+        let matchedW = 0;
+        let matchCount = 0;
+        for (const st of snipTokens) {
+          if (candTokens.some(ct => tokensLooselyMatch(st, ct))) {
+            matchedW += st.weight;
+            matchCount++;
+          }
+        }
+
+        const minHits = Math.min(2, snipTokens.length);
+        if (matchCount < minHits) continue;
+
+        const recall = matchedW / totalSnipW;
+        const precision = matchedW / totalCandW;
+        const f1 = (recall + precision > 0) ? (2 * recall * precision) / (recall + precision) : 0;
+
+        if (recall < 0.34 && f1 < 0.32) continue;
+
+        const lenDiffPenalty = Math.abs(cand.text.length - snippet.length) / Math.max(cand.text.length, snippet.length, 40) * 0.08;
+        const score = (f1 * 0.65) + (recall * 0.35) - lenDiffPenalty;
+        if (score > bestScore) {
+          bestScore = score;
+          best = cand;
+        }
+      }
+
+      if (!best) return null;
+
+      let startNode = null, startOffset = 0, endNode = null, endOffset = 0;
+      for (const sp of best.spans) {
+        if (!startNode && best.start >= sp.start && best.start < sp.end) {
+          startNode = sp.node;
+          startOffset = best.start - sp.start;
+        }
+        if (best.end > sp.start && best.end <= sp.end) {
+          endNode = sp.node;
+          endOffset = best.end - sp.start;
+          break;
+        }
+      }
+
+      if (startNode && endNode) {
+        try {
+          const range = document.createRange();
+          range.setStart(startNode, startOffset);
+          range.setEnd(endNode, endOffset);
+          return range;
+        } catch (e) {}
+      }
       return null;
     }
 
