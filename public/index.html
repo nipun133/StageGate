@@ -593,22 +593,19 @@
         <!-- Live Cloud Sync Status Indicator -->
         <div id="cloudSyncIndicator" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all duration-300 shrink-0"></div>
 
-        <button id="headerPracticalsBtn" type="button" title="Open 41 Practical Questions" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"/>
-            <polyline points="8 6 2 12 8 18"/>
+        <button id="headerSqlRevisionBtn" type="button" title="Open SQL Revision" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
           </svg>
-          <span class="hidden xl:inline">Practicals</span>
-          <span id="headerPracticalsBadge" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">41</span>
-        </button>
-
-        <button id="headerSqlRevisionBtn" type="button" title="Open SQL Revision" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
-          <span class="font-mono text-[10px] sm:text-[11px] tracking-tight">SQL</span>
+          <span class="font-mono sm:font-sans text-[11px] sm:text-xs tracking-tight"><span class="lg:hidden">SQL</span><span class="hidden lg:inline">SQL Revision</span></span>
           <span id="headerSqlRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
         </button>
 
-        <button id="headerPlsqlRevisionBtn" type="button" title="Open PL/SQL Revision" class="flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0">
-          <span class="font-mono text-[10px] sm:text-[11px] tracking-tight">PL</span>
+        <button id="headerPlsqlRevisionBtn" type="button" title="Open PL/SQL Revision" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          <span class="font-mono sm:font-sans text-[11px] sm:text-xs tracking-tight"><span class="lg:hidden">PL/SQL</span><span class="hidden lg:inline">PL/SQL Revision</span></span>
           <span id="headerPlsqlRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
         </button>
 
@@ -1439,7 +1436,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795933219798"></script>
+  <script src="topics-data.js?v=1795933551728"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1585,8 +1582,8 @@
       const hSqlRevBadge = document.getElementById('headerSqlRevisionCount');
       if (hSqlRev) {
         hSqlRev.className = isSqlRevActive
-          ? "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400 text-emerald-300 text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
-          : "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0";
+          ? "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400 text-emerald-300 text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
+          : "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0";
         if (hSqlRevBadge) {
           hSqlRevBadge.className = isSqlRevActive
             ? "font-mono text-[10px] font-bold bg-emerald-500/30 text-emerald-200 px-1.5 py-0.2 rounded-full border border-emerald-500/40"
@@ -1598,8 +1595,8 @@
       const hPlsqlRevBadge = document.getElementById('headerPlsqlRevisionCount');
       if (hPlsqlRev) {
         hPlsqlRev.className = isPlsqlRevActive
-          ? "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400 text-sky-300 text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
-          : "flex items-center gap-1 px-2 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-[11px] sm:text-xs font-semibold transition cursor-pointer shrink-0";
+          ? "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400 text-sky-300 text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm"
+          : "flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0";
         if (hPlsqlRevBadge) {
           hPlsqlRevBadge.className = isPlsqlRevActive
             ? "font-mono text-[10px] font-bold bg-sky-500/30 text-sky-200 px-1.5 py-0.2 rounded-full border border-sky-500/40"
