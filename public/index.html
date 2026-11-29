@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795947106434"></script>
+  <script src="topics-data.js?v=1795955838162"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -2906,7 +2906,7 @@
           return rowAlpha && (snippetAlpha.includes(rowAlpha) || rowAlpha.includes(snippetAlpha));
         });
 
-        if (matchingRows.length > 0 && matchingRows.length >= dataRows.length * 0.3) {
+        if (matchingRows.length > 0) {
           const subTableMd = [...headerLines, ...matchingRows].join('\n');
           const cov = getAlphaWordCoverage(snippetAlpha, toAlphaSnippet(subTableMd));
           if (cov > bestTableCoverage) {
