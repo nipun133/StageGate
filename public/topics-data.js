@@ -1382,7 +1382,7 @@ window.STAGE_GATE_DATA = [
       ],
       "4": [
         {
-          "sql": "-- Standard: <<outer_blk>> label resolves shadowed variable names inside nested blocks\n<<outer_blk>>\nDECLARE\n  v_bonus NUMBER := 500;\nBEGIN\n  DECLARE\n    v_bonus NUMBER := 1200; -- Shadows outer v_bonus\n    v_local NUMBER := 99;\n  BEGIN\n    DBMS_OUTPUT.PUT_LINE('Inner bonus: ' || v_bonus);\n    DBMS_OUTPUT.PUT_LINE('Outer bonus: ' || outer_blk.v_bonus);\n  END;\n  -- v_bonus refers back to outer_blk's 500 here\n  DBMS_OUTPUT.PUT_LINE('Back in outer: ' || v_bonus);\nEND;\n/",
+          "sql": "-- Standard: <<outer_blk>> label resolves shadowed variable names inside nested blocks\n<<outer_blk>>\nDECLARE\n  v_bonus NUMBER := 500;\nBEGIN\n  DECLARE\n    v_bonus NUMBER := 1200; -- Shadows outer v_bonus\n  BEGIN\n    DBMS_OUTPUT.PUT_LINE('Inner bonus: ' || v_bonus);\n    DBMS_OUTPUT.PUT_LINE('Outer bonus: ' || outer_blk.v_bonus);\n  END;\n  -- v_bonus refers back to outer_blk's 500 here\n  DBMS_OUTPUT.PUT_LINE('Back in outer: ' || v_bonus);\nEND;\n/",
           "output": "Inner bonus: 1200\nOuter bonus: 500\nBack in outer: 500"
         },
         {
