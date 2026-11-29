@@ -25,18 +25,16 @@ module.exports = {
     {
       "sql": "-- Standard: Parameterized cursor reused with different inputs\nDECLARE\n  CURSOR c_sal (p_dept NUMBER, p_min NUMBER DEFAULT 15000) IS\n    SELECT last_name, salary FROM employees WHERE department_id = p_dept AND salary >= p_min;\nBEGIN\n  FOR r IN c_sal(90, 20000) LOOP\n    DBMS_OUTPUT.PUT_LINE('High: ' || r.last_name);\n  END LOOP;\n  FOR r IN c_sal(20, 10000) LOOP\n    DBMS_OUTPUT.PUT_LINE('Dept 20: ' || r.last_name);\n  END LOOP;\nEND;\n/",
       "output": "High: King\nDept 20: Hartstein"
+    },
+    {
+      "sql": "-- Dynamic Pointer: SYS_REFCURSOR opened dynamically (cannot use in Cursor FOR loop)\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name VARCHAR2(50);\nBEGIN\n  OPEN v_rc FOR SELECT last_name FROM employees WHERE employee_id = 100;\n  FETCH v_rc INTO v_name;\n  DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  CLOSE v_rc;\nEND;\n/",
+      "output": "Emp: King"
     }
   ],
   "5": [
     {
       "sql": "-- Standard: Locking rows with FOR UPDATE NOWAIT and updating via WHERE CURRENT OF\nDECLARE\n  CURSOR c_upd IS\n    SELECT employee_id, salary FROM employees WHERE department_id = 90 FOR UPDATE OF salary NOWAIT;\nBEGIN\n  FOR r IN c_upd LOOP\n    UPDATE employees SET salary = salary + 500 WHERE CURRENT OF c_upd;\n  END LOOP;\n  COMMIT; -- Committed strictly AFTER cursor loop finishes!\nEND;\n/",
       "output": "PL/SQL procedure successfully completed.\nNote: Committing INSIDE a FOR UPDATE loop triggers ORA-01002: fetch out of sequence on next iteration."
-    }
-  ],
-  "6": [
-    {
-      "sql": "-- Standard: SYS_REFCURSOR opened dynamically for different queries\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name VARCHAR2(50);\nBEGIN\n  OPEN v_rc FOR SELECT last_name FROM employees WHERE employee_id = 100;\n  FETCH v_rc INTO v_name;\n  DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  CLOSE v_rc;\n\n  OPEN v_rc FOR SELECT department_name FROM departments WHERE department_id = 10;\n  FETCH v_rc INTO v_name;\n  DBMS_OUTPUT.PUT_LINE('Dept: ' || v_name);\n  CLOSE v_rc;\nEND;\n/",
-      "output": "Emp: King\nDept: Administration"
     }
   ]
 };

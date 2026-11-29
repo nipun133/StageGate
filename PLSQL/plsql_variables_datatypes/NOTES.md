@@ -10,10 +10,9 @@
 ## 2. PLS_INTEGER vs. NUMBER & BINARY_INTEGER
 - **`PLS_INTEGER`**:
   - Signed integer storing whole numbers from **`-2,147,483,648` to `+2,147,483,647`** (32-bit machine arithmetic).
-  - **Why Use It**: Uses native CPU arithmetic instead of Oracle's decimal library arithmetic (`NUMBER`), making it significantly faster for loop counters and heavy math.
+  - **Why Use It**: Uses native CPU arithmetic instead of Oracle's decimal library arithmetic (`NUMBER`), making it faster for loop counters and heavy integer math.
   - **Overflow Trap**: Exceeding `2,147,483,647` raises **`ORA-01426: numeric overflow`**.
 - **`BINARY_INTEGER`**: Legacy alias functionally identical to `PLS_INTEGER` in Oracle 10g/12c/19c/21c.
-- **`SIMPLE_INTEGER`**: Predefined subtype of `PLS_INTEGER` with an implicit `NOT NULL` constraint (must be initialized at declaration) that wraps around on overflow instead of throwing `ORA-01426`.
 
 ## 3. BOOLEAN Datatype & Three-Valued Logic
 - **Valid Values**: Strictly **`TRUE`**, **`FALSE`**, or **`NULL`** (never quoted strings `'TRUE'` and never `1`/`0`).

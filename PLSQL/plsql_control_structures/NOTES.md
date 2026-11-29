@@ -70,11 +70,8 @@
   4. **Fixed Step**: Always increments or decrements strictly by `1` (no custom step syntax in standard numeric `FOR` loops prior to 21c loop iteration extensions).
   5. **One-Time Bound Evaluation**: Expressions in `1..v_limit` are evaluated **once** at loop start; modifying `v_limit` inside the loop does not change iteration count.
 
-## 6. CONTINUE, Loop Labels, GOTO & NULL Placeholder
+## 6. CONTINUE, Loop Labels & NULL Placeholder
 - **`CONTINUE` & `CONTINUE WHEN`** *(Oracle 11g+)*: Skips the remainder of the current iteration and jumps immediately to the next loop iteration check.
 - **Labeled Nested Loops (`<<outer_loop>>`)**:
   - Prefix an outer loop with `<<outer_loop>>` so `EXIT outer_loop WHEN ...;` or `CONTINUE outer_loop;` exits/advances the outer loop directly from inside an inner loop.
-- **`GOTO <<label>>`**:
-  - Unconditionally jumps to a labeled statement (`<<done_lbl>>`).
-  - **Restrictions**: Cannot jump *into* an `IF`, `CASE`, `LOOP`, sub-block, or `EXCEPTION` handler, and cannot jump *out* of an `EXCEPTION` handler back into the current block (`PLS-00375`).
 - **`NULL;` Statement**: Explicit pass-through / no-op statement required whenever a block (`BEGIN NULL; END;`) or `ELSE`/`WHEN` branch has no action to execute.

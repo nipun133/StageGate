@@ -26,6 +26,5 @@ module.exports = {
   plsql_procedures: require('./plsql_procedures'),
   plsql_functions: require('./plsql_functions'),
   plsql_packages: require('./plsql_packages'),
-  plsql_triggers: require('./plsql_triggers'),
-  plsql_dynamic_sql: require('./plsql_dynamic_sql')
+  plsql_triggers: require('./plsql_triggers')
 };

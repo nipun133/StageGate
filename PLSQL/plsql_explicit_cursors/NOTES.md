@@ -1,4 +1,4 @@
-# Explicit Cursors & Cursor Variables - Notes
+# Explicit Cursors & SYS_REFCURSOR - Notes
 
 ## 1. Explicit Cursor Lifecycle (DECLARE, OPEN, FETCH, CLOSE)
 - **Purpose**: Gives row-by-row programmatic control over multi-row SQL queries (remember: `SELECT ... INTO` fails with `ORA-01422` for 2+ rows).
@@ -48,18 +48,17 @@
   1. Never manually call `OPEN`, `FETCH`, or `CLOSE` on a cursor driven by a Cursor `FOR` loop (causes `ORA-06511: cursor already open`).
   2. `r_emp` scope exists strictly inside the loop body and disappears after `END LOOP;`.
 
-## 4. Parameterized Cursors
-- **Syntax**:
+## 4. Parameterized Cursors & SYS_REFCURSOR
+- **Parameterized Cursors**:
   ```sql
   CURSOR c_dept_emp (p_dept_id NUMBER, p_min_sal NUMBER DEFAULT 5000) IS
-    SELECT last_name, salary
-    FROM employees
-    WHERE department_id = p_dept_id AND salary >= p_min_sal;
+    SELECT last_name, salary FROM employees WHERE department_id = p_dept_id AND salary >= p_min_sal;
   ```
-- **Benefits & Rules**:
-  - Allows reusing one cursor definition multiple times in a block (`OPEN c_dept_emp(60, 8000); ... CLOSE c_dept_emp; OPEN c_dept_emp(90); ...`).
-  - **Datatype Restriction Trap**: Cursor parameters must specify unconstrained datatypes (`NUMBER`, `VARCHAR2`)—never add a length (`p_job VARCHAR2(10)`) or it fails compilation (`PLS-00103`).
-  - Also compatible with Cursor `FOR` loops: `FOR r IN c_dept_emp(90) LOOP ... END LOOP;`.
+  - Allows reusing one cursor definition with different parameters (`FOR r IN c_dept_emp(90) LOOP ... END LOOP;`).
+  - **Datatype Trap**: Cursor parameters must specify unconstrained datatypes (`NUMBER`, `VARCHAR2`)—never add a length (`p_job VARCHAR2(10)`) or it fails compilation (`PLS-00103`).
+- **`SYS_REFCURSOR` (Cursor Variable)**:
+  - Predefined dynamic cursor pointer (`v_rc SYS_REFCURSOR;`) that can be opened dynamically (`OPEN v_rc FOR SELECT ...`) and passed out of stored procedures via `OUT` parameters to external applications.
+  - **Trap**: Cannot be used inside a Cursor `FOR` loop—must be processed with `OPEN`/`FETCH`/`CLOSE`.
 
 ## 5. Locking Rows with FOR UPDATE & WHERE CURRENT OF
 - **`FOR UPDATE` Clause**:
@@ -74,12 +73,3 @@
 - **The `COMMIT` Inside `FOR UPDATE` Loop Trap (`ORA-01002`)**:
   - Issuing `COMMIT` (or `ROLLBACK`) inside a `FOR UPDATE` cursor loop **releases all acquired locks** and invalidates the active `FOR UPDATE` cursor!
   - The very next `FETCH` crashes with: **`ORA-01002: fetch out of sequence`**. Keep `COMMIT` *outside* the loop after `CLOSE`.
-
-## 6. Cursor Variables (SYS_REFCURSOR & Strong vs. Weak REF CURSOR)
-- **Why Use Cursor Variables?**: Static cursors are bound to a single fixed query at compile time. A `REF CURSOR` is a dynamic pointer that can be opened for different queries at runtime and returned to external clients (Java, Python, APIs) or other PL/SQL subprograms.
-- **Two Forms**:
-  - **Weak (Predefined `SYS_REFCURSOR`)**: No fixed return type; can point to any `SELECT` query with any column structure (`v_rc SYS_REFCURSOR;`).
-  - **Strong `REF CURSOR`**: Declares a fixed `RETURN` record type (`TYPE t_emp_rc IS REF CURSOR RETURN employees%ROWTYPE;`) for compile-time type safety.
-- **Restrictions Trap**:
-  - A cursor variable **cannot** be used in a Cursor `FOR` loop (must use `OPEN v_rc FOR SELECT ...`, `FETCH`, `CLOSE`).
-  - Cannot be used with `FOR UPDATE` + `WHERE CURRENT OF`.

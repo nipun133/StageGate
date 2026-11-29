@@ -5,7 +5,7 @@ module.exports = {
       "output": "     BONUS\n----------\n      3000"
     },
     {
-      "sql": "-- Exam Trap: Missing RETURN on a reachable path triggers ORA-06503 at runtime\nCREATE OR REPLACE FUNCTION bad_bonus (p_sal IN NUMBER) RETURN NUMBER IS\nBEGIN\n  IF p_sal > 10000 THEN\n    RETURN p_sal * 0.15;\n  END IF;\n  -- Forgot ELSE RETURN!\nEND;\n/\nSELECT bad_bonus(5000) FROM DUAL;",
+      "sql": "-- Exam Trap: Missing RETURN on a reachable path triggers ORA-06503 at runtime\nCREATE OR REPLACE FUNCTION bad_bonus (p_sal IN NUMBER) RETURN NUMBER IS\nBEGIN\n  IF p_sal > 10000 THEN\n    RETURN p_sal * 0.15;\n  END IF;\nEND;\n/\nSELECT bad_bonus(5000) FROM DUAL;",
       "output": "ORA-06503: PL/SQL: Function returned without value"
     }
   ],
@@ -23,12 +23,6 @@ module.exports = {
     {
       "sql": "-- Exam Trap 2: Calling a function returning BOOLEAN inside a SQL query\nCREATE OR REPLACE FUNCTION is_high_paid (p_sal NUMBER) RETURN BOOLEAN IS\nBEGIN\n  RETURN p_sal > 15000;\nEND;\n/\nSELECT last_name FROM employees WHERE is_high_paid(salary);",
       "output": "ORA-00902: invalid datatype"
-    }
-  ],
-  "4": [
-    {
-      "sql": "-- Standard: DETERMINISTIC enables Function-Based Indexes; RESULT_CACHE caches outputs in SGA\nCREATE OR REPLACE FUNCTION calc_net_pay (p_gross IN NUMBER)\n  RETURN NUMBER DETERMINISTIC RESULT_CACHE\nIS\nBEGIN\n  RETURN p_gross * 0.80;\nEND;\n/",
-      "output": "Function created."
     }
   ]
 };

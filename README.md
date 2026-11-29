@@ -40,9 +40,8 @@ Comprehensive preparation materials, interactive web application, topic notes, a
 7. **[Exception Handling & Propagation](PLSQL/plsql_exception_handling/NOTES.md)** — Predefined exceptions, `PRAGMA EXCEPTION_INIT`, user exceptions, `RAISE_APPLICATION_ERROR(-20000..-20999)`, `SQLCODE`/`SQLERRM`, `DECLARE` block trap.
 8. **[Stored Procedures & Parameters](PLSQL/plsql_procedures/NOTES.md)** — `IN`/`OUT`/`IN OUT`, positional/named/mixed notation, `NOCOPY`, `AUTHID DEFINER` vs `CURRENT_USER`, `PLS-00363`.
 9. **[Stored Functions & SQL Callability](PLSQL/plsql_functions/NOTES.md)** — Mandatory `RETURN` (`ORA-06503`), SQL purity rules (`ORA-14551`, no `BOOLEAN` in SQL), `DETERMINISTIC` & `RESULT_CACHE`.
-10. **[Packages (Spec, Body & State)](PLSQL/plsql_packages/NOTES.md)** — Spec vs Body compilation dependency, bodiless packages, session state (`ORA-04068`), init block, forward declarations, overloading (`PLS-00307`).
-11. **[Database Triggers & Mutating Tables](PLSQL/plsql_triggers/NOTES.md)** — Statement vs row timing, `:NEW`/`:OLD` (`ORA-04082`, `ORA-04084`), `INSERTING`/`UPDATING`/`DELETING`, `PRAGMA AUTONOMOUS_TRANSACTION`, `ORA-04091` & Compound Triggers, `INSTEAD OF`.
-12. **[Dynamic SQL & Dependencies](PLSQL/plsql_dynamic_sql/NOTES.md)** — `EXECUTE IMMEDIATE ... INTO ... USING`, bind-variable identifier trap (`ORA-00903`), `DBMS_ASSERT`, `USER_DEPENDENCIES` & invalidation.
+10. **[Packages (Spec, Body & State)](PLSQL/plsql_packages/NOTES.md)** — Spec vs Body compilation dependency, bodiless packages, session state, one-time init block, overloading (`PLS-00307`).
+11. **[Database Triggers & Mutating Tables](PLSQL/plsql_triggers/NOTES.md)** — Statement vs row timing, `:NEW`/`:OLD` (`ORA-04082`, `ORA-04084`), `INSERTING`/`UPDATING`/`DELETING`, `PRAGMA AUTONOMOUS_TRANSACTION`, `ORA-04091` & `INSTEAD OF`.
 
 ---
 

@@ -32,8 +32,7 @@ const PLSQL_TOPIC_ORDER = [
   { id: 'plsql_procedures', title: '8. Stored Procedures & Parameters', folder: 'plsql_procedures' },
   { id: 'plsql_functions', title: '9. Stored Functions & SQL Callability', folder: 'plsql_functions' },
   { id: 'plsql_packages', title: '10. Packages (Spec, Body & State)', folder: 'plsql_packages' },
-  { id: 'plsql_triggers', title: '11. Database Triggers & Mutating Tables', folder: 'plsql_triggers' },
-  { id: 'plsql_dynamic_sql', title: '12. Dynamic SQL & Dependencies', folder: 'plsql_dynamic_sql' }
+  { id: 'plsql_triggers', title: '11. Database Triggers & Mutating Tables', folder: 'plsql_triggers' }
 ];
 
 const topicsData = [];

@@ -37,12 +37,6 @@ module.exports = {
       "output": "ORA-04091: table HR.EMPLOYEES is mutating, trigger/function may not see it"
     },
     {
-      "sql": "-- Solution: Compound Trigger defers table query safely to AFTER STATEMENT phase\nCREATE OR REPLACE TRIGGER trg_safe_max_sal\nFOR UPDATE OF salary ON employees COMPOUND TRIGGER\n  v_max_sal NUMBER;\n  BEFORE STATEMENT IS BEGIN\n    SELECT MAX(salary) INTO v_max_sal FROM employees; -- Safe in statement phase!\n  END BEFORE STATEMENT;\n  BEFORE EACH ROW IS BEGIN\n    IF :NEW.salary > v_max_sal * 2 THEN\n      RAISE_APPLICATION_ERROR(-20010, 'Exceeds 2x max salary');\n    END IF;\n  END BEFORE EACH ROW;\nEND;\n/",
-      "output": "Trigger created."
-    }
-  ],
-  "6": [
-    {
       "sql": "-- Standard: INSTEAD OF trigger makes a read-only join view support INSERT\nCREATE OR REPLACE TRIGGER trg_v_emp_dept_ins\nINSTEAD OF INSERT ON v_emp_dept\nFOR EACH ROW\nBEGIN\n  INSERT INTO employees (employee_id, last_name, department_id)\n  VALUES (:NEW.employee_id, :NEW.last_name, :NEW.department_id);\nEND;\n/",
       "output": "Trigger created."
     }

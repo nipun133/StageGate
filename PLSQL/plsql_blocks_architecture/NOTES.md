@@ -76,7 +76,7 @@
 - **Substitution Variables (`&var`)**:
   - Resolved by the client **before** sending code to the PL/SQL compiler. Character inputs must be wrapped in single quotes (`v_name VARCHAR2(30) := '&input_name';`).
 
-## 6. Legal vs. Illegal SQL Directly Inside Static PL/SQL
+## 6. Legal vs. Illegal SQL Directly Inside Static PL/SQL & EXECUTE IMMEDIATE
 - **Directly Permitted in Static PL/SQL**:
   - Single-row queries **using `INTO`**: `SELECT col INTO v_var FROM table ...;`
   - DML statements: `INSERT`, `UPDATE`, `DELETE`, `MERGE`.
@@ -88,4 +88,7 @@
      - Directly writing `TRUNCATE TABLE temp_audit;` inside `BEGIN ... END;` raises:
        `PLS-00103: Encountered the symbol "TRUNCATE" when expecting one of the following...`.
      - **Why**: Static PL/SQL validates object names and dependencies at compile time; DDL modifies schema metadata dynamically.
-     - **Solution**: Wrap DDL/DCL inside Dynamic SQL: `EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_audit';`.
+- **Executing DDL / Dynamic SQL (`EXECUTE IMMEDIATE`)**:
+  - Syntax: `EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_audit';` (or with bind values: `EXECUTE IMMEDIATE 'SELECT salary FROM employees WHERE employee_id = :1' INTO v_sal USING v_id;`).
+  - **Semicolon Trap**: Never put a trailing semicolon `;` inside a dynamic SQL string (`'TRUNCATE TABLE t;'` raises `ORA-00911: invalid character`). Only dynamic PL/SQL blocks (`'BEGIN proc; END;'`) need `;` inside.
+  - **Identifier Bind Trap**: Bind placeholders (`:1`) in `USING` work only for **values**, never table/column names (`ORA-00903: invalid table name`).

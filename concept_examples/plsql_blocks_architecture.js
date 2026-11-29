@@ -55,7 +55,7 @@ module.exports = {
   ],
   "6": [
     {
-      "sql": "-- Standard: SELECT ... INTO and DML/TCL run directly; DDL requires EXECUTE IMMEDIATE\nBEGIN\n  DELETE FROM temp_log WHERE log_date < SYSDATE - 30;\n  COMMIT;\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE staging_cache';\nEND;\n/",
+      "sql": "-- Standard: SELECT ... INTO and DML/TCL run directly; DDL uses EXECUTE IMMEDIATE without trailing ';'\nBEGIN\n  DELETE FROM temp_log WHERE log_date < SYSDATE - 30;\n  COMMIT;\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE staging_cache';\nEND;\n/",
       "output": "PL/SQL procedure successfully completed."
     },
     {
@@ -63,8 +63,8 @@ module.exports = {
       "output": "PLS-00428: an INTO clause is expected in this SELECT statement"
     },
     {
-      "sql": "-- Exam Trap 2: Running DDL directly without Dynamic SQL (EXECUTE IMMEDIATE)\nBEGIN\n  CREATE TABLE temp_copy (id NUMBER);\nEND;\n/",
-      "output": "PLS-00103: Encountered the symbol \"CREATE\" when expecting one of the following:\n( begin case declare exit for goto if loop mod null pragma raise return select update while with..."
+      "sql": "-- Exam Trap 2: Trailing ';' inside dynamic SQL string or binding table name with USING\nBEGIN\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_copy;';\nEND;\n/",
+      "output": "ORA-00911: invalid character"
     }
   ]
 };
