@@ -1311,7 +1311,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1795940415500"></script>
+  <script src="topics-data.js?v=1795940698351"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -3455,6 +3455,9 @@
       if (pill) {
         pill.classList.add('hidden');
       }
+      document.querySelectorAll('.concept-return-banner').forEach(el => el.remove());
+      const footerBtn = document.getElementById('footerReturnRevisionBtn');
+      if (footerBtn) footerBtn.remove();
     }
 
     function returnToHardRevisionLocation() {
