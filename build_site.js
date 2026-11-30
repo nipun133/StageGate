@@ -35,6 +35,15 @@ const PLSQL_TOPIC_ORDER = [
   { id: 'plsql_triggers', title: '11. Database Triggers & Mutating Tables', folder: 'plsql_triggers' }
 ];
 
+const BIP_TOPIC_ORDER = [
+  { id: 'bip_catalog_folders_archive', title: '1. BI Catalog, Folders & Archive', folder: 'bip_catalog_folders_archive' },
+  { id: 'bip_data_model_datasets', title: '2. Data Model: Data Sets & Sample XML', folder: 'bip_data_model_datasets' },
+  { id: 'bip_lov_and_parameters', title: '3. Data Model: LOVs & Parameters', folder: 'bip_lov_and_parameters' },
+  { id: 'bip_triggers_flexfields_bursting', title: '4. Event Triggers, Flexfields & Bursting', folder: 'bip_triggers_flexfields_bursting' },
+  { id: 'bip_reports_and_layouts', title: '5. Creating Reports & Layout Templates', folder: 'bip_reports_and_layouts' },
+  { id: 'bip_scheduling_and_ess_jobs', title: '6. Scheduling Reports & ESS Jobs', folder: 'bip_scheduling_and_ess_jobs' }
+];
+
 const topicsData = [];
 
 for (const t of TOPIC_ORDER) {
@@ -63,6 +72,23 @@ for (const t of PLSQL_TOPIC_ORDER) {
       title: t.title,
       folder: t.folder,
       track: 'PLSQL',
+      content: rawContent,
+      examples: allConceptExamples[t.folder] || {}
+    });
+  } else {
+    console.warn(`Warning: ${notePath} not found!`);
+  }
+}
+
+for (const t of BIP_TOPIC_ORDER) {
+  const notePath = path.join(__dirname, 'BIP', t.folder, 'NOTES.md');
+  if (fs.existsSync(notePath)) {
+    const rawContent = fs.readFileSync(notePath, 'utf8');
+    topicsData.push({
+      id: t.id,
+      title: t.title,
+      folder: t.folder,
+      track: 'BIP',
       content: rawContent,
       examples: allConceptExamples[t.folder] || {}
     });

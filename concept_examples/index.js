@@ -26,5 +26,8 @@ module.exports = {
   plsql_procedures: require('./plsql_procedures'),
   plsql_functions: require('./plsql_functions'),
   plsql_packages: require('./plsql_packages'),
-  plsql_triggers: require('./plsql_triggers')
+  plsql_triggers: require('./plsql_triggers'),
+  bip_data_model_datasets: require('./bip_data_model_datasets'),
+  bip_lov_and_parameters: require('./bip_lov_and_parameters'),
+  bip_triggers_flexfields_bursting: require('./bip_triggers_flexfields_bursting')
 };
