@@ -666,6 +666,25 @@
           </div>
           <span id="sidebarPracticalsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">41 Qs</span>
         </button>
+
+        <button id="sidebarBipMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarBipMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarBipMcqsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>BIP Practice MCQs</span>
+                <span id="sidebarBipMcqsDot" class="hidden w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarBipMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">60 Qs</span>
+        </button>
       </div>
 
       <!-- Track Switcher: SQL vs PL/SQL vs BIP -->
@@ -1337,7 +1356,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796058987931"></script>
+  <script src="topics-data.js?v=1796059995317"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1427,6 +1446,31 @@
           if (sidebarPracticalsTitle) sidebarPracticalsTitle.className = "font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5";
           if (sidebarPracticalsDot) sidebarPracticalsDot.classList.add('hidden');
           if (sidebarPracticalsBadge) sidebarPracticalsBadge.className = "px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0";
+        }
+      }
+
+      const sidebarBipMcqs = document.getElementById('sidebarBipMcqsBtn');
+      const sidebarBipMcqsIconBox = document.getElementById('sidebarBipMcqsIconBox');
+      const sidebarBipMcqsTitle = document.getElementById('sidebarBipMcqsTitle');
+      const sidebarBipMcqsDot = document.getElementById('sidebarBipMcqsDot');
+      const sidebarBipMcqsBadge = document.getElementById('sidebarBipMcqsBadge');
+      if (sidebarBipMcqsBadge) {
+        const totalMcqs = (window.STAGE_GATE_BIP_MCQS || []).length || 60;
+        sidebarBipMcqsBadge.textContent = `${totalMcqs} Qs`;
+      }
+      if (sidebarBipMcqs) {
+        if (window.isBipMcqsActive) {
+          sidebarBipMcqs.className = "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r from-violet-950/60 via-zinc-900 to-zinc-900 border border-violet-500/60 text-white shadow-lg shadow-violet-950/40 cursor-pointer";
+          if (sidebarBipMcqsIconBox) sidebarBipMcqsIconBox.className = "w-6 h-6 rounded-lg bg-violet-500/20 text-violet-400 flex items-center justify-center shrink-0 border border-violet-500/40";
+          if (sidebarBipMcqsTitle) sidebarBipMcqsTitle.className = "font-bold text-white text-xs tracking-tight flex items-center gap-1.5";
+          if (sidebarBipMcqsDot) sidebarBipMcqsDot.classList.remove('hidden');
+          if (sidebarBipMcqsBadge) sidebarBipMcqsBadge.className = "px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40 text-[10px] font-mono font-bold shrink-0";
+        } else {
+          sidebarBipMcqs.className = "w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer";
+          if (sidebarBipMcqsIconBox) sidebarBipMcqsIconBox.className = "w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700";
+          if (sidebarBipMcqsTitle) sidebarBipMcqsTitle.className = "font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5";
+          if (sidebarBipMcqsDot) sidebarBipMcqsDot.classList.add('hidden');
+          if (sidebarBipMcqsBadge) sidebarBipMcqsBadge.className = "px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0";
         }
       }
 
@@ -1540,7 +1584,7 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
         const activeBorder = isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400');
@@ -1663,6 +1707,7 @@
       if (index < 0 || index >= topics.length) return;
       window.isHardRevisionActive = false;
       window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
         window.lastRevisionJump = null;
@@ -3721,6 +3766,7 @@
       window.activeRevisionView = revTrack;
       window.isHardRevisionActive = true;
       window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
       const hashName = revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision');
@@ -4004,6 +4050,9 @@
       } else if (hash === 'practicals') {
         loadPracticalsView();
         restored = true;
+      } else if (hash === 'bip-mcqs') {
+        loadBipMcqsView();
+        restored = true;
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash || ('topic-' + t.id) === hash);
         if (foundIdx !== -1) {
@@ -4025,6 +4074,9 @@
           restored = true;
         } else if (savedView === 'practicals') {
           loadPracticalsView();
+          restored = true;
+        } else if (savedView === 'bip-mcqs') {
+          loadBipMcqsView();
           restored = true;
         } else if (savedView !== null) {
           const idx = parseInt(savedView, 10);
@@ -4156,6 +4208,7 @@
     function loadPracticalsView() {
       window.isHardRevisionActive = false;
       window.isPracticalsActive = true;
+      window.isBipMcqsActive = false;
       hideRevisionReturnButton();
 
       try {
@@ -4259,6 +4312,7 @@
 
         const headerPracticalsBtn = document.getElementById('headerPracticalsBtn');
     const sidebarPracticalsBtn = document.getElementById('sidebarPracticalsBtn');
+    const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
 
     if (headerPracticalsBtn) {
       headerPracticalsBtn.addEventListener('click', () => {
@@ -4271,6 +4325,187 @@
         closeSidebar();
       });
     }
+    if (sidebarBipMcqsBtn) {
+      sidebarBipMcqsBtn.addEventListener('click', () => {
+        loadBipMcqsView();
+        closeSidebar();
+      });
+    }
+
+    window.bipMcqTopicFilter = 'ALL';
+    window.bipMcqRevealAll = false;
+
+    function getBipMcqAnswers() {
+      try {
+        return JSON.parse(localStorage.getItem('stage_gate_bip_mcq_answers') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    window.selectBipMcqOption = function(qId, optIdx) {
+      const answers = getBipMcqAnswers();
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_bip_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderBipMcqsContent(false);
+    };
+
+    window.filterBipMcqs = function(topicLabel) {
+      window.bipMcqTopicFilter = topicLabel;
+      renderBipMcqsContent(true);
+    };
+
+    window.toggleBipMcqsReveal = function() {
+      window.bipMcqRevealAll = !window.bipMcqRevealAll;
+      renderBipMcqsContent(false);
+    };
+
+    window.resetBipMcqs = function() {
+      if (!confirm('Reset all your selected BIP MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_bip_mcq_answers'); } catch (e) {}
+      window.bipMcqRevealAll = false;
+      renderBipMcqsContent(true);
+    };
+
+    function loadBipMcqsView() {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = true;
+      hideRevisionReturnButton();
+
+      try {
+        localStorage.setItem('stage_gate_active_view', 'bip-mcqs');
+        if (history.replaceState) {
+          history.replaceState(null, '', '#bip-mcqs');
+        } else {
+          location.hash = 'bip-mcqs';
+        }
+      } catch (e) {}
+
+      const mcqs = window.STAGE_GATE_BIP_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400';
+      topicBadge.textContent = `FUSION BIP • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'BIP Practice MCQs';
+
+      if (downloadRevisionBtn) {
+        downloadRevisionBtn.classList.add('hidden');
+        downloadRevisionBtn.classList.remove('flex');
+      }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+
+      renderNav();
+      renderBipMcqsContent(true);
+    }
+
+    function renderBipMcqsContent(scrollToTop = false) {
+      const prevScrollY = window.scrollY;
+      const mcqs = window.STAGE_GATE_BIP_MCQS || [];
+      const answers = getBipMcqAnswers();
+      const topicsList = ['ALL', ...Array.from(new Set(mcqs.map(q => q.topic)))];
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      mcqs.forEach(q => {
+        const picked = answers[String(q.id)];
+        if (picked !== undefined && picked !== null) {
+          answeredCount++;
+          if (picked === q.answer) correctCount++;
+        }
+      });
+
+      const filtered = window.bipMcqTopicFilter === 'ALL'
+        ? mcqs
+        : mcqs.filter(q => q.topic === window.bipMcqTopicFilter);
+
+      const filterBtnsHtml = topicsList.map(tp => {
+        const isSel = window.bipMcqTopicFilter === tp;
+        const count = tp === 'ALL' ? mcqs.length : mcqs.filter(q => q.topic === tp).length;
+        const label = tp === 'ALL' ? `All (${count})` : `${tp} (${count})`;
+        return `<button type="button" onclick="filterBipMcqs('${tp.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${isSel ? 'bg-violet-500/20 text-violet-300 border border-violet-400' : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'}">${label}</button>`;
+      }).join('');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const cardsHtml = filtered.map(q => {
+        const picked = answers[String(q.id)];
+        const hasPicked = picked !== undefined && picked !== null;
+        const showAnswer = hasPicked || window.bipMcqRevealAll;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = 'bg-zinc-900/70 hover:bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white';
+          let badgeCls = 'bg-zinc-800 text-zinc-400 border-zinc-700';
+          if (showAnswer) {
+            if (idx === q.answer) {
+              cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-200';
+              badgeCls = 'bg-emerald-500/30 text-emerald-300 border-emerald-500/50';
+            } else if (hasPicked && idx === picked && picked !== q.answer) {
+              cls = 'bg-rose-500/15 border-rose-500/60 text-rose-200';
+              badgeCls = 'bg-rose-500/30 text-rose-300 border-rose-500/50';
+            } else {
+              cls = 'bg-zinc-950/50 border-zinc-800/60 text-zinc-500';
+            }
+          }
+          return `
+            <button type="button" onclick="selectBipMcqOption(${q.id}, ${idx})" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${cls}">
+              <span class="w-5 h-5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+              <span class="leading-relaxed">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const explainHtml = showAnswer ? `
+          <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+            <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-violet-400'}">
+              ${hasPicked ? (picked === q.answer ? 'Correct! ' : `Incorrect (Answer: ${letters[q.answer]}). `) : `Answer: ${letters[q.answer]} — `}
+            </span>
+            ${escapeHtml(q.explanation)}
+          </div>
+        ` : '';
+
+        return `
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-4 sm:p-5 shadow space-y-3" id="bip-mcq-${q.id}">
+            <div class="flex items-center justify-between gap-2 border-b border-zinc-800/70 pb-2">
+              <span class="font-bold text-sm text-white">Question ${q.id}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">${escapeHtml(q.topic)}</span>
+            </div>
+            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${escapeHtml(q.question)}</div>
+            <div class="space-y-2 pt-1">${optionsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join('');
+
+      contentContainer.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-4 pb-16 pt-1">
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 font-bold">Score: ${correctCount}/${answeredCount}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Progress: ${answeredCount}/${mcqs.length}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleBipMcqsReveal()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${window.bipMcqRevealAll ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-700'}">
+                  ${window.bipMcqRevealAll ? 'Hide Unanswered' : 'Reveal All Answers'}
+                </button>
+                <button type="button" onclick="resetBipMcqs()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-zinc-800 transition cursor-pointer">Reset</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${filterBtnsHtml}</div>
+          </div>
+          ${cardsHtml}
+        </div>
+      `;
+
+      const topicNavFooter = document.getElementById('topicNavFooter');
+      if (topicNavFooter) topicNavFooter.innerHTML = '';
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+      }
+    }
 
     window.addEventListener('hashchange', () => {
       const hash = (location.hash || '').replace(/^#/, '').trim();
@@ -4282,9 +4517,11 @@
         if (!window.isHardRevisionActive || window.activeRevisionView !== 'BIP') loadRevisionSheet('BIP', true);
       } else if (hash === 'practicals') {
         if (!window.isPracticalsActive) loadPracticalsView();
+      } else if (hash === 'bip-mcqs') {
+        if (!window.isBipMcqsActive) loadBipMcqsView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }

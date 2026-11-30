@@ -2471,3 +2471,785 @@ window.STAGE_GATE_PRACTICALS = [
     "oldSlot": "40"
   }
 ];
+window.STAGE_GATE_BIP_MCQS = [
+  {
+    "id": 1,
+    "topic": "1. Catalog & Folders",
+    "question": "In Oracle Fusion Applications, which navigation path opens the full BI Publisher builder workspace where you can create Data Models, Reports, and run Archive/Unarchive?",
+    "options": [
+      "Setup and Maintenance -> Manage Reports",
+      "Tools -> Reports and Analytics -> Browse Catalog (/xmlpserver)",
+      "Tools -> Scheduled Processes -> Schedule New Process",
+      "Security Console -> BI Catalog Roles"
+    ],
+    "answer": 1,
+    "explanation": "Navigator -> Tools -> Reports and Analytics opens the panel, and clicking 'Browse Catalog' (or accessing /xmlpserver) opens the full BI Catalog to build Data Models, Reports, and Archive/Unarchive."
+  },
+  {
+    "id": 2,
+    "topic": "1. Catalog & Folders",
+    "question": "What are the file extensions when you individually Archive a BI Publisher Data Model and a BI Publisher Report?",
+    "options": [
+      "Data Model: .xdoz | Report: .xdmz",
+      "Data Model: .xdmz | Report: .xdoz",
+      "Data Model: .xdrz | Report: .xptz",
+      "Data Model: .xml | Report: .rtf"
+    ],
+    "answer": 1,
+    "explanation": "A Data Model (.xdm) archives as .xdmz, a Report (.xdo) archives as .xdoz, and an archived folder downloads as .xdrz / .catalog."
+  },
+  {
+    "id": 3,
+    "topic": "1. Catalog & Folders",
+    "question": "Why should you NEVER save production/team reports or ESS-linked reports inside 'My Folders'?",
+    "options": [
+      "My Folders only supports RTF templates, not Excel or PDF",
+      "My Folders is private to your user account and cannot be shared or reliably executed by other users/ESS jobs",
+      "My Folders deletes objects automatically after 7 days",
+      "Data Models cannot connect to ApplicationDB_FSCM inside My Folders"
+    ],
+    "answer": 1,
+    "explanation": "My Folders is a local personal workspace visible only to the creator; shared team reports and ESS jobs must reside inside /Shared Folders/Custom."
+  },
+  {
+    "id": 4,
+    "topic": "1. Catalog & Folders",
+    "question": "What happens if you directly customize an Oracle seeded report inside /Shared Folders/Financials/... without moving it to /Shared Folders/Custom?",
+    "options": [
+      "BI Publisher blocks saving inside seeded folders completely",
+      "Future Oracle Fusion patches or quarterly upgrades will overwrite the seeded folder and wipe out your changes",
+      "The report automatically switches to Read-Only XML format",
+      "Bursting stops working across all modules"
+    ],
+    "answer": 1,
+    "explanation": "Oracle patches/upgrades overwrite standard seeded folders. Using More -> Customize automatically places your modified copy safely inside /Shared Folders/Custom/..."
+  },
+  {
+    "id": 5,
+    "topic": "1. Catalog & Folders",
+    "question": "What does clicking 'More -> Customize' on a seeded BI Publisher report do in Oracle Fusion?",
+    "options": [
+      "Creates an identical linked copy inside /Shared Folders/Custom while preserving seeded ESS links",
+      "Downloads the report's .rtf template directly to your desktop",
+      "Deletes the original seeded report and replaces it in place",
+      "Converts a BI Publisher report into an OTBI Analysis"
+    ],
+    "answer": 0,
+    "explanation": "'More -> Customize' copies the report safely into /Shared Folders/Custom while keeping Fusion's seeded ESS / UI links pointing to your custom layout."
+  },
+  {
+    "id": 6,
+    "topic": "1. Catalog & Folders",
+    "question": "While migrating a report from DEV to PROD, you Archive and Unarchive ONLY the Report (.xdoz) file into /Shared Folders/Custom. What happens when a user runs it in PROD?",
+    "options": [
+      "It runs normally because the Data Model is embedded inside the .xdoz file",
+      "It fails with a 'Data model not found' error because .xdo only stores the path to the Data Model",
+      "It prompts the user to upload Sample Data at runtime",
+      "It runs using blank data without any error"
+    ],
+    "answer": 1,
+    "explanation": "A Report (.xdo) only stores a reference path to its Data Model (.xdm). You must Archive & Unarchive BOTH the Data Model and the Report (or their parent folder)."
+  },
+  {
+    "id": 7,
+    "topic": "1. Catalog & Folders",
+    "question": "When performing Unarchive in BI Catalog, what does selecting Replace = 'Old' do?",
+    "options": [
+      "Skips all existing objects regardless of date",
+      "Overwrites existing objects unconditionally",
+      "Overwrites an existing object only if the object in the destination is older than the archived copy",
+      "Archives the old objects before deleting them"
+    ],
+    "answer": 2,
+    "explanation": "During Unarchive: 'All' overwrites everything, 'None' skips existing items, and 'Old' overwrites only if the destination copy is older than the uploaded archive."
+  },
+  {
+    "id": 8,
+    "topic": "1. Catalog & Folders",
+    "question": "Which two checkboxes are available during 'Archive' in the BI Catalog to preserve access control and modification dates across pods?",
+    "options": [
+      "Keep Data & Keep Layouts",
+      "Keep Permissions & Keep Timestamps",
+      "Keep Bursting & Keep Schedules",
+      "Keep Parameters & Keep LOVs"
+    ],
+    "answer": 1,
+    "explanation": "The Archive dialog provides 'Keep Permissions' and 'Keep Timestamps' checkboxes."
+  },
+  {
+    "id": 9,
+    "topic": "1. Catalog & Folders",
+    "question": "Where do you configure which Fusion roles or users can View, Run, or Edit a custom folder in BI Catalog?",
+    "options": [
+      "Tools -> Scheduled Processes -> Security",
+      "Select Folder/Object -> More -> Permissions",
+      "Data Model -> Properties -> Access List",
+      "Report -> Schedule -> Notification"
+    ],
+    "answer": 1,
+    "explanation": "In BI Catalog, folder/object permissions (Read, Run, Write, Full Control) are managed via More -> Permissions."
+  },
+  {
+    "id": 10,
+    "topic": "2. Data Model & Data Sets",
+    "question": "Which of the following is the correct list of the 6 sections shown in the left navigation pane of the BI Publisher Data Model Editor?",
+    "options": [
+      "Data Sets, Layouts, Parameters, Bursting, Permissions, Schedules",
+      "Data Sets, Event Triggers, Flexfields, List of Values, Parameters, Bursting",
+      "SQL Queries, RTF Templates, ESS Jobs, LOVs, Parameters, Properties",
+      "Data Sources, Tables, Group Links, Filters, Schedules, Output"
+    ],
+    "answer": 1,
+    "explanation": "The Data Model left pane contains: Data Sets (Diagram), Event Triggers, Flexfields, List of Values, Parameters, and Bursting."
+  },
+  {
+    "id": 11,
+    "topic": "2. Data Model & Data Sets",
+    "question": "In Oracle Fusion Cloud, which Data Source should you select in a SQL Query Data Set when querying Financials, Procurement, or Supply Chain tables?",
+    "options": [
+      "ApplicationDB_HCM",
+      "ApplicationDB_CRM",
+      "ApplicationDB_FSCM",
+      "ORACLE_BI_EE"
+    ],
+    "answer": 2,
+    "explanation": "ApplicationDB_FSCM serves Financials, Procurement, Projects, and Supply Chain tables (while ApplicationDB_HCM serves HR/Payroll and ApplicationDB_CRM serves CX/Sales)."
+  },
+  {
+    "id": 12,
+    "topic": "2. Data Model & Data Sets",
+    "question": "Why is it best practice to provide clean aliases (like 'AS total_sal') for SQL expressions (like SUM(salary)) in a BIP Data Model query?",
+    "options": [
+      "Without aliases, Oracle throws ORA-00904 at schedule time",
+      "BI Publisher uses column names/aliases directly as the XML element tag names (<TOTAL_SAL>) referenced in templates",
+      "Column aliases automatically encrypt sensitive salary columns",
+      "Query Builder disables sorting unless every column has an alias"
+    ],
+    "answer": 1,
+    "explanation": "BIP generates XML tags directly from your SQL column names/aliases (e.g., <TOTAL_SAL>), which templates like RTF and eText bind to."
+  },
+  {
+    "id": 13,
+    "topic": "2. Data Model & Data Sets",
+    "question": "Which Data Set Type in BI Publisher allows you to visually pick tables, create joins by dragging columns, and generate SQL without typing it manually?",
+    "options": [
+      "XML File -> Visual Mapper",
+      "SQL Query -> Query Builder",
+      "Web Service -> WSDL Inspector",
+      "Bursting -> Split Builder"
+    ],
+    "answer": 1,
+    "explanation": "Inside the New Data Set - SQL Query dialog, clicking 'Query Builder' lets you pick tables and visually join columns to auto-generate the SELECT query."
+  },
+  {
+    "id": 14,
+    "topic": "2. Data Model & Data Sets",
+    "question": "When creating a master-detail hierarchy using two separate SQL Data Sets (G_DEPT and G_EMP) in the Data Model Diagram, how do you connect them?",
+    "options": [
+      "Write an UNION ALL inside G_DEPT",
+      "Click the key column gear menu (e.g., DEPARTMENT_ID) and choose 'Create Link' to the matching child element",
+      "Map them using Report Properties -> Link Data Sets",
+      "Add both queries inside the Bursting tab"
+    ],
+    "answer": 1,
+    "explanation": "In the Data Model Diagram, clicking the parent column menu and selecting 'Create Link' (or dragging) links parent-to-child groups to build nested XML."
+  },
+  {
+    "id": 15,
+    "topic": "2. Data Model & Data Sets",
+    "question": "What does the 'Type of SQL' dropdown option 'Non-Standard SQL' do inside a SQL Query Data Set?",
+    "options": [
+      "Lets you run PL/SQL anonymous blocks that return HTML",
+      "Bypasses BIP's strict SQL parser when valid DB-specific syntax (like certain WITH/hinted/dialect queries) is rejected by Standard SQL",
+      "Automatically converts SQL queries into OTBI subject areas",
+      "Allows running DDL commands like TRUNCATE TABLE"
+    ],
+    "answer": 1,
+    "explanation": "Standard SQL validates syntax strictly; selecting 'Non-Standard SQL' lets database-specific valid queries run without failing BIP's pre-parser."
+  },
+  {
+    "id": 16,
+    "topic": "2. Data Model & Data Sets",
+    "question": "When clicking 'View' on the Data tab of a Data Model, what is the default number of preview rows selected by BI Publisher?",
+    "options": [
+      "1 row",
+      "5 rows",
+      "25 rows",
+      "All rows"
+    ],
+    "answer": 1,
+    "explanation": "By default, the Data tab previews 5 rows (you can switch between 5, 10, 50, 100, or 200 rows)."
+  },
+  {
+    "id": 17,
+    "topic": "2. Data Model & Data Sets",
+    "question": "In the Data Model preview tab, what is the difference between 'Tree View' and 'Table View'?",
+    "options": [
+      "Tree View shows the hierarchical XML tags/structure; Table View shows rows and columns like a spreadsheet",
+      "Tree View exports PDF; Table View exports CSV",
+      "Tree View is only for ESS Jobs; Table View is only for Bursting",
+      "Tree View runs Event Triggers; Table View skips Event Triggers"
+    ],
+    "answer": 0,
+    "explanation": "Tree View displays the nested XML structure (<DATA_DS><G_1>...) while Table View formats the data into flat rows and columns."
+  },
+  {
+    "id": 18,
+    "topic": "2. Data Model & Data Sets",
+    "question": "What happens if you try to create an interactive BI Publisher Layout (.xpt) or click 'Create Report' when your Data Model does NOT have 'Save As Sample Data' clicked?",
+    "options": [
+      "BI Publisher auto-generates dummy rows for all columns",
+      "The Layout Editor cannot load XML fields or preview data until Sample Data is saved in the Data Model",
+      "The report saves as an eText template instead",
+      "Oracle runs the full production database query during drag-and-drop"
+    ],
+    "answer": 1,
+    "explanation": "You must click 'View' -> 'Save As Sample Data' on the Data tab first so BIP stores sample XML inside the .xdm for the Layout Editor and RTF XML exports."
+  },
+  {
+    "id": 19,
+    "topic": "2. Data Model & Data Sets",
+    "question": "Where in the Data Model can you specify a default fallback value (like '0' or 'N/A') whenever a SQL column returns NULL in the XML output?",
+    "options": [
+      "In the Report's Auto Run property",
+      "In the Element Properties ('Value If Null') inside the Data Model Diagram",
+      "In the Archive dialog",
+      "In the ESS Job Application Name"
+    ],
+    "answer": 1,
+    "explanation": "Clicking the gear icon on any element in the Data Model Diagram -> Properties allows setting 'Value If Null', 'XML Tag Name', and 'Display Name'."
+  },
+  {
+    "id": 20,
+    "topic": "3. LOVs & Parameters",
+    "question": "When creating a SQL Query List of Values (LOV) that selects TWO columns (SELECT department_name, department_id FROM departments), which column is displayed to the user and which is passed to the query parameter?",
+    "options": [
+      "Column 1 (department_name) is Passed Value | Column 2 (department_id) is Display Label",
+      "Column 1 (department_name) is Display Label | Column 2 (department_id) is Passed Value",
+      "Both columns are concatenated and passed together",
+      "BI Publisher ignores Column 2 unless you name it VALUE"
+    ],
+    "answer": 1,
+    "explanation": "In a 2-column BIP SQL LOV, Column 1 is always the Display Label shown in the dropdown, and Column 2 is the actual Value passed into :parameter."
+  },
+  {
+    "id": 21,
+    "topic": "3. LOVs & Parameters",
+    "question": "What happens if a SQL Query List of Values (LOV) returns only ONE column (e.g., SELECT DISTINCT status FROM invoices)?",
+    "options": [
+      "BI Publisher throws an error requiring at least 2 columns",
+      "That single column is used as both the Display Label and the Passed Value",
+      "The dropdown displays blank rows",
+      "Only the first row appears in the LOV"
+    ],
+    "answer": 1,
+    "explanation": "A 1-column SQL LOV uses that column as both what the user sees and what gets passed into the parameter."
+  },
+  {
+    "id": 22,
+    "topic": "3. LOVs & Parameters",
+    "question": "How do you reference a BI Publisher Parameter named 'p_dept_id' inside your Data Set SQL WHERE clause?",
+    "options": [
+      "WHERE department_id = &p_dept_id",
+      "WHERE department_id = :p_dept_id",
+      "WHERE department_id = $p_dept_id",
+      "WHERE department_id = @p_dept_id"
+    ],
+    "answer": 1,
+    "explanation": "BIP Data Set SQL queries reference Data Model parameters using a colon prefix (:p_dept_id), matching the Parameter Name."
+  },
+  {
+    "id": 23,
+    "topic": "3. LOVs & Parameters",
+    "question": "Which Parameter Type must you select if you want to attach a List of Values (LOV) dropdown to a parameter?",
+    "options": [
+      "Text",
+      "Menu",
+      "Date",
+      "Lookup"
+    ],
+    "answer": 1,
+    "explanation": "BIP Parameters have 3 main types: Text, Menu (attaches to an LOV), and Date."
+  },
+  {
+    "id": 24,
+    "topic": "3. LOVs & Parameters",
+    "question": "Which built-in expression can you enter in a Date Parameter's 'Default Value' field so it automatically defaults to today's system date?",
+    "options": [
+      "SYSDATE()",
+      "{$SYSDATE()$}",
+      ":TODAY",
+      "CURRENT_DATE"
+    ],
+    "answer": 1,
+    "explanation": "{$SYSDATE()$} is the special BIP default expression that dynamically populates today's date in a Date parameter."
+  },
+  {
+    "id": 25,
+    "topic": "3. LOVs & Parameters",
+    "question": "You want a Child Parameter (e.g., Employee LOV) to reload dynamically whenever a user changes the Parent Parameter (e.g., Department LOV). Which checkbox must be enabled on the Parent Parameter?",
+    "options": [
+      "Multiple Selection",
+      "Refresh other parameters on change",
+      "Can select all",
+      "Auto Run"
+    ],
+    "answer": 1,
+    "explanation": "'Refresh other parameters on change' triggers dependent/cascading parameters to re-query their LOVs whenever the parent parameter changes."
+  },
+  {
+    "id": 26,
+    "topic": "3. LOVs & Parameters",
+    "question": "When enabling 'Multiple Selection' on a Menu parameter, what change MUST you make in your Data Set SQL WHERE clause?",
+    "options": [
+      "Change '=' to 'LIKE'",
+      "Change '= :p_param' to 'IN (:p_param)'",
+      "Wrap ':p_param' in single quotes",
+      "Move the parameter into the HAVING clause"
+    ],
+    "answer": 1,
+    "explanation": "Multiple Selection passes a comma-separated list of values, so SQL must use IN (:p_param) instead of = :p_param."
+  },
+  {
+    "id": 27,
+    "topic": "3. LOVs & Parameters",
+    "question": "You enable 'Can select all' with 'NULL Value Passed' on a Menu parameter, and write 'WHERE department_id IN (:p_dept)'. What happens when the user chooses 'All'?",
+    "options": [
+      "All departments are returned",
+      "0 rows are returned because 'department_id IN (NULL)' evaluates to UNKNOWN",
+      "Oracle automatically rewrites IN (NULL) to IS NOT NULL",
+      "BI Publisher converts NULL to '%'"
+    ],
+    "answer": 1,
+    "explanation": "With 'NULL Value Passed', picking 'All' sends NULL. In Oracle SQL, col IN (NULL) is always UNKNOWN (0 rows), so you must write: WHERE (department_id IN (:p_dept) OR :p_dept IS NULL)."
+  },
+  {
+    "id": 28,
+    "topic": "3. LOVs & Parameters",
+    "question": "What risk occurs if you set 'Can select all' to 'All Values Passed' on a Menu parameter whose LOV contains 2,500 items?",
+    "options": [
+      "Oracle skips half the values silently",
+      "The query fails with ORA-01795 (maximum number of expressions in a list is 1000)",
+      "The parameter converts from Menu to Text automatically",
+      "Only 1 row is displayed per page"
+    ],
+    "answer": 1,
+    "explanation": "'All Values Passed' injects every LOV item into IN (...), hitting Oracle's 1,000-expression limit (ORA-01795). That is why 'NULL Value Passed' + 'OR :p IS NULL' is preferred."
+  },
+  {
+    "id": 29,
+    "topic": "3. LOVs & Parameters",
+    "question": "What does the 'Row Placement' number (1, 2, 3...) control on a Data Model Parameter?",
+    "options": [
+      "The SQL execution priority of the parameter",
+      "Which horizontal row of the report's parameter prompt bar displays that parameter",
+      "The maximum number of rows returned by the LOV",
+      "The position of the column inside the Excel export"
+    ],
+    "answer": 1,
+    "explanation": "Row Placement determines whether parameters appear side-by-side on Row 1 or wrapped neatly onto Row 2, Row 3, etc."
+  },
+  {
+    "id": 30,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "Which 3 Event Trigger types appear inside a BI Publisher Data Model?",
+    "options": [
+      "Before Report, After Report, On Error",
+      "Before Data, After Data, Schedule",
+      "Pre-Query, Post-Fetch, Pre-Print",
+      "Before Login, After Submit, Before Export"
+    ],
+    "answer": 1,
+    "explanation": "Data Models support three Event Trigger timings: Before Data, After Data, and Schedule."
+  },
+  {
+    "id": 31,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "What MUST a PL/SQL Event Trigger function return in BI Publisher, and what happens if a 'Schedule' trigger returns FALSE?",
+    "options": [
+      "Returns VARCHAR2; FALSE prints 'No Data' on the PDF",
+      "Returns BOOLEAN; FALSE skips the scheduled report run cleanly without sending empty output",
+      "Returns NUMBER; FALSE retries the job 3 times",
+      "Returns SYS_REFCURSOR; FALSE opens an empty Excel sheet"
+    ],
+    "answer": 1,
+    "explanation": "Event Triggers call a stored PL/SQL package function returning BOOLEAN. If a Schedule trigger returns FALSE, the scheduled job is skipped."
+  },
+  {
+    "id": 32,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "What is the purpose of the 'Flexfields' section in the Data Model left pane?",
+    "options": [
+      "Creating responsive mobile flexbox layouts",
+      "Pulling dynamic Oracle Key Flexfield (e.g., GL Accounting segments) or Descriptive Flexfield definitions without hardcoding SEGMENT1..30",
+      "Adding flexible runtime parameters to Excel exports",
+      "Converting fixed-width eText templates into CSV"
+    ],
+    "answer": 1,
+    "explanation": "The Flexfields section extracts dynamic Oracle Key Flexfields (KFF, such as GL#) and Descriptive Flexfields using lexical SQL placeholders."
+  },
+  {
+    "id": 33,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "What problem does BI Publisher 'Bursting' solve?",
+    "options": [
+      "Compresses large PDFs over 100 MB into ZIP files automatically",
+      "Runs a report once, splits the single XML output by a key (like Employee ID or Customer ID), and delivers each individual file to its own recipient",
+      "Runs 10 separate Data Models in parallel threads",
+      "Splits an RTF template across multiple pages horizontally"
+    ],
+    "answer": 1,
+    "explanation": "Bursting splits one report execution's XML into separate documents (e.g., 500 individual employee payslips) and delivers each to its respective Email/FTP/Content Server destination."
+  },
+  {
+    "id": 34,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "Inside a Bursting definition, what is the difference between 'Split By' and 'Deliver By'?",
+    "options": [
+      "Split By chooses the email server; Deliver By chooses PDF or Excel",
+      "Split By selects the XML element used to break the data into separate output documents; Deliver By selects the XML element that matches the 'KEY' column in the delivery SQL",
+      "Split By runs before SQL; Deliver By runs after ESS finishes",
+      "There is no difference; Oracle ignores Deliver By"
+    ],
+    "answer": 1,
+    "explanation": "'Split By' breaks the XML into chunks (e.g., /DATA_DS/G_1/EMP_ID), while 'Deliver By' specifies which element matches the Bursting SQL query's KEY column."
+  },
+  {
+    "id": 35,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "Which exact uppercase column aliases are mandatory in a standard BI Publisher Bursting SQL query?",
+    "options": [
+      "ID, REPORT_NAME, LANG, FORMAT, CHANNEL",
+      "KEY, TEMPLATE, LOCALE, OUTPUT_FORMAT, DEL_CHANNEL",
+      "SPLIT_KEY, LAYOUT, REGION, TYPE, TARGET",
+      "EMP_ID, XDO_PATH, ENCODING, EXT, EMAIL"
+    ],
+    "answer": 1,
+    "explanation": "BIP requires exact fixed uppercase aliases: KEY, TEMPLATE, LOCALE, OUTPUT_FORMAT, DEL_CHANNEL, plus optional OUTPUT_NAME and PARAMETER1..PARAMETER10."
+  },
+  {
+    "id": 36,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "In a Bursting SQL query using DEL_CHANNEL = 'EMAIL', what does PARAMETER1 represent and what must PARAMETER6 be set to in order to attach the PDF?",
+    "options": [
+      "PARAMETER1 = Subject | PARAMETER6 = 'attach'",
+      "PARAMETER1 = To Email Address | PARAMETER6 = 'true'",
+      "PARAMETER1 = From Email | PARAMETER6 = 'PDF'",
+      "PARAMETER1 = Attachment Name | PARAMETER6 = '1'"
+    ],
+    "answer": 1,
+    "explanation": "For EMAIL delivery: PARAMETER1 = To, 2 = CC, 3 = From, 4 = Subject, 5 = Body, and PARAMETER6 = 'true' (boolean string to attach the generated document!)."
+  },
+  {
+    "id": 37,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "You configured Bursting properly inside the Data Model, linked it to a Report, and scheduled it — yet NO emails were burst-delivered. What is the #1 forgotten step?",
+    "options": [
+      "Checking 'Auto Run' in Report Properties",
+      "Checking 'Enable Bursting' inside the Report (.xdo) Properties (and enabling Bursting in the Schedule Output tab)",
+      "Naming the template 'BURST_RTF'",
+      "Converting the Data Model into an ESS Job Set"
+    ],
+    "answer": 1,
+    "explanation": "Even with a valid Bursting definition in the Data Model, Bursting will NOT execute unless 'Enable Bursting' is checked in Report Properties (and selected in Schedule -> Output)."
+  },
+  {
+    "id": 38,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "What happens if a Bursting SQL query's 'TEMPLATE' value doesn't match the exact Layout Name defined on the Report (.xdo)?",
+    "options": [
+      "BI Publisher falls back to raw XML silently",
+      "The bursting job fails because it cannot find the specified template layout",
+      "BI Publisher uses the Data Model name as the layout",
+      "Oracle automatically creates an .xpt layout"
+    ],
+    "answer": 1,
+    "explanation": "The TEMPLATE alias in the bursting query must match the exact Layout name saved on the Report (.xdo), or bursting fails for that key."
+  },
+  {
+    "id": 39,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "Which delivery channels are natively supported by DEL_CHANNEL in BI Publisher Bursting?",
+    "options": [
+      "EMAIL, FTP, SFTP, PRINT, WCC (Content Server), FILE, FAX",
+      "WHATSAPP, SLACK, EMAIL only",
+      "SQL_TABLE, JSON_API, EMAIL",
+      "ESS_LOG, OTBI_DASHBOARD"
+    ],
+    "answer": 0,
+    "explanation": "BIP Bursting supports standard enterprise channels including EMAIL, FTP, SFTP, PRINT, WCC (WebCenter Content), FILE, and FAX."
+  },
+  {
+    "id": 40,
+    "topic": "4. Triggers, Flexfields & Bursting",
+    "question": "If you run a bursting-enabled report interactively by just clicking 'Open' in the catalog (without scheduling it), does bursting happen?",
+    "options": [
+      "Yes, every view triggers bursting emails immediately",
+      "No — Bursting runs ONLY when the report is submitted as a Scheduled Job (via BIP Scheduler or ESS)",
+      "Yes, if 'Auto Run' is unchecked",
+      "Only if the output format is CSV"
+    ],
+    "answer": 1,
+    "explanation": "Opening a report interactively renders it on screen for you; Bursting only executes during scheduled / background job runs."
+  },
+  {
+    "id": 41,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which relationship best describes BI Publisher Data Models (.xdm), Reports (.xdo), and Layouts?",
+    "options": [
+      "1 Data Model -> 1 Report -> 1 Layout (strictly 1:1:1)",
+      "1 Data Model can feed MANY Reports, and 1 Report can hold MANY Layouts (PDF, Excel, etc.)",
+      "1 Layout can belong to multiple Data Models without a Report",
+      "Reports must embed SQL directly if they have more than 2 layouts"
+    ],
+    "answer": 1,
+    "explanation": "One Data Model (.xdm) can be reused by multiple Reports (.xdo), and one Report can hold multiple Layouts (e.g., an RTF PDF layout and an Excel layout)."
+  },
+  {
+    "id": 42,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which tool is used to build RTF Templates offline with visual XML field mapping and previewing before uploading to BI Publisher?",
+    "options": [
+      "Oracle SQL Developer Plugin",
+      "Microsoft Word with Oracle BI Publisher Desktop Add-in",
+      "Adobe Acrobat Pro BI Plugin",
+      "Visual Studio Code XDO Extension"
+    ],
+    "answer": 1,
+    "explanation": "RTF templates are created offline in Microsoft Word using the Oracle BI Publisher Desktop Add-in and uploaded to the Report (.xdo)."
+  },
+  {
+    "id": 43,
+    "topic": "5. Reports & Layout Templates",
+    "question": "In an RTF template, which syntax repeats a table row or block for every record in group G_1 and closes the loop?",
+    "options": [
+      "LOOP G_1 ... END LOOP;",
+      "<?for-each:G_1?> ... <?end for-each?>",
+      "<while group='G_1'> ... </while>",
+      "FOR i IN G_1 ... NEXT"
+    ],
+    "answer": 1,
+    "explanation": "RTF templates use XSL/BI Publisher XML processing instructions like <?for-each:G_1?>, <?FIELD_NAME?>, <?if:condition?>...<?end if?>, and <?end for-each?>."
+  },
+  {
+    "id": 44,
+    "topic": "5. Reports & Layout Templates",
+    "question": "When should you choose an 'eText Template' instead of an RTF or Excel template in Oracle Fusion?",
+    "options": [
+      "For printable executive dashboards with pie charts",
+      "For Electronic Funds Transfer (EFT/ACH/SEPA) bank payment files or EDI fixed-position/delimited flat text files (.txt)",
+      "For multi-sheet Excel workbooks with SUM formulas",
+      "For interactive browser drill-down reports"
+    ],
+    "answer": 1,
+    "explanation": "eText templates generate structured fixed-position or character-delimited plain-text flat files required by banks (EFT/ACH/SEPA) and EDI systems."
+  },
+  {
+    "id": 45,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which commands inside an eText template table define the file format style (fixed vs delimited) and each record row?",
+    "options": [
+      "<?for-each?> and <?split?>",
+      "DEFINE (POSITION/DELIMITER), <NEW RECORD>, POSITION, LENGTH, and FORMAT",
+      "XDO_METADATA and XDO_GROUP",
+      "CREATE TABLE and INSERT ROW"
+    ],
+    "answer": 1,
+    "explanation": "eText templates are built as special command/data tables in Word (.rtf) using DEFINE, <NEW RECORD>, POSITION, LENGTH, and FORMAT."
+  },
+  {
+    "id": 46,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which BI Publisher template type requires a hidden sheet named 'XDO_METADATA' and named ranges like 'XDO_GROUP_?' to preserve native Excel formulas and multiple worksheets?",
+    "options": [
+      "RTF Template",
+      "eText Template",
+      "Excel Template (.xls/.xlsx)",
+      "BI Publisher Layout (.xpt)"
+    ],
+    "answer": 2,
+    "explanation": "Excel Templates use XDO_ named cells/groups and a hidden XDO_METADATA sheet to produce true multi-sheet spreadsheets with live Excel formulas."
+  },
+  {
+    "id": 47,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which layout template type is built online directly inside the browser and is the ONLY layout type supporting 'Interactive' View Mode?",
+    "options": [
+      "RTF Template (.rtf)",
+      "eText Template (.rtf)",
+      "BI Publisher Layout (.xpt)",
+      "Excel Template (.xlsx)"
+    ],
+    "answer": 2,
+    "explanation": "The browser-built BI Publisher Layout (.xpt) is the only template supporting live Interactive filtering/clicking in the report viewer."
+  },
+  {
+    "id": 48,
+    "topic": "5. Reports & Layout Templates",
+    "question": "For a heavy report that fetches millions of rows across multiple optional parameters, what should you change in Report -> Properties?",
+    "options": [
+      "Enable Auto Run so it caches immediately",
+      "Uncheck 'Auto Run' so the report waits for the user to enter parameters and click 'Apply' before querying the DB",
+      "Disable all PDF output",
+      "Set Default Format to XML only"
+    ],
+    "answer": 1,
+    "explanation": "'Auto Run' is checked by default, meaning BIP runs the SQL immediately when opened. Unchecking 'Auto Run' forces BIP to wait for parameters + 'Apply'."
+  },
+  {
+    "id": 49,
+    "topic": "5. Reports & Layout Templates",
+    "question": "Which output format returns the raw XML extracted by the Data Model without applying any RTF/Excel styling (useful for debugging)?",
+    "options": [
+      "HTML",
+      "Data (XML)",
+      "RTF",
+      "Interactive"
+    ],
+    "answer": 1,
+    "explanation": "Selecting 'Data' (or XML) as the output format outputs the pure XML payload from the Data Model."
+  },
+  {
+    "id": 50,
+    "topic": "5. Reports & Layout Templates",
+    "question": "How do you prevent users from exporting an official Legal Invoice report into an editable format like CSV or RTF?",
+    "options": [
+      "Delete the Data Model",
+      "In the Report's Properties / View a List settings, uncheck CSV and RTF from allowed Output Formats (leaving only PDF)",
+      "Add a Schedule Trigger returning FALSE",
+      "Change the Data Model source to ORACLE_BI_EE"
+    ],
+    "answer": 1,
+    "explanation": "Inside the Report Editor ('View a List' / Properties), you can control the Default Format and selectively uncheck unwanted Output Formats per layout."
+  },
+  {
+    "id": 51,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "Which 5 tabs appear on the BI Publisher 'Schedule Report Job' screen?",
+    "options": [
+      "Data, Layout, Email, Frequency, Permissions",
+      "General, Output, Schedule, Notification, Diagnostic",
+      "Parameters, Template, Bursting, Trigger, History",
+      "Input, Format, Cron, Alerts, Audit"
+    ],
+    "answer": 1,
+    "explanation": "The BIP Scheduler screen consists of 5 tabs: General (parameters), Output (format/destination/bursting), Schedule (timing/triggers), Notification (status emails), and Diagnostic."
+  },
+  {
+    "id": 52,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "Where inside the BI Publisher Scheduler screen do you instruct the scheduled job to use your Bursting delivery query instead of manual delivery settings?",
+    "options": [
+      "General tab -> Enable Bursting",
+      "Output tab -> Check 'Use Bursting Definition to Determine Output & Delivery Destination'",
+      "Schedule tab -> Split Output",
+      "Notification tab -> Burst Recipients"
+    ],
+    "answer": 1,
+    "explanation": "On the Output tab of Schedule Report Job, checking 'Use Bursting Definition to Determine Output & Delivery Destination' activates bursting for that scheduled run."
+  },
+  {
+    "id": 53,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "Where in Reports & Analytics (/xmlpserver) do you check whether a BIP scheduled report succeeded or failed, and download its past output?",
+    "options": [
+      "Data Model -> Data Tab",
+      "Open -> Report Job History (or More -> History on the report)",
+      "My Folders -> Drafts",
+      "Setup and Maintenance -> Manage Job Logs"
+    ],
+    "answer": 1,
+    "explanation": "Report Job History shows status (Success, Failed, Paused), execution diagnostics, and downloadable outputs of past BIP scheduled jobs."
+  },
+  {
+    "id": 54,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "What is the main advantage of registering a BI Publisher report as an ESS Job instead of only scheduling it in BIP?",
+    "options": [
+      "ESS Jobs remove the need for any Data Model",
+      "End users run it from Navigator -> Tools -> Scheduled Processes, it integrates cleanly with Job Sets & Fusion RBAC security, without visiting /xmlpserver",
+      "ESS Jobs allow running DDL inside SQL queries",
+      "ESS Jobs make RTF templates support Interactive mode"
+    ],
+    "answer": 1,
+    "explanation": "ESS exposes the report cleanly inside Tools -> Scheduled Processes, supports chaining inside ESS Job Sets, and enforces Fusion role privileges."
+  },
+  {
+    "id": 55,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "In Setup and Maintenance, which task is used to register a custom BIP Report as an ESS Scheduled Process for Financials or Supply Chain?",
+    "options": [
+      "Manage BI Catalog Folders",
+      "Manage Enterprise Scheduler Job Definitions and Job Sets for Financial, Supply Chain Management, and Related Applications",
+      "Manage Custom RTF Templates",
+      "Schedule New Process"
+    ],
+    "answer": 1,
+    "explanation": "You register custom BIP ESS Jobs via 'Manage Enterprise Scheduler Job Definitions and Job Sets for ...' (FSCM, HCM, or CRM depending on module)."
+  },
+  {
+    "id": 56,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "When defining an ESS Job for a BI Publisher report, what MUST the 'Job Type' field be set to?",
+    "options": [
+      "PLSQLJobType",
+      "BIPJobType",
+      "JavaJobType",
+      "OTBIJobType"
+    ],
+    "answer": 1,
+    "explanation": "A BI Publisher report registered in ESS MUST use Job Type = 'BIPJobType'."
+  },
+  {
+    "id": 57,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "Which 'Report ID' format is correct when registering a BIP Report located in Custom -> Financials as an ESS Job?",
+    "options": [
+      "InvoiceReport",
+      "/Shared Folders/Custom/Financials/InvoiceReport",
+      "/Custom/Financials/InvoiceReport.xdo",
+      "/Custom/Financials/InvoiceReport.xdm"
+    ],
+    "answer": 2,
+    "explanation": "In ESS Job Definition, Report ID takes the catalog path starting under /Shared Folders (i.e., /Custom/...) AND strictly requires the '.xdo' extension at the end!"
+  },
+  {
+    "id": 58,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "You defined an ESS Job with 2 parameters matching your Data Model's 2 parameters (P_FROM_DATE, P_DEPT_ID), but reversed their order in ESS. What happens?",
+    "options": [
+      "ESS automatically reorders parameters by name",
+      "The job passes P_DEPT_ID into P_FROM_DATE and fails because ESS maps parameters to BIP by sequence order",
+      "ESS drops the second parameter silently",
+      "BIP displays an interactive dialog asking you to match them"
+    ],
+    "answer": 1,
+    "explanation": "CRITICAL ESS Trap: ESS passes parameters to the BIP report positionally (1st, 2nd, 3rd...), so the parameter sequence in ESS MUST match the Data Model parameter order!"
+  },
+  {
+    "id": 59,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "Which checkbox inside the ESS Job Definition must be checked so end users can search and run the job from Tools -> Scheduled Processes?",
+    "options": [
+      "Auto Run",
+      "Enable submission from Scheduled Processes",
+      "Allow Multiple Selection",
+      "Enable Bursting"
+    ],
+    "answer": 1,
+    "explanation": "If 'Enable submission from Scheduled Processes' is unchecked, the ESS job stays hidden and cannot be submitted in Scheduled Processes."
+  },
+  {
+    "id": 60,
+    "topic": "6. Scheduling & ESS Jobs",
+    "question": "True or False: When you register a BIP Report with a Menu LOV parameter as an ESS Job, ESS automatically reuses the Data Model's BIP SQL LOV dropdown.",
+    "options": [
+      "True — ESS pulls all LOVs directly from the .xdm file",
+      "False — ESS parameters require defining/attaching separate ESS List of Values Sources inside Setup and Maintenance",
+      "True — as long as 'Can select all' is checked",
+      "True — for Fixed Data LOVs only"
+    ],
+    "answer": 1,
+    "explanation": "ESS Scheduled Processes does NOT read BIP's Data Model LOVs automatically; if you want dropdown LOVs in Scheduled Processes, you configure ESS List of Values Sources separately."
+  }
+];

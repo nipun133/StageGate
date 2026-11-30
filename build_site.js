@@ -108,10 +108,16 @@ if (fs.existsSync(practicalsPath)) {
   practicalsData = JSON.parse(fs.readFileSync(practicalsPath, 'utf8'));
 }
 
+const bipMcqsPath = path.join(__dirname, 'BIP', 'bip_mcqs.json');
+let bipMcqsData = [];
+if (fs.existsSync(bipMcqsPath)) {
+  bipMcqsData = JSON.parse(fs.readFileSync(bipMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');
