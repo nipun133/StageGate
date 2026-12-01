@@ -1356,7 +1356,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796060522679"></script>
+  <script src="topics-data.js?v=1796127689001"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4415,9 +4415,20 @@
         }
       });
 
-      const filtered = window.bipMcqTopicFilter === 'ALL'
+      const baseFiltered = window.bipMcqTopicFilter === 'ALL'
         ? mcqs
         : mcqs.filter(q => q.topic === window.bipMcqTopicFilter);
+
+      function getMcqSortRank(q) {
+        const picked = answers[String(q.id)];
+        if (picked === undefined || picked === null) return 1; // Unanswered
+        return picked !== q.answer ? 0 : 2;                    // 0 = Wrong (top), 2 = Correct (bottom)
+      }
+
+      const filtered = [...baseFiltered].sort((a, b) => {
+        const rankDiff = getMcqSortRank(a) - getMcqSortRank(b);
+        return rankDiff !== 0 ? rankDiff : (a.id - b.id);
+      });
 
       const filterBtnsHtml = topicsList.map(tp => {
         const isSel = window.bipMcqTopicFilter === tp;
