@@ -127,4 +127,11 @@ if (fs.existsSync(indexPath)) {
   fs.writeFileSync(indexPath, html, 'utf8');
 }
 
+const swPath = path.join(publicDir, 'sw.js');
+if (fs.existsSync(swPath)) {
+  let sw = fs.readFileSync(swPath, 'utf8');
+  sw = sw.replace(/const CACHE_NAME = 'stage-gate-offline-[^']*';/, `const CACHE_NAME = 'stage-gate-offline-v${buildTimestamp}';`);
+  fs.writeFileSync(swPath, sw, 'utf8');
+}
+
 console.log(`Successfully compiled ${topicsData.length} topics with clean markdown and concept examples object. Cache-buster: ${buildTimestamp}`);
