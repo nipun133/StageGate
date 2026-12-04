@@ -1148,7 +1148,7 @@
       };
 
       function processSnapshot(docSnap) {
-        if (!navigator.onLine && !docSnap.exists()) {
+        if ((!navigator.onLine || (docSnap.metadata && docSnap.metadata.fromCache)) && !docSnap.exists()) {
           return;
         }
         if (activeWrites > 0) {
@@ -1326,7 +1326,7 @@
               }
             });
           }
-        } else {
+        } else if (navigator.onLine && docSnap.exists()) {
           // Read-only visitors never merge stale localStorage back to Firestore
           for (const key of allHighlightKeys) {
             if (!(key in firestoreData) && localStorage.getItem(key) !== null) {
@@ -1362,7 +1362,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796394423893"></script>
+  <script src="topics-data.js?v=1796394460610"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
