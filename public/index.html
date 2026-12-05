@@ -1415,7 +1415,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796483787670"></script>
+  <script src="topics-data.js?v=1796485137422"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1891,10 +1891,11 @@
       if (topicNavFooter) {
         let returnBtnHtml = '';
         if (window.lastRevisionJump) {
+          const retLabel = escapeHtml(window.lastRevisionJump.returnLabel || 'Return to Revision');
           returnBtnHtml = `
             <button id="footerReturnRevisionBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
               <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-              <span>Return to Revision</span>
+              <span>${retLabel}</span>
             </button>
           `;
         }
@@ -3455,10 +3456,11 @@
         document.body.appendChild(pill);
       }
 
+      const retLabel = escapeHtml((jumpContext && jumpContext.returnLabel) || 'Return to Revision');
       pill.innerHTML = `
         <button type="button" id="returnToRevisionActionBtn" class="flex items-center gap-2 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
           <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-          <span class="text-zinc-100">Return to Revision</span>
+          <span class="text-zinc-100">${retLabel}</span>
         </button>
         <span class="w-px h-3.5 bg-zinc-700"></span>
         <button type="button" id="dismissRevisionReturnBtn" class="p-1 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition cursor-pointer" title="Dismiss return button">
@@ -3496,7 +3498,22 @@
     function returnToHardRevisionLocation() {
       const jump = window.lastRevisionJump;
       hideRevisionReturnButton();
-      if (jump) {
+      if (jump && jump.mcqType) {
+        if (jump.mcqType === 'SQL') loadSqlMcqsView(false);
+        else if (jump.mcqType === 'PLSQL') loadPlsqlMcqsView(false);
+        else if (jump.mcqType === 'BIP') loadBipMcqsView(false);
+        window.lastRevisionJump = null;
+        setTimeout(() => {
+          const card = jump.cardId ? document.getElementById(jump.cardId) : null;
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.add('ring-2', 'ring-emerald-400', 'transition-all', 'duration-500');
+            setTimeout(() => card.classList.remove('ring-2', 'ring-emerald-400'), 1800);
+          } else if (typeof jump.scrollY === 'number') {
+            window.scrollTo({ top: jump.scrollY, behavior: 'instant' });
+          }
+        }, 60);
+      } else if (jump) {
         if (jump.revTrack) window.activeRevisionView = jump.revTrack;
         loadHardRevision(false, jump.cardId, jump.scrollY);
         window.lastRevisionJump = null;
@@ -4607,7 +4624,7 @@
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end">
                 ${topicBadgeHtml}
-                <button type="button" onclick="${cfg.onContextFn}('${escapeHtml(q.topic).replace(/'/g, "\\'")}')" title="Open related topic notes" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center gap-1">
+                <button type="button" onclick="${cfg.onContextFn}('${escapeHtml(q.topic).replace(/'/g, "\\'")}', ${q.id}, '${escapeHtml(q.conceptId || '').replace(/'/g, "\\'")}')" title="Open related topic notes" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center gap-1">
                   <span>Context</span>
                   <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
                 </button>
@@ -4672,15 +4689,24 @@
       window.bipMcqRevealAll = false;
       renderBipMcqsContent(true);
     };
-    window.openBipMcqContext = function(topicLabel) {
+    window.openBipMcqContext = function(topicLabel, qId, conceptId) {
       const m = (topicLabel || '').match(/^(\d+)\./);
       const num = m ? parseInt(m[1], 10) : 1;
       const bipTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'BIP');
       const target = bipTopics[num - 1] || bipTopics[0];
-      if (target) loadTopic(target.i);
+      const cm = (conceptId || '').match(/\.(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      if (target) {
+        jumpToConcept(target.i, conceptNum, {
+          mcqType: 'BIP',
+          returnLabel: 'Return to BIP MCQs',
+          cardId: qId ? `bip-mcq-${qId}` : null,
+          scrollY: window.scrollY
+        });
+      }
     };
 
-    function loadBipMcqsView() {
+    function loadBipMcqsView(scrollToTop = true) {
       window.isHardRevisionActive = false;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = true;
@@ -4701,7 +4727,7 @@
       const copySpan = copyAllBtn.querySelector('span');
       if (copySpan) copySpan.textContent = 'Copy MCQs';
       renderNav();
-      renderBipMcqsContent(true);
+      renderBipMcqsContent(scrollToTop);
     }
 
     function renderBipMcqsContent(scrollToTop = false) {
@@ -4736,15 +4762,24 @@
       window.sqlMcqRevealAll = false;
       renderSqlMcqsContent(true);
     };
-    window.openSqlMcqContext = function(topicLabel) {
+    window.openSqlMcqContext = function(topicLabel, qId, conceptId) {
       const m = (topicLabel || '').match(/^(\d+)\./);
       const num = m ? parseInt(m[1], 10) : 1;
       const sqlTopics = topics.map((t, i) => ({ t, i })).filter(x => (x.t.track || 'SQL') === 'SQL' && x.t.id !== 'general_knowledge');
       const target = sqlTopics[num - 1] || sqlTopics[0];
-      if (target) loadTopic(target.i);
+      const cm = (conceptId || '').match(/\.(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      if (target) {
+        jumpToConcept(target.i, conceptNum, {
+          mcqType: 'SQL',
+          returnLabel: 'Return to SQL MCQs',
+          cardId: qId ? `sql-mcq-${qId}` : null,
+          scrollY: window.scrollY
+        });
+      }
     };
 
-    function loadSqlMcqsView() {
+    function loadSqlMcqsView(scrollToTop = true) {
       window.isHardRevisionActive = false;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
@@ -4765,7 +4800,7 @@
       const copySpan = copyAllBtn.querySelector('span');
       if (copySpan) copySpan.textContent = 'Copy MCQs';
       renderNav();
-      renderSqlMcqsContent(true);
+      renderSqlMcqsContent(scrollToTop);
     }
 
     function renderSqlMcqsContent(scrollToTop = false) {
@@ -4800,15 +4835,24 @@
       window.plsqlMcqRevealAll = false;
       renderPlsqlMcqsContent(true);
     };
-    window.openPlsqlMcqContext = function(topicLabel) {
+    window.openPlsqlMcqContext = function(topicLabel, qId, conceptId) {
       const m = (topicLabel || '').match(/^(\d+)\./);
       const num = m ? parseInt(m[1], 10) : 1;
       const plsqlTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'PLSQL');
       const target = plsqlTopics[num - 1] || plsqlTopics[0];
-      if (target) loadTopic(target.i);
+      const cm = (conceptId || '').match(/\.(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      if (target) {
+        jumpToConcept(target.i, conceptNum, {
+          mcqType: 'PLSQL',
+          returnLabel: 'Return to PL/SQL MCQs',
+          cardId: qId ? `plsql-mcq-${qId}` : null,
+          scrollY: window.scrollY
+        });
+      }
     };
 
-    function loadPlsqlMcqsView() {
+    function loadPlsqlMcqsView(scrollToTop = true) {
       window.isHardRevisionActive = false;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
@@ -4829,7 +4873,7 @@
       const copySpan = copyAllBtn.querySelector('span');
       if (copySpan) copySpan.textContent = 'Copy MCQs';
       renderNav();
-      renderPlsqlMcqsContent(true);
+      renderPlsqlMcqsContent(scrollToTop);
     }
 
     function renderPlsqlMcqsContent(scrollToTop = false) {
