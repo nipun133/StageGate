@@ -1,8 +1,12 @@
 module.exports = {
   "1": [
     {
-      "sql": "-- Standard: Spec exposes public procedure; Body implements logic and hides private variables\nCREATE OR REPLACE PACKAGE counter_pkg IS\n  PROCEDURE increment_and_show;\nEND counter_pkg;\n/\nCREATE OR REPLACE PACKAGE BODY counter_pkg IS\n  v_calls NUMBER := 0; -- Private state hidden outside package\n  PROCEDURE increment_and_show IS\n  BEGIN\n    v_calls := v_calls + 1;\n    DBMS_OUTPUT.PUT_LINE('Call count: ' || v_calls);\n  END;\nEND counter_pkg;\n/",
-      "output": "Package created.\nPackage body created."
+      "sql": "-- Standard: Spec exposes public procedure; Body implements logic and hides private variables\nCREATE OR REPLACE PACKAGE counter_pkg IS\n  PROCEDURE increment_and_show;\nEND counter_pkg;\n/\nCREATE OR REPLACE PACKAGE BODY counter_pkg IS\n  v_calls NUMBER := 0; -- Private state hidden outside package\n  PROCEDURE increment_and_show IS\n  BEGIN\n    v_calls := v_calls + 1;\n    DBMS_OUTPUT.PUT_LINE('Call count: ' || v_calls);\n  END;\nEND counter_pkg;\n/\nEXEC counter_pkg.increment_and_show;\nEXEC counter_pkg.increment_and_show;",
+      "output": "Package created.\nPackage body created.\n\nCall count: 1\nCall count: 2"
+    },
+    {
+      "sql": "-- Exam Trap: Accessing a private Body variable from outside the package fails compilation\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(counter_pkg.v_calls); -- v_calls is NOT in the Spec!\nEND;\n/",
+      "output": "PLS-00302: component 'V_CALLS' must be declared"
     }
   ],
   "2": [
