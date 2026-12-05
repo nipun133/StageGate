@@ -670,6 +670,24 @@
           <span id="sidebarPracticalsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">41 Qs</span>
         </button>
 
+        <button id="sidebarSqlMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarSqlMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarSqlMcqsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>SQL Practice MCQs</span>
+                <span id="sidebarSqlMcqsDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarSqlMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">180 Qs</span>
+        </button>
+
         <button id="sidebarBipMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarBipMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
@@ -1379,7 +1397,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796458508473"></script>
+  <script src="topics-data.js?v=1796459780313"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1497,7 +1515,21 @@
         }
       }
 
-      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      const isSqlMcqsActive = Boolean(window.isSqlMcqsActive);
+      const sSqlMcqsBadge = document.getElementById('sidebarSqlMcqsBadge');
+      if (sSqlMcqsBadge) {
+        sSqlMcqsBadge.textContent = `${(window.STAGE_GATE_SQL_MCQS || []).length || 180} Qs`;
+      }
+      applySidebarBtnState(
+        document.getElementById('sidebarSqlMcqsBtn'),
+        document.getElementById('sidebarSqlMcqsIconBox'),
+        document.getElementById('sidebarSqlMcqsTitle'),
+        document.getElementById('sidebarSqlMcqsDot'),
+        sSqlMcqsBadge,
+        isSqlMcqsActive, 'emerald'
+      );
+
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
       applySidebarBtnState(
         document.getElementById('sidebarErpBtn'),
         document.getElementById('sidebarErpIconBox'),
@@ -1620,7 +1652,7 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
         const activeBorder = isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400');
@@ -1744,6 +1776,7 @@
       window.isHardRevisionActive = false;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
         window.lastRevisionJump = null;
@@ -3806,6 +3839,7 @@
       window.isHardRevisionActive = true;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
       const hashName = revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision');
@@ -4092,6 +4126,9 @@
       } else if (hash === 'bip-mcqs') {
         loadBipMcqsView();
         restored = true;
+      } else if (hash === 'sql-mcqs') {
+        loadSqlMcqsView();
+        restored = true;
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash || ('topic-' + t.id) === hash);
         if (foundIdx !== -1) {
@@ -4116,6 +4153,9 @@
           restored = true;
         } else if (savedView === 'bip-mcqs') {
           loadBipMcqsView();
+          restored = true;
+        } else if (savedView === 'sql-mcqs') {
+          loadSqlMcqsView();
           restored = true;
         } else if (savedView !== null) {
           const idx = parseInt(savedView, 10);
@@ -4248,6 +4288,7 @@
       window.isHardRevisionActive = false;
       window.isPracticalsActive = true;
       window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
       hideRevisionReturnButton();
 
       try {
@@ -4351,6 +4392,7 @@
 
         const headerPracticalsBtn = document.getElementById('headerPracticalsBtn');
     const sidebarPracticalsBtn = document.getElementById('sidebarPracticalsBtn');
+    const sidebarSqlMcqsBtn = document.getElementById('sidebarSqlMcqsBtn');
     const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
     const sidebarErpBtn = document.getElementById('sidebarErpBtn');
 
@@ -4362,6 +4404,12 @@
     if (sidebarPracticalsBtn) {
       sidebarPracticalsBtn.addEventListener('click', () => {
         loadPracticalsView();
+        closeSidebar();
+      });
+    }
+    if (sidebarSqlMcqsBtn) {
+      sidebarSqlMcqsBtn.addEventListener('click', () => {
+        loadSqlMcqsView();
         closeSidebar();
       });
     }
@@ -4379,88 +4427,21 @@
       });
     }
 
-    window.bipMcqTopicFilter = 'ALL';
-    window.bipMcqRevealAll = false;
-
-    function getBipMcqAnswers() {
+    function getMcqAnswersMap(storageKey) {
       try {
-        return JSON.parse(localStorage.getItem('stage_gate_bip_mcq_answers') || '{}');
+        return JSON.parse(localStorage.getItem(storageKey) || '{}');
       } catch (e) {
         return {};
       }
     }
 
-    window.selectBipMcqOption = function(qId, optIdx) {
-      const answers = getBipMcqAnswers();
-      answers[String(qId)] = optIdx;
-      try { localStorage.setItem('stage_gate_bip_mcq_answers', JSON.stringify(answers)); } catch (e) {}
-      renderBipMcqsContent(false);
-    };
-
-    window.filterBipMcqs = function(topicLabel) {
-      window.bipMcqTopicFilter = topicLabel;
-      renderBipMcqsContent(true);
-    };
-
-    window.toggleBipMcqsReveal = function() {
-      window.bipMcqRevealAll = !window.bipMcqRevealAll;
-      renderBipMcqsContent(false);
-    };
-
-    window.resetBipMcqs = function() {
-      if (!confirm('Reset all your selected BIP MCQ answers?')) return;
-      try { localStorage.removeItem('stage_gate_bip_mcq_answers'); } catch (e) {}
-      window.bipMcqRevealAll = false;
-      renderBipMcqsContent(true);
-    };
-
-    window.openBipMcqContext = function(topicLabel) {
-      const m = (topicLabel || '').match(/^(\d+)\./);
-      const num = m ? parseInt(m[1], 10) : 1;
-      const bipTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'BIP');
-      const target = bipTopics[num - 1] || bipTopics[0];
-      if (target) {
-        loadTopic(target.i);
-      }
-    };
-
-    function loadBipMcqsView() {
-      window.isHardRevisionActive = false;
-      window.isPracticalsActive = false;
-      window.isBipMcqsActive = true;
-      hideRevisionReturnButton();
-
-      try {
-        localStorage.setItem('stage_gate_active_view', 'bip-mcqs');
-        if (history.replaceState) {
-          history.replaceState(null, '', '#bip-mcqs');
-        } else {
-          location.hash = 'bip-mcqs';
-        }
-      } catch (e) {}
-
-      const mcqs = window.STAGE_GATE_BIP_MCQS || [];
-      topicBadge.classList.remove('hidden');
-      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400';
-      topicBadge.textContent = `FUSION BIP • ${mcqs.length} MCQS`;
-      currentTopicTitle.textContent = 'BIP Practice MCQs';
-
-      if (downloadRevisionBtn) {
-        downloadRevisionBtn.classList.add('hidden');
-        downloadRevisionBtn.classList.remove('flex');
-      }
-      const copySpan = copyAllBtn.querySelector('span');
-      if (copySpan) copySpan.textContent = 'Copy MCQs';
-
-      renderNav();
-      renderBipMcqsContent(true);
-    }
-
-    function renderBipMcqsContent(scrollToTop = false) {
+    function renderInteractiveMcqBank(cfg, scrollToTop = false) {
       const prevScrollY = window.scrollY;
-      const mcqs = window.STAGE_GATE_BIP_MCQS || [];
-      const answers = getBipMcqAnswers();
+      const mcqs = cfg.mcqs || [];
+      const answers = getMcqAnswersMap(cfg.storageKey);
       const topicsList = ['ALL', ...Array.from(new Set(mcqs.map(q => q.topic)))];
+      const curFilter = window[cfg.filterKey] || 'ALL';
+      const revealAll = Boolean(window[cfg.revealKey]);
 
       let answeredCount = 0;
       let correctCount = 0;
@@ -4472,14 +4453,15 @@
         }
       });
 
-      const baseFiltered = window.bipMcqTopicFilter === 'ALL'
+      const baseFiltered = curFilter === 'ALL'
         ? mcqs
-        : mcqs.filter(q => q.topic === window.bipMcqTopicFilter);
+        : mcqs.filter(q => q.topic === curFilter);
 
       function getMcqSortRank(q) {
         const picked = answers[String(q.id)];
-        if (picked === undefined || picked === null) return 1; // Unanswered
-        return picked !== q.answer ? 0 : 2;                    // 0 = Wrong (top), 2 = Correct (bottom)
+        if (picked === undefined || picked !== undefined && picked === null) return 1;
+        if (picked === undefined || picked === null) return 1;
+        return picked !== q.answer ? 0 : 2;
       }
 
       const filtered = [...baseFiltered].sort((a, b) => {
@@ -4487,18 +4469,28 @@
         return rankDiff !== 0 ? rankDiff : (a.id - b.id);
       });
 
+      const accentPill = cfg.accent === 'emerald'
+        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400'
+        : 'bg-violet-500/20 text-violet-300 border border-violet-400';
+      const topicPill = cfg.accent === 'emerald'
+        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+        : 'bg-violet-500/10 text-violet-400 border border-violet-500/20';
+      const scorePill = cfg.accent === 'emerald'
+        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+        : 'bg-violet-500/15 border-violet-500/30 text-violet-300';
+
       const filterBtnsHtml = topicsList.map(tp => {
-        const isSel = window.bipMcqTopicFilter === tp;
+        const isSel = curFilter === tp;
         const count = tp === 'ALL' ? mcqs.length : mcqs.filter(q => q.topic === tp).length;
         const label = tp === 'ALL' ? `All (${count})` : `${tp} (${count})`;
-        return `<button type="button" onclick="filterBipMcqs('${tp.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${isSel ? 'bg-violet-500/20 text-violet-300 border border-violet-400' : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'}">${label}</button>`;
+        return `<button type="button" onclick="${cfg.onFilterFn}('${tp.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${isSel ? accentPill : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'}">${label}</button>`;
       }).join('');
 
       const letters = ['A', 'B', 'C', 'D'];
       const cardsHtml = filtered.map(q => {
         const picked = answers[String(q.id)];
         const hasPicked = picked !== undefined && picked !== null;
-        const showAnswer = hasPicked || window.bipMcqRevealAll;
+        const showAnswer = hasPicked || revealAll;
 
         const optionsHtml = q.options.map((opt, idx) => {
           let cls = 'bg-zinc-900/70 hover:bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white';
@@ -4515,35 +4507,49 @@
             }
           }
           return `
-            <button type="button" onclick="selectBipMcqOption(${q.id}, ${idx})" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${cls}">
+            <button type="button" onclick="${cfg.onSelectFn}(${q.id}, ${idx})" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${cls}">
               <span class="w-5 h-5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
               <span class="leading-relaxed">${escapeHtml(opt)}</span>
             </button>
           `;
         }).join('');
 
+        const codeHtml = (q.code && q.code.trim()) ? `
+          <div class="rounded-lg overflow-hidden border border-zinc-800 bg-[#0d1117]">
+            <pre class="p-3 text-xs font-mono overflow-x-auto text-zinc-100"><code class="language-sql">${escapeHtml(q.code)}</code></pre>
+          </div>
+        ` : '';
+
         const explainHtml = showAnswer ? `
           <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
-            <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-violet-400'}">
+            <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-sky-400'}">
               ${hasPicked ? (picked === q.answer ? 'Correct! ' : `Incorrect (Answer: ${letters[q.answer]}). `) : `Answer: ${letters[q.answer]} — `}
             </span>
             ${escapeHtml(q.explanation)}
           </div>
         ` : '';
 
+        const conceptTag = q.conceptId
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800 font-mono">${escapeHtml(q.conceptId)}</span>`
+          : '';
+
         return `
-          <div class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-4 sm:p-5 shadow space-y-3" id="bip-mcq-${q.id}">
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-4 sm:p-5 shadow space-y-3" id="${cfg.idPrefix}-${q.id}">
             <div class="flex items-center justify-between gap-2 border-b border-zinc-800/70 pb-2">
-              <span class="font-bold text-sm text-white">Question ${q.id}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-white">Question ${q.id}</span>
+                ${conceptTag}
+              </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                <span class="text-[11px] px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/20 font-medium">${escapeHtml(q.topic)}</span>
-                <button type="button" onclick="openBipMcqContext('${escapeHtml(q.topic).replace(/'/g, "\\'")}')" title="Open related BIP topic notes" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center gap-1">
+                <span class="text-[11px] px-2 py-0.5 rounded font-medium ${topicPill}">${escapeHtml(q.topic)}</span>
+                <button type="button" onclick="${cfg.onContextFn}('${escapeHtml(q.topic).replace(/'/g, "\\'")}')" title="Open related topic notes" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center gap-1">
                   <span>Context</span>
                   <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
                 </button>
               </div>
             </div>
             <div class="text-sm text-zinc-100 font-medium leading-relaxed">${escapeHtml(q.question)}</div>
+            ${codeHtml}
             <div class="space-y-2 pt-1">${optionsHtml}</div>
             ${explainHtml}
           </div>
@@ -4555,14 +4561,14 @@
           <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 sm:p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-xs font-mono">
-                <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 font-bold">Score: ${correctCount}/${answeredCount}</span>
+                <span class="px-2.5 py-1 rounded-lg border font-bold ${scorePill}">Score: ${correctCount}/${answeredCount}</span>
                 <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Progress: ${answeredCount}/${mcqs.length}</span>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleBipMcqsReveal()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${window.bipMcqRevealAll ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-700'}">
-                  ${window.bipMcqRevealAll ? 'Hide Unanswered' : 'Reveal All Answers'}
+                <button type="button" onclick="${cfg.onRevealFn}()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${revealAll ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-700'}">
+                  ${revealAll ? 'Hide Unanswered' : 'Reveal All Answers'}
                 </button>
-                <button type="button" onclick="resetBipMcqs()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-zinc-800 transition cursor-pointer">Reset</button>
+                <button type="button" onclick="${cfg.onResetFn}()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-rose-400 border border-zinc-800 transition cursor-pointer">Reset</button>
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5">${filterBtnsHtml}</div>
@@ -4570,6 +4576,10 @@
           ${cardsHtml}
         </div>
       `;
+
+      if (window.hljs) {
+        contentContainer.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+      }
 
       const topicNavFooter = document.getElementById('topicNavFooter');
       if (topicNavFooter) topicNavFooter.innerHTML = '';
@@ -4579,6 +4589,132 @@
       } else {
         window.scrollTo({ top: prevScrollY, behavior: 'instant' });
       }
+    }
+
+    window.bipMcqTopicFilter = 'ALL';
+    window.bipMcqRevealAll = false;
+    window.selectBipMcqOption = function(qId, optIdx) {
+      const answers = getMcqAnswersMap('stage_gate_bip_mcq_answers');
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_bip_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderBipMcqsContent(false);
+    };
+    window.filterBipMcqs = function(topicLabel) { window.bipMcqTopicFilter = topicLabel; renderBipMcqsContent(true); };
+    window.toggleBipMcqsReveal = function() { window.bipMcqRevealAll = !window.bipMcqRevealAll; renderBipMcqsContent(false); };
+    window.resetBipMcqs = function() {
+      if (!confirm('Reset all your selected BIP MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_bip_mcq_answers'); } catch (e) {}
+      window.bipMcqRevealAll = false;
+      renderBipMcqsContent(true);
+    };
+    window.openBipMcqContext = function(topicLabel) {
+      const m = (topicLabel || '').match(/^(\d+)\./);
+      const num = m ? parseInt(m[1], 10) : 1;
+      const bipTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'BIP');
+      const target = bipTopics[num - 1] || bipTopics[0];
+      if (target) loadTopic(target.i);
+    };
+
+    function loadBipMcqsView() {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = true;
+      window.isSqlMcqsActive = false;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'bip-mcqs');
+        if (history.replaceState) history.replaceState(null, '', '#bip-mcqs');
+        else location.hash = 'bip-mcqs';
+      } catch (e) {}
+      const mcqs = window.STAGE_GATE_BIP_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400';
+      topicBadge.textContent = `FUSION BIP • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'BIP Practice MCQs';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderBipMcqsContent(true);
+    }
+
+    function renderBipMcqsContent(scrollToTop = false) {
+      renderInteractiveMcqBank({
+        mcqs: window.STAGE_GATE_BIP_MCQS || [],
+        storageKey: 'stage_gate_bip_mcq_answers',
+        filterKey: 'bipMcqTopicFilter',
+        revealKey: 'bipMcqRevealAll',
+        accent: 'violet',
+        idPrefix: 'bip-mcq',
+        onSelectFn: 'selectBipMcqOption',
+        onFilterFn: 'filterBipMcqs',
+        onRevealFn: 'toggleBipMcqsReveal',
+        onResetFn: 'resetBipMcqs',
+        onContextFn: 'openBipMcqContext'
+      }, scrollToTop);
+    }
+
+    window.sqlMcqTopicFilter = 'ALL';
+    window.sqlMcqRevealAll = false;
+    window.selectSqlMcqOption = function(qId, optIdx) {
+      const answers = getMcqAnswersMap('stage_gate_sql_mcq_answers');
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_sql_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderSqlMcqsContent(false);
+    };
+    window.filterSqlMcqs = function(topicLabel) { window.sqlMcqTopicFilter = topicLabel; renderSqlMcqsContent(true); };
+    window.toggleSqlMcqsReveal = function() { window.sqlMcqRevealAll = !window.sqlMcqRevealAll; renderSqlMcqsContent(false); };
+    window.resetSqlMcqs = function() {
+      if (!confirm('Reset all your selected SQL MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_sql_mcq_answers'); } catch (e) {}
+      window.sqlMcqRevealAll = false;
+      renderSqlMcqsContent(true);
+    };
+    window.openSqlMcqContext = function(topicLabel) {
+      const m = (topicLabel || '').match(/^(\d+)\./);
+      const num = m ? parseInt(m[1], 10) : 1;
+      const sqlTopics = topics.map((t, i) => ({ t, i })).filter(x => (x.t.track || 'SQL') === 'SQL' && x.t.id !== 'general_knowledge');
+      const target = sqlTopics[num - 1] || sqlTopics[0];
+      if (target) loadTopic(target.i);
+    };
+
+    function loadSqlMcqsView() {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = true;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'sql-mcqs');
+        if (history.replaceState) history.replaceState(null, '', '#sql-mcqs');
+        else location.hash = 'sql-mcqs';
+      } catch (e) {}
+      const mcqs = window.STAGE_GATE_SQL_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400';
+      topicBadge.textContent = `ORACLE SQL • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'SQL Practice MCQs';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderSqlMcqsContent(true);
+    }
+
+    function renderSqlMcqsContent(scrollToTop = false) {
+      renderInteractiveMcqBank({
+        mcqs: window.STAGE_GATE_SQL_MCQS || [],
+        storageKey: 'stage_gate_sql_mcq_answers',
+        filterKey: 'sqlMcqTopicFilter',
+        revealKey: 'sqlMcqRevealAll',
+        accent: 'emerald',
+        idPrefix: 'sql-mcq',
+        onSelectFn: 'selectSqlMcqOption',
+        onFilterFn: 'filterSqlMcqs',
+        onRevealFn: 'toggleSqlMcqsReveal',
+        onResetFn: 'resetSqlMcqs',
+        onContextFn: 'openSqlMcqContext'
+      }, scrollToTop);
     }
 
     window.addEventListener('hashchange', () => {
@@ -4593,9 +4729,11 @@
         if (!window.isPracticalsActive) loadPracticalsView();
       } else if (hash === 'bip-mcqs') {
         if (!window.isBipMcqsActive) loadBipMcqsView();
+      } else if (hash === 'sql-mcqs') {
+        if (!window.isSqlMcqsActive) loadSqlMcqsView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }

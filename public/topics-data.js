@@ -3269,3 +3269,2705 @@ window.STAGE_GATE_BIP_MCQS = [
     "explanation": "ESS Scheduled Processes does NOT read BIP's Data Model LOVs automatically; if you want dropdown LOVs in Scheduled Processes, you configure ESS List of Values Sources separately."
   }
 ];
+window.STAGE_GATE_SQL_MCQS = [
+  {
+    "id": 1,
+    "conceptId": "1.1",
+    "topic": "1. SELECT Statement",
+    "question": "Which statement is true when executing a SELECT query in Oracle SQL*Plus or SQL Developer?",
+    "code": "",
+    "options": [
+      "A semicolon (;) or forward slash (/) is used to terminate and execute the query",
+      "SELECT * FROM employees returns columns in alphabetical order",
+      "Omission of the FROM clause is valid when selecting table columns",
+      "SELECT requires at least two column names unless using DISTINCT"
+    ],
+    "answer": 0,
+    "explanation": "Oracle SQL statements require a terminator such as ';' (or '/' on a new line in SQL*Plus). SELECT * returns columns in table definition order."
+  },
+  {
+    "id": 2,
+    "conceptId": "1.2",
+    "topic": "1. SELECT Statement",
+    "question": "What is the result of executing the following Oracle SQL query?",
+    "code": "SELECT salary 'Annual Pay' FROM employees;",
+    "options": [
+      "Displays column header as Annual Pay",
+      "Raises ORA-00923: FROM keyword not found where expected",
+      "Displays column header as ANNUAL PAY",
+      "Displays literal string 'Annual Pay' for every row"
+    ],
+    "answer": 1,
+    "explanation": "Column aliases cannot use single quotes. Single quotes denote string literals, causing Oracle to expect FROM right after salary (ORA-00923)."
+  },
+  {
+    "id": 3,
+    "conceptId": "1.2",
+    "topic": "1. SELECT Statement",
+    "question": "How does Oracle display the column header for the query below?",
+    "code": "SELECT first_name AS emp_name FROM employees;",
+    "options": [
+      "emp_name",
+      "\"emp_name\"",
+      "EMP_NAME",
+      "FIRST_NAME"
+    ],
+    "answer": 2,
+    "explanation": "Unquoted column aliases are automatically converted to uppercase by Oracle, displaying EMP_NAME."
+  },
+  {
+    "id": 4,
+    "conceptId": "1.2",
+    "topic": "1. SELECT Statement",
+    "question": "Which alias syntax preserves exact lowercase lettering and spaces in the output header?",
+    "code": "",
+    "options": [
+      "SELECT salary AS Monthly Pay FROM employees;",
+      "SELECT salary 'Monthly Pay' FROM employees;",
+      "SELECT salary (Monthly Pay) FROM employees;",
+      "SELECT salary \"Monthly Pay\" FROM employees;"
+    ],
+    "answer": 3,
+    "explanation": "Double quotes (\"...\") are required around an alias to preserve spaces, special characters, or mixed/lower case."
+  },
+  {
+    "id": 5,
+    "conceptId": "1.3",
+    "topic": "1. SELECT Statement",
+    "question": "Given salary = 5000 and commission_pct = NULL for an employee, what does the query return?",
+    "code": "SELECT salary + (salary * commission_pct) AS total_pay\nFROM employees\nWHERE employee_id = 101;",
+    "options": [
+      "NULL",
+      "5000",
+      "0",
+      "ORA-01476: divisor is equal to zero"
+    ],
+    "answer": 0,
+    "explanation": "Any arithmetic operation involving NULL evaluates to NULL, so 5000 + (5000 * NULL) produces NULL."
+  },
+  {
+    "id": 6,
+    "conceptId": "1.3",
+    "topic": "1. SELECT Statement",
+    "question": "What is the output of the following expression in Oracle SQL?",
+    "code": "SELECT 10 + 20 * 2 - 5 FROM DUAL;",
+    "options": [
+      "55",
+      "45",
+      "25",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "Multiplication runs before addition/subtraction: 20 * 2 = 40; then 10 + 40 - 5 = 45."
+  },
+  {
+    "id": 7,
+    "conceptId": "1.4",
+    "topic": "1. SELECT Statement",
+    "question": "What happens when you execute this query?",
+    "code": "SELECT NVL(commission_pct, 'None') FROM employees;",
+    "options": [
+      "Returns 'None' where commission_pct is NULL",
+      "Converts numeric commission_pct to text automatically",
+      "Raises ORA-01722: invalid number",
+      "Returns 0 for NULL rows"
+    ],
+    "answer": 2,
+    "explanation": "Both arguments to NVL() must have compatible datatypes. Since commission_pct is NUMBER, Oracle tries to convert 'None' to a number and raises ORA-01722."
+  },
+  {
+    "id": 8,
+    "conceptId": "1.4",
+    "topic": "1. SELECT Statement",
+    "question": "For an employee with salary = 4000 and commission_pct = NULL, what does this return?",
+    "code": "SELECT salary * (1 + NVL(commission_pct, 0)) FROM employees;",
+    "options": [
+      "NULL",
+      "0",
+      "1",
+      "4000"
+    ],
+    "answer": 3,
+    "explanation": "NVL(NULL, 0) returns 0, so the expression evaluates as 4000 * (1 + 0) = 4000."
+  },
+  {
+    "id": 9,
+    "conceptId": "1.5",
+    "topic": "1. SELECT Statement",
+    "question": "What is the output of the following concatenation query?",
+    "code": "SELECT 'Emp: ' || NULL || 'King' AS label FROM DUAL;",
+    "options": [
+      "Emp: King",
+      "NULL",
+      "Emp: NULLKing",
+      "ORA-01722: invalid number"
+    ],
+    "answer": 0,
+    "explanation": "Unlike arithmetic, the || concatenation operator treats NULL as an empty string, yielding 'Emp: King'."
+  },
+  {
+    "id": 10,
+    "conceptId": "1.6",
+    "topic": "1. SELECT Statement",
+    "question": "What happens if you run 'SELECT 15 * 4;' in Oracle Database without a FROM clause?",
+    "code": "",
+    "options": [
+      "Returns 60",
+      "Raises ORA-00923: FROM keyword not found where expected",
+      "Returns 0",
+      "Returns NULL"
+    ],
+    "answer": 1,
+    "explanation": "In Oracle SQL, the FROM clause is mandatory in a SELECT statement (use FROM DUAL for expressions/literals)."
+  },
+  {
+    "id": 11,
+    "conceptId": "1.6",
+    "topic": "1. SELECT Statement",
+    "question": "Which statement accurately describes the Oracle DUAL table?",
+    "code": "",
+    "options": [
+      "It stores all database error logs",
+      "It is a temporary table created per user session",
+      "It belongs to the SYS schema, has 1 column (DUMMY), and contains 1 row ('X')",
+      "It contains 1 row for each user connected to the database"
+    ],
+    "answer": 2,
+    "explanation": "DUAL is a single-row, single-column (DUMMY = 'X') table owned by SYS, accessible to all users for evaluating expressions."
+  },
+  {
+    "id": 12,
+    "conceptId": "1.7",
+    "topic": "1. SELECT Statement",
+    "question": "What is the result of executing this query?",
+    "code": "SELECT first_name, DISTINCT department_id FROM employees;",
+    "options": [
+      "Returns unique department_id per first_name",
+      "Sorts the output by department_id",
+      "Returns only the first employee of each department",
+      "Raises ORA-00936: missing expression"
+    ],
+    "answer": 3,
+    "explanation": "DISTINCT must appear immediately after SELECT; placing it after another column causes ORA-00936."
+  },
+  {
+    "id": 13,
+    "conceptId": "1.7",
+    "topic": "1. SELECT Statement",
+    "question": "If table T has rows (10, 'A'), (10, 'A'), (10, 'B'), (20, 'A'), how many rows does 'SELECT DISTINCT col1, col2 FROM T;' return?",
+    "code": "",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "DISTINCT applies to the entire combination (col1, col2). The unique pairs are (10,'A'), (10,'B'), and (20,'A') -> 3 rows."
+  },
+  {
+    "id": 14,
+    "conceptId": "2.1",
+    "topic": "2. WHERE Clause",
+    "question": "Which operator is NOT a valid inequality operator in Oracle SQL?",
+    "code": "",
+    "options": [
+      "<>",
+      "~=",
+      "!=",
+      "^="
+    ],
+    "answer": 1,
+    "explanation": "Oracle supports <>, !=, and ^= for 'not equal to'; ~= is not valid."
+  },
+  {
+    "id": 15,
+    "conceptId": "2.2",
+    "topic": "2. WHERE Clause",
+    "question": "Assuming default Oracle date format DD-MON-YY and case-sensitive data, which WHERE clause fails with an error?",
+    "code": "",
+    "options": [
+      "WHERE hire_date = '17-JUN-03'",
+      "WHERE last_name = 'King'",
+      "WHERE hire_date = 17-JUN-03",
+      "WHERE department_id != 50"
+    ],
+    "answer": 2,
+    "explanation": "Character and date literals must be enclosed in single quotes. Unquoted 17-JUN-03 triggers an identifier/syntax error."
+  },
+  {
+    "id": 16,
+    "conceptId": "2.2",
+    "topic": "2. WHERE Clause",
+    "question": "In Oracle SQL, if last_name is stored as 'King', what does 'WHERE last_name = ''KING''' return?",
+    "code": "",
+    "options": [
+      "All rows where last_name is King",
+      "Raises ORA-00904",
+      "Returns King only if NLS_SORT is default",
+      "0 rows"
+    ],
+    "answer": 3,
+    "explanation": "String comparisons in Oracle are case-sensitive by default, so 'King' does not equal 'KING'."
+  },
+  {
+    "id": 17,
+    "conceptId": "2.3",
+    "topic": "2. WHERE Clause",
+    "question": "In Oracle three-valued logic, what does 'TRUE AND NULL' evaluate to in a WHERE condition?",
+    "code": "",
+    "options": [
+      "UNKNOWN (excluded from result)",
+      "TRUE",
+      "FALSE",
+      "Throws ORA-01722"
+    ],
+    "answer": 0,
+    "explanation": "TRUE AND UNKNOWN evaluates to UNKNOWN. WHERE only keeps rows whose condition evaluates strictly to TRUE."
+  },
+  {
+    "id": 18,
+    "conceptId": "2.4",
+    "topic": "2. WHERE Clause",
+    "question": "Which rows are returned by the following query?",
+    "code": "SELECT last_name, job_id, salary\nFROM employees\nWHERE job_id = 'SA_REP'\nOR job_id = 'AD_PRES' AND salary > 15000;",
+    "options": [
+      "SA_REP or AD_PRES employees earning over 15000",
+      "All SA_REP employees regardless of salary, plus AD_PRES employees earning over 15000",
+      "Only AD_PRES employees earning over 15000",
+      "Raises ORA-00933: SQL command not properly ended"
+    ],
+    "answer": 1,
+    "explanation": "AND has higher precedence than OR, so Oracle evaluates it as: job_id = 'SA_REP' OR (job_id = 'AD_PRES' AND salary > 15000)."
+  },
+  {
+    "id": 19,
+    "conceptId": "2.4",
+    "topic": "2. WHERE Clause",
+    "question": "What is the precedence order from highest to lowest among comparison, NOT, AND, and OR?",
+    "code": "",
+    "options": [
+      "OR -> AND -> NOT -> Comparison",
+      "NOT -> OR -> AND -> Comparison",
+      "Comparison -> NOT -> AND -> OR",
+      "AND -> OR -> NOT -> Comparison"
+    ],
+    "answer": 2,
+    "explanation": "Oracle evaluates Comparison operators first, followed by NOT, then AND, and finally OR."
+  },
+  {
+    "id": 20,
+    "conceptId": "2.5",
+    "topic": "2. WHERE Clause",
+    "question": "What does 'WHERE salary BETWEEN 5000 AND 10000' include?",
+    "code": "",
+    "options": [
+      "Values strictly greater than 5000 and strictly less than 10000",
+      "Values >= 5000 and < 10000",
+      "Values > 5000 and <= 10000",
+      "Values >= 5000 and <= 10000 (both endpoints inclusive)"
+    ],
+    "answer": 3,
+    "explanation": "BETWEEN ... AND ... is inclusive of both boundary values."
+  },
+  {
+    "id": 21,
+    "conceptId": "2.5",
+    "topic": "2. WHERE Clause",
+    "question": "What does 'WHERE salary BETWEEN 10000 AND 5000' return in Oracle?",
+    "code": "",
+    "options": [
+      "0 rows",
+      "All rows between 5000 and 10000",
+      "Raises ORA-00932",
+      "All rows outside 5000 to 10000"
+    ],
+    "answer": 0,
+    "explanation": "BETWEEN requires the lower bound first (salary >= 10000 AND salary <= 5000), which is impossible, returning 0 rows."
+  },
+  {
+    "id": 22,
+    "conceptId": "2.6",
+    "topic": "2. WHERE Clause",
+    "question": "If table EMP has departments 10, 20, 30, and NULL, which rows does 'WHERE department_id NOT IN (10, 20)' return?",
+    "code": "",
+    "options": [
+      "Departments 30 and NULL",
+      "Only department 30",
+      "0 rows",
+      "Departments 10, 20, and 30"
+    ],
+    "answer": 1,
+    "explanation": "For the NULL row, NULL != 10 AND NULL != 20 evaluates to UNKNOWN, so NULL rows are excluded and only department 30 is returned."
+  },
+  {
+    "id": 23,
+    "conceptId": "2.7",
+    "topic": "2. WHERE Clause",
+    "question": "Which string matches the pattern 'WHERE code LIKE ''A\\_B%'' ESCAPE ''\\'''?",
+    "code": "",
+    "options": [
+      "AXB123",
+      "AB99",
+      "A_B99",
+      "A\\B99"
+    ],
+    "answer": 2,
+    "explanation": "ESCAPE '\\' treats '_' as a literal underscore rather than a single-character wildcard, matching 'A_B99'."
+  },
+  {
+    "id": 24,
+    "conceptId": "2.7",
+    "topic": "2. WHERE Clause",
+    "question": "What does the wildcard pattern 'WHERE name LIKE ''_a%''' match?",
+    "code": "",
+    "options": [
+      "Any name starting with 'a'",
+      "Any two-letter name ending in 'a'",
+      "Any name containing 'a' anywhere",
+      "Any name whose second character is lowercase 'a'"
+    ],
+    "answer": 3,
+    "explanation": "'_' matches exactly 1 character, followed by literal 'a', followed by 0 or more characters ('%')."
+  },
+  {
+    "id": 25,
+    "conceptId": "2.8",
+    "topic": "2. WHERE Clause",
+    "question": "What happens when you execute 'SELECT * FROM employees WHERE commission_pct = NULL;'?",
+    "code": "",
+    "options": [
+      "Returns 0 rows",
+      "Returns all employees with no commission",
+      "Raises ORA-00920: invalid relational operator",
+      "Returns all employees in the table"
+    ],
+    "answer": 0,
+    "explanation": "Comparing anything to NULL with '=' yields UNKNOWN, never TRUE, so 0 rows are returned (must use IS NULL)."
+  },
+  {
+    "id": 26,
+    "conceptId": "2.8",
+    "topic": "2. WHERE Clause",
+    "question": "Which condition correctly filters rows where manager_id is missing?",
+    "code": "",
+    "options": [
+      "WHERE manager_id = ''",
+      "WHERE manager_id IS NULL",
+      "WHERE manager_id != 0",
+      "WHERE manager_id = NULL"
+    ],
+    "answer": 1,
+    "explanation": "IS NULL is the only valid check for NULL values in SQL."
+  },
+  {
+    "id": 27,
+    "conceptId": "3.1",
+    "topic": "3. ORDER BY Clause",
+    "question": "By default, in what order does ORDER BY sort rows when neither ASC nor DESC is specified?",
+    "code": "",
+    "options": [
+      "Descending",
+      "Insertion order",
+      "Ascending",
+      "Random"
+    ],
+    "answer": 2,
+    "explanation": "ASC (ascending) is the default sort order in Oracle SQL."
+  },
+  {
+    "id": 28,
+    "conceptId": "3.2",
+    "topic": "3. ORDER BY Clause",
+    "question": "What does 'ORDER BY department_id, salary DESC' do?",
+    "code": "",
+    "options": [
+      "Sorts both department_id and salary descending",
+      "Raises ORA-00933 because ASC is omitted on the first column",
+      "Sorts salary descending first, then department_id ascending",
+      "Sorts department_id ascending, then salary descending within each department"
+    ],
+    "answer": 3,
+    "explanation": "Sort direction applies per column: department_id defaults to ASC, while salary explicitly sorts DESC."
+  },
+  {
+    "id": 29,
+    "conceptId": "3.3",
+    "topic": "3. ORDER BY Clause",
+    "question": "Why does the following query fail?",
+    "code": "SELECT employee_id, salary * 12 AS annual_sal\nFROM employees\nWHERE annual_sal > 100000\nORDER BY annual_sal DESC;",
+    "options": [
+      "WHERE executes before SELECT, so annual_sal is not recognized in WHERE (ORA-00904)",
+      "ORDER BY cannot use column aliases",
+      "annual_sal cannot be used in both WHERE and ORDER BY",
+      "Multiplication cannot be aliased in SELECT"
+    ],
+    "answer": 0,
+    "explanation": "SQL execution order runs FROM -> WHERE -> SELECT -> ORDER BY. Aliases created in SELECT are visible in ORDER BY, not WHERE."
+  },
+  {
+    "id": 30,
+    "conceptId": "3.3",
+    "topic": "3. ORDER BY Clause",
+    "question": "In the query below, which column does 'ORDER BY 2 DESC' sort by?",
+    "code": "SELECT employee_id, last_name, salary\nFROM employees\nORDER BY 2 DESC;",
+    "options": [
+      "employee_id",
+      "last_name",
+      "salary",
+      "Raises ORA-01785"
+    ],
+    "answer": 1,
+    "explanation": "Positional sorting uses 1-based positions from the SELECT list: position 2 is last_name."
+  },
+  {
+    "id": 31,
+    "conceptId": "3.4",
+    "topic": "3. ORDER BY Clause",
+    "question": "In Oracle, when sorting 'ORDER BY commission_pct ASC' without specifying NULLS FIRST or NULLS LAST, where do NULL values appear?",
+    "code": "",
+    "options": [
+      "At the top (first)",
+      "Excluded from the output",
+      "At the bottom (last)",
+      "Raises an error if NULLs exist"
+    ],
+    "answer": 2,
+    "explanation": "Oracle treats NULL as the largest possible value: ASC puts NULLs LAST by default, while DESC puts NULLs FIRST by default."
+  },
+  {
+    "id": 32,
+    "conceptId": "3.4",
+    "topic": "3. ORDER BY Clause",
+    "question": "How can you sort salary descending while forcing employees with NULL salary to appear at the bottom?",
+    "code": "",
+    "options": [
+      "ORDER BY salary DESC",
+      "ORDER BY salary NULLS FIRST DESC",
+      "ORDER BY NVL(salary, 'LAST') DESC",
+      "ORDER BY salary DESC NULLS LAST"
+    ],
+    "answer": 3,
+    "explanation": "In DESC order, Oracle puts NULLs first by default, so adding NULLS LAST moves NULLs to the end."
+  },
+  {
+    "id": 33,
+    "conceptId": "4.1",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT INITCAP(''sql and PL/SQL'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "Sql And Pl/Sql",
+      "Sql and pl/sql",
+      "SQL AND PL/SQL",
+      "Sql And Pl/sql"
+    ],
+    "answer": 0,
+    "explanation": "INITCAP capitalizes the first letter after any space or non-alphanumeric delimiter (like '/'), giving 'Sql And Pl/Sql'."
+  },
+  {
+    "id": 34,
+    "conceptId": "4.1",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT UPPER(NULL) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "Empty string",
+      "NULL",
+      "'NULL'",
+      "ORA-00932"
+    ],
+    "answer": 1,
+    "explanation": "Single-row character functions like UPPER, LOWER, and LENGTH return NULL when given NULL."
+  },
+  {
+    "id": 35,
+    "conceptId": "4.2",
+    "topic": "4. Character Functions",
+    "question": "What is the output of 'SELECT LENGTH(''Oracle '') FROM DUAL;' (with 2 trailing spaces)?",
+    "code": "",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "NULL"
+    ],
+    "answer": 2,
+    "explanation": "LENGTH counts every character including trailing spaces: 6 letters + 2 spaces = 8."
+  },
+  {
+    "id": 36,
+    "conceptId": "4.2",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT LENGTH('''') FROM DUAL;' return in Oracle?",
+    "code": "",
+    "options": [
+      "0",
+      "1",
+      "Raises ORA-01756",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "Oracle treats an empty string '' as NULL, and LENGTH(NULL) evaluates to NULL."
+  },
+  {
+    "id": 37,
+    "conceptId": "4.3",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT SUBSTR(''StageGate'', 6, 4) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "Gate",
+      "eGat",
+      "Stage",
+      "ate"
+    ],
+    "answer": 0,
+    "explanation": "Oracle SUBSTR is 1-based: position 6 is 'G', and extracting 4 characters gives 'Gate'."
+  },
+  {
+    "id": 38,
+    "conceptId": "4.3",
+    "topic": "4. Character Functions",
+    "question": "What is the output of 'SELECT SUBSTR(''StageGate'', -4, 2) FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "at",
+      "Ga",
+      "te",
+      "St"
+    ],
+    "answer": 1,
+    "explanation": "Negative start -4 counts 4 characters from the right ('G'), and length 2 returns 'Ga'."
+  },
+  {
+    "id": 39,
+    "conceptId": "4.3",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT SUBSTR(''Oracle'', 3) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "Ora",
+      "racle",
+      "acle",
+      "a"
+    ],
+    "answer": 2,
+    "explanation": "When length is omitted, SUBSTR extracts from position 3 ('a') through the end of the string: 'acle'."
+  },
+  {
+    "id": 40,
+    "conceptId": "4.4",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT INSTR(''BANANA'', ''NA'', 1, 2) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Starting at position 1, the 1st occurrence of 'NA' is at index 3, and the 2nd occurrence starts at index 5."
+  },
+  {
+    "id": 41,
+    "conceptId": "4.4",
+    "topic": "4. Character Functions",
+    "question": "What does INSTR return when the searched substring does not exist in the source string?",
+    "code": "",
+    "options": [
+      "0",
+      "-1",
+      "NULL",
+      "FALSE"
+    ],
+    "answer": 0,
+    "explanation": "INSTR returns 0 when the substring is not found (and NULL only if an input argument is NULL)."
+  },
+  {
+    "id": 42,
+    "conceptId": "4.5",
+    "topic": "4. Character Functions",
+    "question": "What is the output of 'SELECT LPAD(''42'', 5, ''0'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "42000",
+      "00042",
+      "00420",
+      "42"
+    ],
+    "answer": 1,
+    "explanation": "LPAD pads on the left up to total length 5 using '0', producing '00042'."
+  },
+  {
+    "id": 43,
+    "conceptId": "4.5",
+    "topic": "4. Character Functions",
+    "question": "What happens when you execute 'SELECT RPAD(''DELOITTE'', 4, ''*'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "DELO****",
+      "****DELO",
+      "DELO",
+      "Raises ORA-06502"
+    ],
+    "answer": 2,
+    "explanation": "When the source string is already longer than target length 4, RPAD/LPAD truncates it from the right to 4 characters ('DELO')."
+  },
+  {
+    "id": 44,
+    "conceptId": "4.6",
+    "topic": "4. Character Functions",
+    "question": "What happens when you execute 'SELECT TRIM(''AB'' FROM ''ABOracleAB'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "Oracle",
+      "OracleAB",
+      "ABOracle",
+      "Raises ORA-30001: trim set should have only one character"
+    ],
+    "answer": 3,
+    "explanation": "Oracle's TRIM() function only allows a single character in the trim set; multi-character trim sets raise ORA-30001."
+  },
+  {
+    "id": 45,
+    "conceptId": "4.6",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT TRIM(LEADING ''0'' FROM ''001200'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "1200",
+      "12",
+      "0012",
+      "01200"
+    ],
+    "answer": 0,
+    "explanation": "LEADING removes matching '0' characters only from the left side, returning '1200'."
+  },
+  {
+    "id": 46,
+    "conceptId": "4.7",
+    "topic": "4. Character Functions",
+    "question": "What does 'SELECT REPLACE(''2026-12-05'', ''-'') FROM DUAL;' return when the 3rd argument is omitted?",
+    "code": "",
+    "options": [
+      "NULL",
+      "20261205",
+      "2026 12 05",
+      "ORA-00909: invalid number of arguments"
+    ],
+    "answer": 1,
+    "explanation": "Omitting the 3rd replacement argument in REPLACE() deletes all occurrences of the search string, yielding '20261205'."
+  },
+  {
+    "id": 47,
+    "conceptId": "4.7",
+    "topic": "4. Character Functions",
+    "question": "What is the output of 'SELECT REPLACE(''ORACLE'', ''A'', ''XY'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "ORXCLE",
+      "ORXAYCLE",
+      "ORXYCLE",
+      "ORACLE"
+    ],
+    "answer": 2,
+    "explanation": "REPLACE substitutes 'A' with 'XY', returning 'ORXYCLE'."
+  },
+  {
+    "id": 48,
+    "conceptId": "5.1",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT ROUND(45.926, 2) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "45.92",
+      "46",
+      "45.9",
+      "45.93"
+    ],
+    "answer": 3,
+    "explanation": "Rounding to 2 decimal places checks the 3rd decimal digit (6 >= 5), rounding up to 45.93."
+  },
+  {
+    "id": 49,
+    "conceptId": "5.1",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT ROUND(45.926, -1) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "50",
+      "45",
+      "40",
+      "46"
+    ],
+    "answer": 0,
+    "explanation": "Negative precision -1 rounds to the nearest 10: 45.926 is closer to 50 than 40, so it returns 50."
+  },
+  {
+    "id": 50,
+    "conceptId": "5.1",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT ROUND(45.926) FROM DUAL;' return when the second argument is omitted?",
+    "code": "",
+    "options": [
+      "45",
+      "46",
+      "45.9",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "The second argument defaults to 0 (nearest whole integer), rounding 45.926 to 46."
+  },
+  {
+    "id": 51,
+    "conceptId": "5.2",
+    "topic": "5. Numeric Functions",
+    "question": "What is the output of 'SELECT TRUNC(45.926, 2) FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "45.93",
+      "45.9",
+      "45.92",
+      "46"
+    ],
+    "answer": 2,
+    "explanation": "TRUNC cuts off digits after 2 decimal places without rounding, returning 45.92."
+  },
+  {
+    "id": 52,
+    "conceptId": "5.2",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT TRUNC(45.926, -1) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "50",
+      "45",
+      "0",
+      "40"
+    ],
+    "answer": 3,
+    "explanation": "TRUNC(..., -1) zeroes out everything from the ones digit rightward, returning 40."
+  },
+  {
+    "id": 53,
+    "conceptId": "5.3",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT MOD(17, 5) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2",
+      "3",
+      "3.4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "MOD returns the remainder of integer division: 17 / 5 = 3 remainder 2."
+  },
+  {
+    "id": 54,
+    "conceptId": "5.4",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT CEIL(-4.2) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "-5",
+      "-4",
+      "4",
+      "-4.2"
+    ],
+    "answer": 1,
+    "explanation": "CEIL returns the smallest integer greater than or equal to the value: -4 >= -4.2, so CEIL(-4.2) = -4."
+  },
+  {
+    "id": 55,
+    "conceptId": "5.4",
+    "topic": "5. Numeric Functions",
+    "question": "What does 'SELECT FLOOR(-4.2) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "-4",
+      "4",
+      "-5",
+      "-4.2"
+    ],
+    "answer": 2,
+    "explanation": "FLOOR returns the largest integer less than or equal to the value: -5 <= -4.2, so FLOOR(-4.2) = -5."
+  },
+  {
+    "id": 56,
+    "conceptId": "6.1",
+    "topic": "6. Date Functions",
+    "question": "In Oracle, what does adding 'SYSDATE + 7' return?",
+    "code": "",
+    "options": [
+      "Adds 7 hours to the current timestamp",
+      "Adds 7 business days excluding weekends",
+      "Raises ORA-00932: inconsistent datatypes",
+      "Adds 7 calendar days to the current date and time"
+    ],
+    "answer": 3,
+    "explanation": "Oracle DATE arithmetic uses days as the base unit: +7 adds 7 full days while preserving the time component."
+  },
+  {
+    "id": 57,
+    "conceptId": "6.1",
+    "topic": "6. Date Functions",
+    "question": "How do you add 6 hours to SYSDATE in Oracle SQL?",
+    "code": "",
+    "options": [
+      "SYSDATE + 6/24",
+      "SYSDATE + 6",
+      "SYSDATE + 6/60",
+      "ADD_HOURS(SYSDATE, 6)"
+    ],
+    "answer": 0,
+    "explanation": "Since 1 = 24 hours, 6 hours is represented as 6/24 (or 0.25) days."
+  },
+  {
+    "id": 58,
+    "conceptId": "6.2",
+    "topic": "6. Date Functions",
+    "question": "What does 'SELECT MONTHS_BETWEEN(''01-JAN-26'', ''01-APR-26'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "3",
+      "-3",
+      "90",
+      "ORA-01858"
+    ],
+    "answer": 1,
+    "explanation": "MONTHS_BETWEEN(date1, date2) computes date1 - date2; when date1 is earlier than date2, the result is negative (-3)."
+  },
+  {
+    "id": 59,
+    "conceptId": "6.2",
+    "topic": "6. Date Functions",
+    "question": "When do two dates in MONTHS_BETWEEN(d1, d2) always produce an exact whole integer?",
+    "code": "",
+    "options": [
+      "When both dates fall in the same calendar year",
+      "Only when both dates are in non-leap years",
+      "When both have the same day of the month, or both are the last day of their respective months",
+      "Whenever d1 is greater than d2"
+    ],
+    "answer": 2,
+    "explanation": "MONTHS_BETWEEN returns an exact integer if the day numbers match (e.g., 15th and 15th) or both are month-end dates (e.g., Jan 31 and Feb 28)."
+  },
+  {
+    "id": 60,
+    "conceptId": "6.3",
+    "topic": "6. Date Functions",
+    "question": "What does 'SELECT ADD_MONTHS(DATE ''2026-01-31'', 1) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2026-02-31 (raises ORA-01839)",
+      "2026-03-03",
+      "2026-02-01",
+      "2026-02-28"
+    ],
+    "answer": 3,
+    "explanation": "ADD_MONTHS handles month-end boundaries gracefully: 1 month after Jan 31, 2026 lands on the last day of February (2026-02-28)."
+  },
+  {
+    "id": 61,
+    "conceptId": "6.3",
+    "topic": "6. Date Functions",
+    "question": "How do you subtract 3 months from hire_date in Oracle SQL?",
+    "code": "",
+    "options": [
+      "ADD_MONTHS(hire_date, -3)",
+      "SUB_MONTHS(hire_date, 3)",
+      "hire_date - MONTHS(3)",
+      "MONTHS_BETWEEN(hire_date, 3)"
+    ],
+    "answer": 0,
+    "explanation": "ADD_MONTHS accepts a negative integer (-3) to move backward by calendar months."
+  },
+  {
+    "id": 62,
+    "conceptId": "6.4",
+    "topic": "6. Date Functions",
+    "question": "If DATE '2026-12-05' is a Saturday, what does 'SELECT NEXT_DAY(DATE ''2026-12-05'', ''SATURDAY'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2026-12-05",
+      "2026-12-12",
+      "2026-11-28",
+      "ORA-01846"
+    ],
+    "answer": 1,
+    "explanation": "NEXT_DAY always returns the NEXT occurrence strictly after the input date, so Saturday + next Saturday returns 2026-12-12."
+  },
+  {
+    "id": 63,
+    "conceptId": "6.4",
+    "topic": "6. Date Functions",
+    "question": "What does 'SELECT LAST_DAY(DATE ''2024-02-10'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2024-02-28",
+      "2024-03-01",
+      "2024-02-29",
+      "2024-02-30"
+    ],
+    "answer": 2,
+    "explanation": "2024 is a leap year, so LAST_DAY returns 2024-02-29."
+  },
+  {
+    "id": 64,
+    "conceptId": "6.5",
+    "topic": "6. Date Functions",
+    "question": "What does 'SELECT ROUND(DATE ''2026-05-16'', ''MONTH'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2026-05-01",
+      "2026-05-16",
+      "2026-05-31",
+      "2026-06-01"
+    ],
+    "answer": 3,
+    "explanation": "With 'MONTH' format, days 1-15 round down to the 1st of the current month; days 16-31 round up to the 1st of the next month (2026-06-01)."
+  },
+  {
+    "id": 65,
+    "conceptId": "6.5",
+    "topic": "6. Date Functions",
+    "question": "What does 'SELECT TRUNC(DATE ''2026-11-29'', ''YEAR'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "2026-01-01",
+      "2027-01-01",
+      "2026-11-01",
+      "2026-12-31"
+    ],
+    "answer": 0,
+    "explanation": "TRUNC(date, 'YEAR') truncates down to January 1st of the same year (2026-01-01)."
+  },
+  {
+    "id": 66,
+    "conceptId": "7.1",
+    "topic": "7. Conversion Functions",
+    "question": "Why is relying on implicit datatype conversion in a WHERE clause (such as 'WHERE emp_id_char = 100') discouraged in Oracle?",
+    "code": "",
+    "options": [
+      "Oracle forbids comparing CHAR/VARCHAR2 to NUMBER",
+      "Oracle implicitly wraps the indexed column in TO_NUMBER(), which can suppress B-Tree index usage",
+      "Implicit conversion always rounds numeric values",
+      "It converts 100 into a DATE datatype"
+    ],
+    "answer": 1,
+    "explanation": "Applying an implicit conversion to an indexed column prevents Oracle from using a standard B-Tree index on that column."
+  },
+  {
+    "id": 67,
+    "conceptId": "7.2",
+    "topic": "7. Conversion Functions",
+    "question": "In TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS'), why is 'MI' used instead of 'MM' for minutes?",
+    "code": "",
+    "options": [
+      "MM is invalid inside TO_CHAR",
+      "MI shows milliseconds",
+      "MM represents the 2-digit month, whereas MI represents minutes",
+      "MM only works in TO_DATE"
+    ],
+    "answer": 2,
+    "explanation": "In Oracle format models, MM is always Month (01-12) and MI is Minutes (00-59)."
+  },
+  {
+    "id": 68,
+    "conceptId": "7.2",
+    "topic": "7. Conversion Functions",
+    "question": "What is the effect of prefixing a TO_CHAR date format with 'fm' (such as 'fmDD Month YYYY')?",
+    "code": "",
+    "options": [
+      "Forces uppercase month names",
+      "Formats the date in French",
+      "Rounds the date to the nearest month",
+      "Suppresses padded blanks and leading zeroes"
+    ],
+    "answer": 3,
+    "explanation": "The 'fm' (Fill Mode) modifier strips leading zeroes from day/month numbers and trailing spaces from padded month/day names."
+  },
+  {
+    "id": 69,
+    "conceptId": "7.3",
+    "topic": "7. Conversion Functions",
+    "question": "What is the output of 'SELECT TO_CHAR(12345, ''9,999'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "#####",
+      "12,345",
+      "2,345",
+      "ORA-01722"
+    ],
+    "answer": 0,
+    "explanation": "When the number exceeds the width of the format mask (5 digits vs 4 nines), Oracle displays '#' characters instead of truncating digits."
+  },
+  {
+    "id": 70,
+    "conceptId": "7.3",
+    "topic": "7. Conversion Functions",
+    "question": "What is the difference between '9' and '0' in a TO_CHAR numeric format model?",
+    "code": "",
+    "options": [
+      "'9' displays leading zeroes, while '0' suppresses them",
+      "'9' suppresses leading zeroes, while '0' forces leading/trailing zeroes to display",
+      "'9' rounds to 9 decimals",
+      "There is no difference"
+    ],
+    "answer": 1,
+    "explanation": "In numeric format models, '0' forces a zero digit to appear in empty positions, whereas '9' leaves leading zero positions blank."
+  },
+  {
+    "id": 71,
+    "conceptId": "7.4",
+    "topic": "7. Conversion Functions",
+    "question": "Assuming the current year is 2026, how does Oracle's 'RR' format resolve 'TO_DATE(''15-JAN-85'', ''DD-MON-RR'')'?",
+    "code": "",
+    "options": [
+      "2085",
+      "1900",
+      "1985",
+      "ORA-01843"
+    ],
+    "answer": 2,
+    "explanation": "With current year 2026 (first half of century 00-49) and two-digit year 85 (50-99), RR resolves to the previous century (1985)."
+  },
+  {
+    "id": 72,
+    "conceptId": "7.4",
+    "topic": "7. Conversion Functions",
+    "question": "Assuming the current year is 2026, how does 'YY' resolve 'TO_DATE(''15-JAN-85'', ''DD-MON-YY'')'?",
+    "code": "",
+    "options": [
+      "1985",
+      "1926",
+      "Raises ORA-01861",
+      "2085"
+    ],
+    "answer": 3,
+    "explanation": "The 'YY' format always uses the current century (20xx), resolving '85' to 2085."
+  },
+  {
+    "id": 73,
+    "conceptId": "7.4",
+    "topic": "7. Conversion Functions",
+    "question": "Why does 'TO_DATE(''2026-12-05'', ''DD-MM-YYYY'')' fail?",
+    "code": "",
+    "options": [
+      "The input string literal does not match the specified format mask (ORA-01861)",
+      "YYYY cannot be used in TO_DATE",
+      "Oracle requires time components in TO_DATE",
+      "Hyphens are not allowed in format masks"
+    ],
+    "answer": 0,
+    "explanation": "TO_DATE's format model must match the layout of the input string ('YYYY-MM-DD' vs 'DD-MM-YYYY')."
+  },
+  {
+    "id": 74,
+    "conceptId": "7.5",
+    "topic": "7. Conversion Functions",
+    "question": "What is the result of 'SELECT TO_NUMBER(''$1,250.50'', ''$9,999.99'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "$1,250.50",
+      "1250.5",
+      "ORA-01722: invalid number",
+      "1250"
+    ],
+    "answer": 1,
+    "explanation": "Providing the matching '$9,999.99' format mask lets TO_NUMBER strip currency and grouping symbols and return numeric 1250.5."
+  },
+  {
+    "id": 75,
+    "conceptId": "7.5",
+    "topic": "7. Conversion Functions",
+    "question": "What happens when you execute 'SELECT TO_NUMBER(''12A4'') FROM DUAL;'?",
+    "code": "",
+    "options": [
+      "Returns 124",
+      "Returns 12",
+      "Raises ORA-01722: invalid number",
+      "Returns NULL"
+    ],
+    "answer": 2,
+    "explanation": "Non-numeric characters not accounted for in a format mask cause TO_NUMBER in SQL to raise ORA-01722."
+  },
+  {
+    "id": 76,
+    "conceptId": "7.6",
+    "topic": "7. Conversion Functions",
+    "question": "What does 'SELECT COALESCE(NULL, NULL, ''B'', ''C'') FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "NULL",
+      "C",
+      "B, C",
+      "B"
+    ],
+    "answer": 3,
+    "explanation": "COALESCE returns the first non-NULL expression in its argument list ('B') and short-circuits."
+  },
+  {
+    "id": 77,
+    "conceptId": "7.6",
+    "topic": "7. Conversion Functions",
+    "question": "What happens if you pass mixed incompatible datatypes to COALESCE, such as 'COALESCE(NULL, 100, ''N/A'')'?",
+    "code": "",
+    "options": [
+      "Raises ORA-00932: inconsistent datatypes",
+      "Returns '100' as text",
+      "Returns 'N/A'",
+      "Returns 100 without error"
+    ],
+    "answer": 0,
+    "explanation": "COALESCE requires all arguments to share compatible datatypes (ORA-00932 on NUMBER vs VARCHAR2)."
+  },
+  {
+    "id": 78,
+    "conceptId": "7.7",
+    "topic": "7. Conversion Functions",
+    "question": "What does 'SELECT NULLIF(10, 10), NULLIF(10, 20) FROM DUAL;' return?",
+    "code": "",
+    "options": [
+      "10 and 20",
+      "NULL and 10",
+      "0 and 10",
+      "NULL and NULL"
+    ],
+    "answer": 1,
+    "explanation": "NULLIF(a, b) returns NULL if a = b, otherwise it returns the first argument (a)."
+  },
+  {
+    "id": 79,
+    "conceptId": "7.7",
+    "topic": "7. Conversion Functions",
+    "question": "How does 'total / NULLIF(qty, 0)' protect a SQL query?",
+    "code": "",
+    "options": [
+      "Converts NULL qty to 0",
+      "Substitutes 1 when qty is 0",
+      "Turns qty = 0 into NULL so division yields NULL instead of ORA-01476 (divisor is equal to zero)",
+      "Throws a warning and skips the row"
+    ],
+    "answer": 2,
+    "explanation": "NULLIF(0, 0) evaluates to NULL, and dividing by NULL returns NULL safely rather than crashing with ORA-01476."
+  },
+  {
+    "id": 80,
+    "conceptId": "7.8",
+    "topic": "7. Conversion Functions",
+    "question": "What does a CASE expression return when NO WHEN condition matches and the ELSE clause is omitted?",
+    "code": "",
+    "options": [
+      "Raises ORA-06592",
+      "Returns 0",
+      "Returns the input expression unchanged",
+      "Returns NULL"
+    ],
+    "answer": 3,
+    "explanation": "In SQL, a CASE expression with no matching WHEN and no ELSE returns NULL (unlike a PL/SQL CASE statement, which raises ORA-06592)."
+  },
+  {
+    "id": 81,
+    "conceptId": "7.8",
+    "topic": "7. Conversion Functions",
+    "question": "Which keyword is mandatory to terminate a CASE expression inside a SQL SELECT list?",
+    "code": "",
+    "options": [
+      "END",
+      "END CASE",
+      "CLOSE CASE",
+      "STOP"
+    ],
+    "answer": 0,
+    "explanation": "SQL CASE expressions terminate with END (whereas PL/SQL procedural CASE statements terminate with END CASE)."
+  },
+  {
+    "id": 82,
+    "conceptId": "7.9",
+    "topic": "7. Conversion Functions",
+    "question": "What does 'SELECT DECODE(NULL, NULL, ''Matched'', ''No'') FROM DUAL;' return in Oracle?",
+    "code": "",
+    "options": [
+      "No",
+      "Matched",
+      "NULL",
+      "ORA-00932"
+    ],
+    "answer": 1,
+    "explanation": "Unlike standard SQL '=' comparisons, Oracle's DECODE treats two NULLs as equal and returns 'Matched'."
+  },
+  {
+    "id": 83,
+    "conceptId": "7.9",
+    "topic": "7. Conversion Functions",
+    "question": "Which comparison CANNOT be written directly inside DECODE without wrapping in SIGN() or CASE?",
+    "code": "",
+    "options": [
+      "status = 'A'",
+      "dept_id = 10",
+      "salary > 5000",
+      "job_id = NULL"
+    ],
+    "answer": 2,
+    "explanation": "DECODE only supports exact equality checks (=), not range comparisons like >, <, or BETWEEN."
+  },
+  {
+    "id": 84,
+    "conceptId": "8.1",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Which aggregate functions can be used on VARCHAR2 and DATE columns as well as NUMBER columns?",
+    "code": "",
+    "options": [
+      "SUM and AVG",
+      "AVG and MIN",
+      "SUM and COUNT",
+      "MIN, MAX, and COUNT"
+    ],
+    "answer": 3,
+    "explanation": "MIN, MAX, and COUNT work on numeric, character, and date datatypes; SUM and AVG require numeric values."
+  },
+  {
+    "id": 85,
+    "conceptId": "8.2",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "A table has 5 rows with commission values: 100, 200, NULL, 300, NULL. What does 'SELECT COUNT(*), COUNT(commission), AVG(commission) FROM t;' return?",
+    "code": "",
+    "options": [
+      "5, 3, 200",
+      "5, 5, 120",
+      "3, 3, 200",
+      "5, 3, 120"
+    ],
+    "answer": 0,
+    "explanation": "COUNT(*) counts all 5 rows; COUNT(col) and AVG(col) ignore NULLs, evaluating (100+200+300)/3 = 200."
+  },
+  {
+    "id": 86,
+    "conceptId": "8.2",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "How does 'AVG(NVL(commission, 0))' differ from 'AVG(commission)' on a column containing NULLs?",
+    "code": "",
+    "options": [
+      "They always return the same value",
+      "AVG(NVL(col, 0)) includes NULL rows as 0 in the denominator, lowering the average",
+      "AVG(NVL(col, 0)) raises ORA-00937",
+      "AVG(NVL(col, 0)) skips 0 values too"
+    ],
+    "answer": 1,
+    "explanation": "NVL replaces NULL with 0 before AVG runs, so those rows are counted in the average."
+  },
+  {
+    "id": 87,
+    "conceptId": "8.2",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "If a table has 0 rows, what does 'SELECT COUNT(*), MAX(salary) FROM empty_tbl;' return?",
+    "code": "",
+    "options": [
+      "0 rows (empty result set)",
+      "Raises ORA-01403: no data found",
+      "0 and NULL (1 row)",
+      "0 and 0"
+    ],
+    "answer": 2,
+    "explanation": "Aggregate queries without GROUP BY always return 1 row: COUNT(*) returns 0, while MAX/MIN/SUM/AVG return NULL."
+  },
+  {
+    "id": 88,
+    "conceptId": "8.3",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Given values (10, 10, 20, NULL), what does 'SELECT COUNT(DISTINCT val) FROM t;' return?",
+    "code": "",
+    "options": [
+      "4",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "COUNT(DISTINCT col) ignores NULLs and duplicates, counting only 10 and 20 -> 2."
+  },
+  {
+    "id": 89,
+    "conceptId": "8.3",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Given values (10, 10, 40), what does 'SELECT AVG(DISTINCT val) FROM t;' return?",
+    "code": "",
+    "options": [
+      "25",
+      "20",
+      "15",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "AVG(DISTINCT val) averages only the distinct values 10 and 40: (10 + 40) / 2 = 25."
+  },
+  {
+    "id": 90,
+    "conceptId": "8.4",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Why does this query fail with ORA-00937: not a single-group group function?",
+    "code": "SELECT department_id, job_id, AVG(salary)\nFROM employees\nGROUP BY department_id;",
+    "options": [
+      "AVG cannot be used with GROUP BY",
+      "job_id is unaggregated in SELECT but missing from GROUP BY",
+      "department_id must be inside COUNT()",
+      "GROUP BY requires at least two aggregates"
+    ],
+    "answer": 1,
+    "explanation": "Every non-aggregated column in the SELECT list must appear in the GROUP BY clause."
+  },
+  {
+    "id": 91,
+    "conceptId": "8.4",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Can you group by a column that is NOT included in the SELECT list?",
+    "code": "",
+    "options": [
+      "No, every GROUP BY column must be in SELECT",
+      "Only if ORDER BY also uses that column",
+      "Yes, Oracle allows grouping by columns omitted from SELECT",
+      "Only with HAVING"
+    ],
+    "answer": 2,
+    "explanation": "Columns in GROUP BY do not have to appear in the SELECT list (the reverse rule is what triggers ORA-00937)."
+  },
+  {
+    "id": 92,
+    "conceptId": "8.5",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "Why does 'SELECT department_id, SUM(salary) FROM employees WHERE SUM(salary) > 50000 GROUP BY department_id;' fail?",
+    "code": "",
+    "options": [
+      "SUM cannot be compared to 50000",
+      "GROUP BY must come before WHERE",
+      "SUM(salary) needs an alias",
+      "Group functions are not allowed in the WHERE clause (ORA-00934); use HAVING instead"
+    ],
+    "answer": 3,
+    "explanation": "WHERE filters individual rows before grouping; aggregate conditions must go in HAVING (ORA-00934)."
+  },
+  {
+    "id": 93,
+    "conceptId": "8.5",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "In a query containing WHERE, GROUP BY, HAVING, and ORDER BY, in what logical sequence are they evaluated?",
+    "code": "",
+    "options": [
+      "WHERE -> GROUP BY -> HAVING -> ORDER BY",
+      "GROUP BY -> WHERE -> HAVING -> ORDER BY",
+      "HAVING -> WHERE -> GROUP BY -> ORDER BY",
+      "WHERE -> HAVING -> GROUP BY -> ORDER BY"
+    ],
+    "answer": 0,
+    "explanation": "Oracle filters rows with WHERE first, groups with GROUP BY, filters groups with HAVING, and sorts last with ORDER BY."
+  },
+  {
+    "id": 94,
+    "conceptId": "8.6",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "What is the result of executing 'SELECT department_id, MAX(AVG(salary)) FROM employees GROUP BY department_id;'?",
+    "code": "",
+    "options": [
+      "Returns highest average salary per department",
+      "Raises ORA-00937: not a single-group group function",
+      "Returns only 1 row",
+      "Raises ORA-00935: group function is nested too deeply"
+    ],
+    "answer": 1,
+    "explanation": "When group functions are nested (MAX(AVG(...))), the outer aggregate collapses all groups into 1 value, so no individual GROUP BY column (department_id) can be in SELECT (ORA-00937)."
+  },
+  {
+    "id": 95,
+    "conceptId": "8.6",
+    "topic": "8. Group Functions & Aggregation",
+    "question": "What is the maximum nesting depth allowed for group functions in Oracle SQL (e.g., SUM(MAX(AVG(sal))))?",
+    "code": "",
+    "options": [
+      "1 level",
+      "3 levels",
+      "2 levels",
+      "Unlimited"
+    ],
+    "answer": 2,
+    "explanation": "Oracle allows nesting group functions up to 2 levels deep; 3 levels raises ORA-00935: group function is nested too deeply."
+  },
+  {
+    "id": 96,
+    "conceptId": "9.1",
+    "topic": "9. Joins",
+    "question": "Table A has 5 rows and Table B has 4 rows. How many rows does 'SELECT * FROM A CROSS JOIN B;' return?",
+    "code": "",
+    "options": [
+      "9",
+      "5",
+      "4",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "CROSS JOIN produces the Cartesian product: 5 * 4 = 20 rows."
+  },
+  {
+    "id": 97,
+    "conceptId": "9.1",
+    "topic": "9. Joins",
+    "question": "When does a Cartesian product occur unintentionally in legacy comma-separated joins?",
+    "code": "",
+    "options": [
+      "When the join condition in the WHERE clause is omitted or invalid",
+      "When using table aliases",
+      "When tables have identical primary keys",
+      "When using LEFT OUTER JOIN"
+    ],
+    "answer": 0,
+    "explanation": "Listing two tables separated by a comma without a join predicate joins every row of table 1 with every row of table 2."
+  },
+  {
+    "id": 98,
+    "conceptId": "9.2",
+    "topic": "9. Joins",
+    "question": "What happens when you execute 'SELECT e.last_name, d.department_name FROM employees e NATURAL JOIN departments d WHERE d.department_id = 90;'?",
+    "code": "",
+    "options": [
+      "Returns employees in department 90",
+      "Raises ORA-25155: column used in NATURAL join cannot have qualifier",
+      "Raises ORA-00918: column ambiguously defined",
+      "Performs a CROSS JOIN"
+    ],
+    "answer": 1,
+    "explanation": "In a NATURAL JOIN, shared join columns (department_id) cannot be prefixed with a table name or alias (ORA-25155)."
+  },
+  {
+    "id": 99,
+    "conceptId": "9.2",
+    "topic": "9. Joins",
+    "question": "If employees and departments share BOTH department_id AND manager_id with identical names, how does 'employees NATURAL JOIN departments' join them?",
+    "code": "",
+    "options": [
+      "Joins only on department_id",
+      "Raises ORA-00918",
+      "Joins on BOTH department_id AND manager_id",
+      "Joins on whichever is the primary key"
+    ],
+    "answer": 2,
+    "explanation": "NATURAL JOIN automatically creates equality joins on ALL columns that share identical names across both tables."
+  },
+  {
+    "id": 100,
+    "conceptId": "9.3",
+    "topic": "9. Joins",
+    "question": "Which rule applies to the column(s) listed inside 'JOIN ... USING (department_id)'?",
+    "code": "",
+    "options": [
+      "The USING column must be qualified with a table alias in SELECT",
+      "USING supports range operators like > and <",
+      "USING allows joining columns with different names",
+      "The USING column must NOT have a table qualifier/alias anywhere in the query (ORA-25154)"
+    ],
+    "answer": 3,
+    "explanation": "Any column named in the USING clause cannot be qualified with a table name or alias in SELECT or WHERE (ORA-25154)."
+  },
+  {
+    "id": 101,
+    "conceptId": "9.3",
+    "topic": "9. Joins",
+    "question": "Which syntax correctly uses JOIN ... USING?",
+    "code": "",
+    "options": [
+      "FROM employees e JOIN departments d USING (department_id)",
+      "FROM employees e JOIN departments d USING e.department_id",
+      "FROM employees e JOIN departments d USING (e.department_id = d.department_id)",
+      "FROM employees e NATURAL JOIN departments d USING (department_id)"
+    ],
+    "answer": 0,
+    "explanation": "USING takes unqualified shared column name(s) inside parentheses: USING (department_id)."
+  },
+  {
+    "id": 102,
+    "conceptId": "9.4",
+    "topic": "9. Joins",
+    "question": "What happens when you select an unqualified column name (department_id) that exists in both tables of a 'JOIN ... ON' query?",
+    "code": "SELECT last_name, department_id\nFROM employees e\nJOIN departments d ON e.department_id = d.department_id;",
+    "options": [
+      "Oracle picks e.department_id automatically",
+      "Raises ORA-00918: column ambiguously defined",
+      "Raises ORA-25154",
+      "Returns NULL for department_id"
+    ],
+    "answer": 1,
+    "explanation": "With JOIN ... ON, shared column names must be qualified with a table alias (e.g., e.department_id) or Oracle raises ORA-00918."
+  },
+  {
+    "id": 103,
+    "conceptId": "9.4",
+    "topic": "9. Joins",
+    "question": "Which join syntax allows joining two tables whose key columns have DIFFERENT names (e.g., dept_id and d_id)?",
+    "code": "",
+    "options": [
+      "NATURAL JOIN",
+      "JOIN ... USING",
+      "JOIN ... ON",
+      "CROSS JOIN"
+    ],
+    "answer": 2,
+    "explanation": "Only JOIN ... ON (or WHERE equality) supports joining columns with different names."
+  },
+  {
+    "id": 104,
+    "conceptId": "9.5",
+    "topic": "9. Joins",
+    "question": "What is strictly required when writing a Self Join on the employees table (matching employee.manager_id to manager.employee_id)?",
+    "code": "",
+    "options": [
+      "Using NATURAL JOIN",
+      "Creating a temporary view first",
+      "Using UNION ALL",
+      "Giving two distinct table aliases to the same table"
+    ],
+    "answer": 3,
+    "explanation": "A self join requires two different aliases for the same table (e.g., employees w JOIN employees m ON w.manager_id = m.employee_id)."
+  },
+  {
+    "id": 105,
+    "conceptId": "9.5",
+    "topic": "9. Joins",
+    "question": "In a self-join query returning each employee and their manager, which join keeps the top-level CEO whose manager_id is NULL?",
+    "code": "",
+    "options": [
+      "LEFT OUTER JOIN",
+      "INNER JOIN",
+      "CROSS JOIN",
+      "NATURAL JOIN"
+    ],
+    "answer": 0,
+    "explanation": "INNER JOIN drops rows where manager_id is NULL; LEFT OUTER JOIN preserves the employee with NULL for manager columns."
+  },
+  {
+    "id": 106,
+    "conceptId": "9.6",
+    "topic": "9. Joins",
+    "question": "Which operator pattern defines a Non-Equijoin (e.g., matching employee salary against job_grades lowest_sal and highest_sal)?",
+    "code": "",
+    "options": [
+      "ON e.grade = j.grade",
+      "ON e.salary BETWEEN j.lowest_sal AND j.highest_sal",
+      "USING (salary)",
+      "NATURAL JOIN job_grades"
+    ],
+    "answer": 1,
+    "explanation": "A non-equijoin joins rows using range or inequality conditions such as BETWEEN, <, >, <=, >= instead of '='."
+  },
+  {
+    "id": 107,
+    "conceptId": "9.7",
+    "topic": "9. Joins",
+    "question": "In 'SELECT d.department_name, e.last_name FROM departments d LEFT OUTER JOIN employees e ON d.department_id = e.department_id;', what appears for a department with 0 employees?",
+    "code": "",
+    "options": [
+      "The department row is omitted",
+      "Raises ORA-01403",
+      "The department row appears with NULL for e.last_name",
+      "e.last_name displays 'EMPTY'"
+    ],
+    "answer": 2,
+    "explanation": "LEFT OUTER JOIN retains every row from the left table (departments) and fills unmatched right-table columns with NULL."
+  },
+  {
+    "id": 108,
+    "conceptId": "9.7",
+    "topic": "9. Joins",
+    "question": "In a LEFT OUTER JOIN (FROM A LEFT JOIN B ON A.id = B.id), where should a filter on table B (such as B.status = 'ACTIVE') be placed to still preserve unmatched rows from A?",
+    "code": "",
+    "options": [
+      "In the WHERE clause",
+      "In the HAVING clause",
+      "In GROUP BY",
+      "In the ON clause"
+    ],
+    "answer": 3,
+    "explanation": "Filtering B in WHERE removes NULL-padded unmatched A rows (turning it into an INNER JOIN); putting it in ON preserves unmatched rows from A."
+  },
+  {
+    "id": 109,
+    "conceptId": "9.8",
+    "topic": "9. Joins",
+    "question": "Which join returns all matched rows PLUS all unmatched rows from BOTH the left and right tables?",
+    "code": "",
+    "options": [
+      "FULL OUTER JOIN",
+      "LEFT OUTER JOIN",
+      "RIGHT OUTER JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": 0,
+    "explanation": "FULL OUTER JOIN preserves unmatched rows from both sides, padding missing columns with NULL."
+  },
+  {
+    "id": 110,
+    "conceptId": "9.8",
+    "topic": "9. Joins",
+    "question": "What is the difference between 'A RIGHT OUTER JOIN B' and 'B LEFT OUTER JOIN A'?",
+    "code": "",
+    "options": [
+      "RIGHT OUTER JOIN preserves A; LEFT preserves B",
+      "They are logically equivalent (both preserve all rows from B)",
+      "RIGHT OUTER JOIN sorts rows descending",
+      "RIGHT OUTER JOIN is not supported in Oracle"
+    ],
+    "answer": 1,
+    "explanation": "A RIGHT OUTER JOIN B preserves all rows from B, which is identical to B LEFT OUTER JOIN A."
+  },
+  {
+    "id": 111,
+    "conceptId": "9.9",
+    "topic": "9. Joins",
+    "question": "In Oracle's legacy (+) outer join syntax, which side receives the (+) operator?",
+    "code": "",
+    "options": [
+      "The table whose rows must ALL be preserved",
+      "Both tables simultaneously",
+      "The deficient table that may lack matching rows (producing NULLs)",
+      "Whichever table has fewer rows"
+    ],
+    "answer": 2,
+    "explanation": "In Oracle (+) syntax, (+) goes on the optional/deficient side (so WHERE d.dept_id = e.dept_id(+) keeps all departments d)."
+  },
+  {
+    "id": 112,
+    "conceptId": "9.9",
+    "topic": "9. Joins",
+    "question": "What happens if you place (+) on BOTH sides: 'WHERE a.id(+) = b.id(+)'?",
+    "code": "",
+    "options": [
+      "Performs a FULL OUTER JOIN",
+      "Performs a CROSS JOIN",
+      "Ignores both (+) operators",
+      "Raises ORA-01468: a predicate may reference only one outer-joined table"
+    ],
+    "answer": 3,
+    "explanation": "Oracle's (+) operator cannot be placed on both sides of a join predicate (ORA-01468); ANSI FULL OUTER JOIN must be used instead."
+  },
+  {
+    "id": 113,
+    "conceptId": "9.9",
+    "topic": "9. Joins",
+    "question": "Which restriction applies to Oracle's legacy (+) outer join operator?",
+    "code": "",
+    "options": [
+      "Cannot be combined with OR or IN in the same outer-join predicate (ORA-01719)",
+      "Cannot be used with AND",
+      "Cannot be used on numeric columns",
+      "Cannot be used with ORDER BY"
+    ],
+    "answer": 0,
+    "explanation": "Oracle prohibits linking a (+) outer-joined column using OR or IN (ORA-01719)."
+  },
+  {
+    "id": 114,
+    "conceptId": "10.1",
+    "topic": "10. Subqueries",
+    "question": "Which operators are valid when comparing a column against a single-row subquery?",
+    "code": "",
+    "options": [
+      "IN, ANY, ALL",
+      "=, >, >=, <, <=, <>",
+      "EXISTS, NOT EXISTS",
+      "BETWEEN ... AND only"
+    ],
+    "answer": 1,
+    "explanation": "Single-row subqueries return at most 1 value and pair with standard single-row relational operators (=, >, >=, <, <=, <>)."
+  },
+  {
+    "id": 115,
+    "conceptId": "10.2",
+    "topic": "10. Subqueries",
+    "question": "What happens when you execute this query if multiple employees work in department 90?",
+    "code": "SELECT last_name, salary\nFROM employees\nWHERE salary > (SELECT salary FROM employees WHERE department_id = 90);",
+    "options": [
+      "Compares against the maximum salary in department 90",
+      "Compares against the first row returned",
+      "Raises ORA-01427: single-row subquery returns more than one row",
+      "Returns 0 rows"
+    ],
+    "answer": 2,
+    "explanation": "Using '>' (a single-row operator) with a multi-row subquery raises ORA-01427."
+  },
+  {
+    "id": 116,
+    "conceptId": "10.2",
+    "topic": "10. Subqueries",
+    "question": "What happens when a single-row subquery returns 0 rows (e.g., WHERE salary = (SELECT salary FROM employees WHERE employee_id = -1))?",
+    "code": "",
+    "options": [
+      "Raises ORA-01403: no data found",
+      "Raises ORA-01427",
+      "Returns all employees with NULL salary",
+      "The subquery evaluates to NULL and the outer query returns 0 rows without error"
+    ],
+    "answer": 3,
+    "explanation": "In SQL, an empty scalar subquery evaluates to NULL rather than raising an error, so the outer WHERE returns 0 rows."
+  },
+  {
+    "id": 117,
+    "conceptId": "10.3",
+    "topic": "10. Subqueries",
+    "question": "Which operator tests whether an outer column equals ANY value in a multi-row subquery list without causing ORA-01427?",
+    "code": "",
+    "options": [
+      "IN",
+      "=",
+      ">",
+      "<>"
+    ],
+    "answer": 0,
+    "explanation": "IN matches against any number of rows returned by the subquery."
+  },
+  {
+    "id": 118,
+    "conceptId": "10.4",
+    "topic": "10. Subqueries",
+    "question": "If a subquery returns values (2000, 4000, 6000), what does 'WHERE salary > ANY (subquery)' require?",
+    "code": "",
+    "options": [
+      "salary > 6000",
+      "salary > 2000",
+      "salary > 4000",
+      "salary = 2000"
+    ],
+    "answer": 1,
+    "explanation": "> ANY means greater than at least one value in the list, which is equivalent to greater than the minimum (> 2000)."
+  },
+  {
+    "id": 119,
+    "conceptId": "10.4",
+    "topic": "10. Subqueries",
+    "question": "If a subquery returns values (2000, 4000, 6000), what does 'WHERE salary < ALL (subquery)' require?",
+    "code": "",
+    "options": [
+      "salary < 6000",
+      "salary < 4000",
+      "salary < 2000",
+      "salary <= 6000"
+    ],
+    "answer": 2,
+    "explanation": "< ALL means less than every single value in the list, which is equivalent to less than the minimum (< 2000)."
+  },
+  {
+    "id": 120,
+    "conceptId": "10.4",
+    "topic": "10. Subqueries",
+    "question": "Which multi-row subquery expression is logically equivalent to 'IN'?",
+    "code": "",
+    "options": [
+      "= ALL",
+      "<> ANY",
+      "> ALL",
+      "= ANY"
+    ],
+    "answer": 3,
+    "explanation": "'= ANY (...)' matches if the value equals at least one item, identical to IN; '<> ALL (...)' is equivalent to NOT IN."
+  },
+  {
+    "id": 121,
+    "conceptId": "10.5",
+    "topic": "10. Subqueries",
+    "question": "If the subquery '(SELECT manager_id FROM employees)' returns values (100, 101, NULL), how many rows does 'SELECT last_name FROM employees WHERE employee_id NOT IN (SELECT manager_id FROM employees);' return?",
+    "code": "",
+    "options": [
+      "0 rows",
+      "All employees who are not managers",
+      "All employees except 100 and 101",
+      "Raises ORA-01427"
+    ],
+    "answer": 0,
+    "explanation": "NOT IN expands to (id != 100 AND id != 101 AND id != NULL). Because 'id != NULL' is UNKNOWN, the entire AND chain becomes UNKNOWN, returning 0 rows."
+  },
+  {
+    "id": 122,
+    "conceptId": "10.5",
+    "topic": "10. Subqueries",
+    "question": "How do you safely fix the NOT IN with NULL trap?",
+    "code": "",
+    "options": [
+      "Replace NOT IN with <> ANY",
+      "Filter out NULLs inside the subquery: WHERE manager_id IS NOT NULL",
+      "Use DISTINCT inside the subquery",
+      "Wrap the outer column in NVL"
+    ],
+    "answer": 1,
+    "explanation": "Adding 'WHERE manager_id IS NOT NULL' inside the subquery prevents NULL from poisoning the AND chain."
+  },
+  {
+    "id": 123,
+    "conceptId": "10.6",
+    "topic": "10. Subqueries",
+    "question": "What does a pairwise multiple-column subquery such as 'WHERE (department_id, salary) IN (SELECT department_id, MAX(salary) FROM employees GROUP BY department_id)' guarantee?",
+    "code": "",
+    "options": [
+      "Matches employees whose salary equals the max salary of ANY department",
+      "Returns only 1 row total",
+      "Matches only employees whose department_id AND salary match as a single combined pair",
+      "Sorts results by department_id"
+    ],
+    "answer": 2,
+    "explanation": "Pairwise comparison evaluates (department_id, salary) together as one atomic tuple, preventing cross-department false matches."
+  },
+  {
+    "id": 124,
+    "conceptId": "10.6",
+    "topic": "10. Subqueries",
+    "question": "How does a non-pairwise multi-column check ('WHERE dept_id IN (...) AND salary IN (...)') differ from a pairwise check?",
+    "code": "",
+    "options": [
+      "They always return identical results",
+      "Non-pairwise is illegal in Oracle",
+      "Pairwise ignores NULLs while non-pairwise includes them",
+      "Non-pairwise checks each column independently, allowing an employee in Dept A who happens to match Dept B's max salary to falsely qualify"
+    ],
+    "answer": 3,
+    "explanation": "Independent IN clauses can match dept_id from one group and salary from a completely different group."
+  },
+  {
+    "id": 125,
+    "conceptId": "10.7",
+    "topic": "10. Subqueries",
+    "question": "What distinguishes a Correlated Subquery from a standard non-correlated subquery?",
+    "code": "",
+    "options": [
+      "The inner query references a column from the outer query table and executes once per outer candidate row",
+      "It uses GROUP BY",
+      "It can only appear in the HAVING clause",
+      "It cannot use EXISTS"
+    ],
+    "answer": 0,
+    "explanation": "A correlated subquery depends on a column from the outer query, evaluating repeatedly for outer rows."
+  },
+  {
+    "id": 126,
+    "conceptId": "10.7",
+    "topic": "10. Subqueries",
+    "question": "Why is 'WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.cust_id = c.cust_id)' often preferred over 'NOT IN'?",
+    "code": "",
+    "options": [
+      "NOT EXISTS automatically sorts the output",
+      "NOT EXISTS tests row existence via TRUE/FALSE and is completely immune to NULL values in the inner table",
+      "NOT EXISTS returns column values from orders",
+      "NOT IN cannot be used with subqueries"
+    ],
+    "answer": 1,
+    "explanation": "EXISTS/NOT EXISTS only check whether at least 1 row matches (TRUE or FALSE), so NULLs in the inner column never poison the result."
+  },
+  {
+    "id": 127,
+    "conceptId": "11.1",
+    "topic": "11. Set Operators",
+    "question": "What happens when you run a UNION between a query selecting 2 columns and a query selecting 3 columns?",
+    "code": "",
+    "options": [
+      "Missing column defaults to NULL",
+      "Truncates the 3rd column",
+      "Raises ORA-01789: query block has incorrect number of result columns",
+      "Raises ORA-01790"
+    ],
+    "answer": 2,
+    "explanation": "All queries in a compound set operation must select the exact same number of columns (ORA-01789 otherwise)."
+  },
+  {
+    "id": 128,
+    "conceptId": "11.1",
+    "topic": "11. Set Operators",
+    "question": "When two queries in a UNION have different column aliases (emp_name vs staff_name), which column headers appear in the final output?",
+    "code": "",
+    "options": [
+      "The second query's headers",
+      "Concatenated headers",
+      "COL1, COL2",
+      "The first query's headers"
+    ],
+    "answer": 3,
+    "explanation": "Oracle always uses the column names/aliases from the FIRST SELECT query in a set operation."
+  },
+  {
+    "id": 129,
+    "conceptId": "11.2",
+    "topic": "11. Set Operators",
+    "question": "What is the difference between UNION and UNION ALL?",
+    "code": "",
+    "options": [
+      "UNION removes duplicates and sorts output; UNION ALL keeps all rows without sort overhead",
+      "UNION keeps duplicates; UNION ALL removes duplicates",
+      "UNION ALL only works on numeric columns",
+      "UNION requires identical table names"
+    ],
+    "answer": 0,
+    "explanation": "UNION performs duplicate elimination (requiring a sort/distinct), whereas UNION ALL appends all rows directly and is faster."
+  },
+  {
+    "id": 130,
+    "conceptId": "11.2",
+    "topic": "11. Set Operators",
+    "question": "Table A has rows {1, 2, 2} and Table B has rows {2, 3}. How many rows does 'SELECT id FROM A UNION SELECT id FROM B;' return?",
+    "code": "",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "UNION removes duplicates across both sets, returning {1, 2, 3} -> 3 rows."
+  },
+  {
+    "id": 131,
+    "conceptId": "11.3",
+    "topic": "11. Set Operators",
+    "question": "Table A has {1, 2, 3} and Table B has {2, 3, 4}. What does 'SELECT id FROM A MINUS SELECT id FROM B;' return in Oracle?",
+    "code": "",
+    "options": [
+      "{1, 4}",
+      "{2, 3}",
+      "{1}",
+      "{4}"
+    ],
+    "answer": 2,
+    "explanation": "Oracle's MINUS returns rows present in the first query (A) that are NOT in the second query (B): {1}."
+  },
+  {
+    "id": 132,
+    "conceptId": "11.3",
+    "topic": "11. Set Operators",
+    "question": "Which set operator returns only rows that appear in BOTH Query 1 and Query 2?",
+    "code": "",
+    "options": [
+      "UNION",
+      "MINUS",
+      "UNION ALL",
+      "INTERSECT"
+    ],
+    "answer": 3,
+    "explanation": "INTERSECT returns the common overlapping rows between two queries (with duplicates removed)."
+  },
+  {
+    "id": 133,
+    "conceptId": "11.4",
+    "topic": "11. Set Operators",
+    "question": "What happens when you place ORDER BY in the middle of a compound query?",
+    "code": "SELECT employee_id, last_name FROM employees\nORDER BY last_name\nUNION\nSELECT employee_id, last_name FROM retired_employees;",
+    "options": [
+      "Raises ORA-00933: SQL command not properly ended",
+      "Sorts only the first query",
+      "Sorts both queries",
+      "Ignores the first ORDER BY"
+    ],
+    "answer": 0,
+    "explanation": "ORDER BY can appear ONLY once at the very end of the entire compound query (ORA-00933 if placed earlier)."
+  },
+  {
+    "id": 134,
+    "conceptId": "11.4",
+    "topic": "11. Set Operators",
+    "question": "If Query 1 selects 'first_name AS emp_name' and Query 2 selects 'full_name AS worker_name' joined with UNION, how can the final ORDER BY reference that column?",
+    "code": "",
+    "options": [
+      "ORDER BY worker_name",
+      "ORDER BY emp_name (or ORDER BY 1)",
+      "ORDER BY full_name",
+      "ORDER BY cannot be used with aliases"
+    ],
+    "answer": 1,
+    "explanation": "The final ORDER BY only recognizes column names/aliases from the FIRST query (or 1-based column position)."
+  },
+  {
+    "id": 135,
+    "conceptId": "12.1",
+    "topic": "12. DML & Transactions",
+    "question": "What happens if you omit a column from an INSERT column list (e.g., INSERT INTO dept (dept_id, dname) VALUES (50, 'IT');)?",
+    "code": "",
+    "options": [
+      "Raises ORA-00947: not enough values",
+      "Oracle prompts the user for the missing value",
+      "Oracle assigns the column's DEFAULT value if defined, otherwise NULL (or fails if NOT NULL with no default)",
+      "Fills the column with 0 or space"
+    ],
+    "answer": 2,
+    "explanation": "Omitted columns receive their DEFAULT value (if one exists) or NULL (failing with ORA-01400 only if declared NOT NULL without a default)."
+  },
+  {
+    "id": 136,
+    "conceptId": "12.1",
+    "topic": "12. DML & Transactions",
+    "question": "What error occurs if a table has 4 columns and you execute 'INSERT INTO emp VALUES (101, ''King'', 5000);' without specifying a column list?",
+    "code": "",
+    "options": [
+      "ORA-01400: cannot insert NULL",
+      "ORA-00913: too many values",
+      "The 4th column defaults to NULL",
+      "ORA-00947: not enough values"
+    ],
+    "answer": 3,
+    "explanation": "When the column list is omitted, VALUES must supply a value for every single column in exact table order (ORA-00947)."
+  },
+  {
+    "id": 137,
+    "conceptId": "12.2",
+    "topic": "12. DML & Transactions",
+    "question": "What happens when you execute this UPDATE statement?",
+    "code": "UPDATE employees\nSET salary = 8000 AND department_id = 50\nWHERE employee_id = 105;",
+    "options": [
+      "Raises ORA-00933: SQL command not properly ended",
+      "Updates both salary and department_id",
+      "Updates only salary",
+      "Sets salary to NULL"
+    ],
+    "answer": 0,
+    "explanation": "Multiple columns in an UPDATE SET clause must be separated by a comma (,), never AND (ORA-00933)."
+  },
+  {
+    "id": 138,
+    "conceptId": "12.2",
+    "topic": "12. DML & Transactions",
+    "question": "What happens if you run 'UPDATE employees SET salary = salary * 1.1;' without a WHERE clause?",
+    "code": "",
+    "options": [
+      "Raises ORA-00923",
+      "Updates every row in the employees table",
+      "Updates only the first row",
+      "Prompts for confirmation before updating"
+    ],
+    "answer": 1,
+    "explanation": "Omitting WHERE in UPDATE (or DELETE) applies the change to all rows in the table."
+  },
+  {
+    "id": 139,
+    "conceptId": "12.3",
+    "topic": "12. DML & Transactions",
+    "question": "Which statement accurately compares DELETE and TRUNCATE in Oracle?",
+    "code": "",
+    "options": [
+      "TRUNCATE is DML and can be rolled back; DELETE is DDL",
+      "Both DELETE and TRUNCATE reset the High Water Mark (HWM)",
+      "DELETE is DML (supports WHERE, fires triggers, can be rolled back); TRUNCATE is DDL (auto-commits, resets HWM, cannot be rolled back)",
+      "DELETE auto-commits immediately"
+    ],
+    "answer": 2,
+    "explanation": "DELETE is DML (logs undo, supports WHERE, fires triggers, allows ROLLBACK). TRUNCATE is DDL (auto-commits, resets HWM, bypasses DML triggers)."
+  },
+  {
+    "id": 140,
+    "conceptId": "12.3",
+    "topic": "12. DML & Transactions",
+    "question": "Does 'TRUNCATE TABLE temp_log;' fire BEFORE DELETE or AFTER DELETE triggers defined on temp_log?",
+    "code": "",
+    "options": [
+      "Yes, fires statement-level triggers",
+      "Yes, fires row-level triggers",
+      "Only if REUSE STORAGE is specified",
+      "No, TRUNCATE is DDL and does not fire DML DELETE triggers"
+    ],
+    "answer": 3,
+    "explanation": "Because TRUNCATE is DDL and deallocates data blocks directly, DML DELETE triggers do not fire."
+  },
+  {
+    "id": 141,
+    "conceptId": "12.3",
+    "topic": "12. DML & Transactions",
+    "question": "What happens to uncommitted earlier DML changes in your session when you run 'TRUNCATE TABLE staging;'?",
+    "code": "",
+    "options": [
+      "Oracle implicitly executes a COMMIT before and after TRUNCATE (because TRUNCATE is DDL)",
+      "They remain uncommitted",
+      "They are automatically rolled back",
+      "TRUNCATE fails with ORA-00054"
+    ],
+    "answer": 0,
+    "explanation": "Every DDL statement (CREATE, ALTER, DROP, TRUNCATE) triggers an implicit COMMIT in Oracle."
+  },
+  {
+    "id": 142,
+    "conceptId": "12.4",
+    "topic": "12. DML & Transactions",
+    "question": "In an Oracle MERGE statement, what happens if you try to update a column that is referenced in the ON (...) join condition?",
+    "code": "MERGE INTO emp_tgt t\nUSING emp_src s ON (t.emp_id = s.emp_id)\nWHEN MATCHED THEN UPDATE SET t.emp_id = s.emp_id + 1;",
+    "options": [
+      "Updates t.emp_id normally",
+      "Raises ORA-38104: Columns referenced in the ON Clause cannot be updated",
+      "Skips matching rows",
+      "Deletes and re-inserts the row"
+    ],
+    "answer": 1,
+    "explanation": "Oracle strictly forbids updating any column listed inside the MERGE ON (...) condition (ORA-38104)."
+  },
+  {
+    "id": 143,
+    "conceptId": "12.4",
+    "topic": "12. DML & Transactions",
+    "question": "In a MERGE statement, if a source row matches MULTIPLE rows in the target table (or vice versa in source causing duplicate target updates), what error occurs?",
+    "code": "",
+    "options": [
+      "ORA-01422: exact fetch returns more than requested rows",
+      "ORA-00001: unique constraint violated",
+      "ORA-30926: unable to get a stable set of rows in the source tables",
+      "ORA-38104"
+    ],
+    "answer": 2,
+    "explanation": "When multiple source rows match the same target row in MERGE, Oracle raises ORA-30926."
+  },
+  {
+    "id": 144,
+    "conceptId": "12.5",
+    "topic": "12. DML & Transactions",
+    "question": "Given: INSERT row1 -> SAVEPOINT sp1 -> UPDATE row2 -> SAVEPOINT sp2 -> DELETE row3 -> ROLLBACK TO sp1; -> COMMIT;. Which changes are saved permanently?",
+    "code": "",
+    "options": [
+      "row1, row2, and row3",
+      "row1 and row2",
+      "None (all rolled back)",
+      "Only row1 (INSERT)"
+    ],
+    "answer": 3,
+    "explanation": "ROLLBACK TO sp1 undoes everything after sp1 (including sp2, UPDATE row2, and DELETE row3), leaving only INSERT row1 which COMMIT saves."
+  },
+  {
+    "id": 145,
+    "conceptId": "12.5",
+    "topic": "12. DML & Transactions",
+    "question": "In Oracle, if Session A inserts a row without running COMMIT, can Session B see that newly inserted row?",
+    "code": "",
+    "options": [
+      "No, due to read consistency (dirty reads are prevented); Session B only sees it after Session A commits",
+      "Yes, immediately",
+      "Yes, if Session B uses SELECT ... FOR UPDATE",
+      "Only after 60 seconds"
+    ],
+    "answer": 0,
+    "explanation": "Oracle guarantees read consistency: uncommitted DML changes are visible only to the session that made them until COMMIT."
+  },
+  {
+    "id": 146,
+    "conceptId": "12.6",
+    "topic": "12. DML & Transactions",
+    "question": "What does 'SELECT * FROM employees WHERE department_id = 90 FOR UPDATE NOWAIT;' do if another user already holds an uncommitted lock on one of those rows?",
+    "code": "",
+    "options": [
+      "Waits indefinitely until the lock releases",
+      "Immediately fails with ORA-00054: resource busy and acquire with NOWAIT specified",
+      "Skips the locked row and locks the rest",
+      "Forces a rollback on the other user's session"
+    ],
+    "answer": 1,
+    "explanation": "NOWAIT tells Oracle not to wait for conflicting row locks and immediately raise ORA-00054."
+  },
+  {
+    "id": 147,
+    "conceptId": "12.6",
+    "topic": "12. DML & Transactions",
+    "question": "When are exclusive row locks acquired by 'SELECT ... FOR UPDATE' or 'UPDATE' released?",
+    "code": "",
+    "options": [
+      "Immediately after the SELECT finishes",
+      "After 5 minutes automatically",
+      "Only when COMMIT or ROLLBACK (or DDL/disconnect) ends the transaction",
+      "When the cursor closes"
+    ],
+    "answer": 2,
+    "explanation": "Row-level locks stay held for the duration of the transaction until COMMIT or ROLLBACK."
+  },
+  {
+    "id": 148,
+    "conceptId": "13.1",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "You define a column as 'price NUMBER(6, 2)'. Which value will FAIL to insert with ORA-01438 (value larger than specified precision)?",
+    "code": "",
+    "options": [
+      "9999.99",
+      "123.456",
+      "0.5",
+      "10000.00"
+    ],
+    "answer": 3,
+    "explanation": "NUMBER(6, 2) allows at most 6 - 2 = 4 integer digits (max 9999.99). 123.456 rounds to 123.46, whereas 10000.00 has 5 integer digits and fails."
+  },
+  {
+    "id": 149,
+    "conceptId": "13.1",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "How does CHAR(10) differ from VARCHAR2(10) when storing 'SQL'?",
+    "code": "",
+    "options": [
+      "CHAR(10) right-pads with 7 trailing spaces (fixed 10 bytes); VARCHAR2(10) stores only 3 bytes",
+      "CHAR(10) rejects strings shorter than 10 chars",
+      "VARCHAR2(10) pads with spaces; CHAR(10) does not",
+      "There is no storage difference"
+    ],
+    "answer": 0,
+    "explanation": "CHAR is fixed-length and space-padded to its declared length; VARCHAR2 is variable-length."
+  },
+  {
+    "id": 150,
+    "conceptId": "13.2",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "In Oracle, if a column has a UNIQUE constraint (without NOT NULL), how many NULL values can be inserted into that column?",
+    "code": "",
+    "options": [
+      "0 (NULLs are forbidden)",
+      "Multiple NULLs are allowed because NULL != NULL",
+      "At most 1 NULL",
+      "Raises ORA-00001 on the second NULL"
+    ],
+    "answer": 1,
+    "explanation": "In Oracle, two NULLs are not considered equal, so a single-column UNIQUE constraint permits multiple NULL rows."
+  },
+  {
+    "id": 151,
+    "conceptId": "13.2",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "Which constraint CANNOT be defined at the table level (must be specified inline at the column level)?",
+    "code": "",
+    "options": [
+      "PRIMARY KEY",
+      "UNIQUE",
+      "NOT NULL",
+      "FOREIGN KEY"
+    ],
+    "answer": 2,
+    "explanation": "In Oracle SQL, NOT NULL can only be defined inline as a column-level constraint (or via ALTER TABLE ... MODIFY)."
+  },
+  {
+    "id": 152,
+    "conceptId": "13.3",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "Why does 'ALTER TABLE emp ADD CONSTRAINT chk_dt CHECK (hire_date <= SYSDATE);' fail?",
+    "code": "",
+    "options": [
+      "CHECK constraints cannot use <= on dates",
+      "ALTER TABLE cannot add CHECK constraints",
+      "CHECK constraints only allow numeric columns",
+      "SYSDATE is non-deterministic and forbidden inside CHECK constraints (ORA-02436)"
+    ],
+    "answer": 3,
+    "explanation": "CHECK constraints cannot reference non-deterministic functions like SYSDATE, USER, or ROWNUM (ORA-02436)."
+  },
+  {
+    "id": 153,
+    "conceptId": "13.3",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "Which expression is ALSO prohibited inside a CHECK constraint in Oracle?",
+    "code": "",
+    "options": [
+      "Subqueries or references to columns in other tables (ORA-02251)",
+      "salary > 0",
+      "status IN ('A', 'I')",
+      "commission IS NULL OR commission >= 0"
+    ],
+    "answer": 0,
+    "explanation": "CHECK constraints can only inspect columns of the current row being inserted/updated; subqueries and sequences are banned."
+  },
+  {
+    "id": 154,
+    "conceptId": "13.4",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "With a standard FOREIGN KEY (no ON DELETE CASCADE or ON DELETE SET NULL), what happens if you try to DELETE a parent department row that still has child employees?",
+    "code": "",
+    "options": [
+      "Child employees' department_id becomes NULL automatically",
+      "Oracle blocks the delete with ORA-02292: integrity constraint violated - child record found",
+      "Child employees are deleted automatically",
+      "Oracle sets department_id to 0"
+    ],
+    "answer": 1,
+    "explanation": "By default, Oracle enforces RESTRICT semantics and raises ORA-02292 if child records reference the parent key."
+  },
+  {
+    "id": 155,
+    "conceptId": "13.4",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "Can a FOREIGN KEY column in a child table contain NULL values (assuming no NOT NULL constraint on it)?",
+    "code": "",
+    "options": [
+      "No, every foreign key value must match a parent key",
+      "Only if ON DELETE SET NULL is defined",
+      "Yes, NULL is permitted in a foreign key column",
+      "Only in composite keys"
+    ],
+    "answer": 2,
+    "explanation": "Foreign keys allow NULL values unless NOT NULL is explicitly applied to the child column."
+  },
+  {
+    "id": 156,
+    "conceptId": "13.5",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "How do you add a NOT NULL constraint to an existing column 'email' in table 'employees'?",
+    "code": "",
+    "options": [
+      "ALTER TABLE employees ADD NOT NULL (email);",
+      "ALTER TABLE employees SET email NOT NULL;",
+      "UPDATE TABLE employees ADD CONSTRAINT nn_email NOT NULL(email);",
+      "ALTER TABLE employees MODIFY email NOT NULL;"
+    ],
+    "answer": 3,
+    "explanation": "Adding or removing NOT NULL on an existing column uses ALTER TABLE ... MODIFY col_name [NOT] NULL."
+  },
+  {
+    "id": 157,
+    "conceptId": "13.5",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "What happens if you try to shrink a column via 'ALTER TABLE emp MODIFY last_name VARCHAR2(10);' when the table already contains data longer than 10 characters?",
+    "code": "",
+    "options": [
+      "Raises ORA-01441: cannot decrease column length because some value is too big",
+      "Oracle truncates the existing strings to 10 characters",
+      "Creates a new column last_name_new",
+      "Succeeds and applies only to future rows"
+    ],
+    "answer": 0,
+    "explanation": "Oracle blocks decreasing column width/precision if any existing row exceeds the new limit (ORA-01441)."
+  },
+  {
+    "id": 158,
+    "conceptId": "13.5",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "What does 'ALTER TABLE departments DROP PRIMARY KEY CASCADE;' do?",
+    "code": "",
+    "options": [
+      "Deletes all rows in departments",
+      "Drops the PRIMARY KEY on departments AND drops any FOREIGN KEY constraints in child tables that reference it",
+      "Drops the entire departments table",
+      "Disables the primary key temporarily"
+    ],
+    "answer": 1,
+    "explanation": "Without CASCADE, dropping a referenced PK fails (ORA-02273). Adding CASCADE automatically drops dependent child FK constraints too."
+  },
+  {
+    "id": 159,
+    "conceptId": "13.6",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "What is the effect of adding 'PURGE' to 'DROP TABLE temp_emp PURGE;'?",
+    "code": "",
+    "options": [
+      "Deletes rows slowly with undo logs",
+      "Only drops indexes on temp_emp",
+      "Bypasses the Oracle Recycle Bin and frees space immediately (cannot be recovered via FLASHBACK TABLE)",
+      "Archives the table to Flashback Data Archive"
+    ],
+    "answer": 2,
+    "explanation": "DROP TABLE ... PURGE permanently deletes the table immediately without placing it in USER_RECYCLEBIN."
+  },
+  {
+    "id": 160,
+    "conceptId": "13.6",
+    "topic": "13. DDL & Integrity Constraints",
+    "question": "How do you drop a parent table even when child tables have FOREIGN KEY constraints pointing to it?",
+    "code": "",
+    "options": [
+      "DROP TABLE parent_tbl FORCE;",
+      "DELETE TABLE parent_tbl CASCADE;",
+      "TRUNCATE TABLE parent_tbl CASCADE;",
+      "DROP TABLE parent_tbl CASCADE CONSTRAINTS;"
+    ],
+    "answer": 3,
+    "explanation": "DROP TABLE ... CASCADE CONSTRAINTS drops all referential integrity constraints pointing to that table so the drop succeeds."
+  },
+  {
+    "id": 161,
+    "conceptId": "14.1",
+    "topic": "14. Views & Other Database Objects",
+    "question": "When is a View considered a 'Complex View' where DML (INSERT/UPDATE/DELETE) is generally disallowed?",
+    "code": "",
+    "options": [
+      "When it contains GROUP BY, DISTINCT, group functions (SUM/COUNT), set operators, or ROWNUM",
+      "When it selects a subset of columns from 1 table",
+      "Whenever it includes a WHERE clause",
+      "Whenever it uses column aliases"
+    ],
+    "answer": 0,
+    "explanation": "Views with aggregations, GROUP BY, DISTINCT, set operators, or ROWNUM cannot map rows 1:1 back to a base table, blocking direct DML."
+  },
+  {
+    "id": 162,
+    "conceptId": "14.1",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Which clause creates or replaces a view even if the underlying base table does not exist yet (or you lack privileges temporarily)?",
+    "code": "",
+    "options": [
+      "CREATE VIEW ... FORCE",
+      "CREATE OR REPLACE FORCE VIEW ...",
+      "CREATE OR REPLACE DEFERRED VIEW ...",
+      "CREATE VIEW ... VALIDATE OFF"
+    ],
+    "answer": 1,
+    "explanation": "CREATE FORCE VIEW creates the view definition in the Data Dictionary even if base tables are missing or invalid (NoForce is default)."
+  },
+  {
+    "id": 163,
+    "conceptId": "14.2",
+    "topic": "14. Views & Other Database Objects",
+    "question": "What happens when you try to INSERT into a view created with 'WHERE department_id = 50 WITH CHECK OPTION' using department_id = 80?",
+    "code": "",
+    "options": [
+      "Inserts into the base table silently",
+      "Updates department_id to 50 automatically",
+      "Raises ORA-01402: view WITH CHECK OPTION where-clause violation",
+      "Raises ORA-01733"
+    ],
+    "answer": 2,
+    "explanation": "WITH CHECK OPTION ensures any INSERT/UPDATE through the view satisfies the view's WHERE predicate, otherwise raising ORA-01402."
+  },
+  {
+    "id": 164,
+    "conceptId": "14.2",
+    "topic": "14. Views & Other Database Objects",
+    "question": "What error occurs if you attempt DML (INSERT/UPDATE/DELETE) on a view defined with 'WITH READ ONLY'?",
+    "code": "",
+    "options": [
+      "ORA-01402: WITH CHECK OPTION violation",
+      "ORA-00942: table or view does not exist",
+      "ORA-01031: insufficient privileges",
+      "ORA-42399: cannot perform a DML operation on a read-only view"
+    ],
+    "answer": 3,
+    "explanation": "WITH READ ONLY blocks all DML operations against the view (ORA-42399)."
+  },
+  {
+    "id": 165,
+    "conceptId": "14.3",
+    "topic": "14. Views & Other Database Objects",
+    "question": "In a brand new database session, what happens if you query 'SELECT emp_seq.CURRVAL FROM DUAL;' BEFORE calling 'emp_seq.NEXTVAL'?",
+    "code": "",
+    "options": [
+      "Raises ORA-08002: sequence EMP_SEQ.CURRVAL is not yet defined in this session",
+      "Returns 0",
+      "Returns the sequence's START WITH value",
+      "Automatically calls NEXTVAL first"
+    ],
+    "answer": 0,
+    "explanation": "CURRVAL only holds the last value generated by NEXTVAL in the current session; calling CURRVAL before NEXTVAL raises ORA-08002."
+  },
+  {
+    "id": 166,
+    "conceptId": "14.3",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Which statement is true about gaps in Oracle Sequence numbers?",
+    "code": "",
+    "options": [
+      "Sequences guarantee gap-free consecutive numbers",
+      "Gaps can occur due to ROLLBACK, system crashes/cache aging out, or multiple tables sharing one sequence",
+      "NOCACHE guarantees zero gaps even after ROLLBACK",
+      "CYCLE prevents all gaps"
+    ],
+    "answer": 1,
+    "explanation": "Sequences do NOT roll back when a transaction rolls back, and cached numbers are lost on instance shutdown/shared pool aging, causing gaps."
+  },
+  {
+    "id": 167,
+    "conceptId": "14.3",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Which ALTER SEQUENCE modification is NOT allowed directly (requires dropping and recreating the sequence)?",
+    "code": "",
+    "options": [
+      "Changing INCREMENT BY",
+      "Changing MAXVALUE",
+      "Changing START WITH",
+      "Changing CACHE size"
+    ],
+    "answer": 2,
+    "explanation": "You cannot ALTER SEQUENCE ... START WITH once created (ORA-02283); you must drop and recreate it (or alter INCREMENT BY temporarily)."
+  },
+  {
+    "id": 168,
+    "conceptId": "14.4",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Which index type is best suited for a low-cardinality column (e.g., gender or boolean status) in a Data Warehouse / read-heavy environment, and why is it avoided in high-concurrency OLTP?",
+    "code": "",
+    "options": [
+      "B-Tree Index; avoids locking",
+      "Function-Based Index; blocks inserts",
+      "Unique Index; slows reads",
+      "Bitmap Index; updates lock entire bitmap segments covering many rows, causing severe OLTP contention"
+    ],
+    "answer": 3,
+    "explanation": "Bitmap indexes excel on low-cardinality DSS/DW columns, but a single DML update locks an entire bitmap chunk of rows, hurting concurrent OLTP writes."
+  },
+  {
+    "id": 169,
+    "conceptId": "14.4",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Why does 'WHERE UPPER(last_name) = ''KING''' fail to use a normal B-Tree index on last_name?",
+    "code": "",
+    "options": [
+      "Applying a function like UPPER() to the indexed column suppresses a standard index unless a Function-Based Index exists",
+      "B-Tree indexes do not work on VARCHAR2",
+      "UPPER() forces a FULL OUTER JOIN",
+      "Standard indexes only support LIKE"
+    ],
+    "answer": 0,
+    "explanation": "Wrapping an indexed column in a function hides raw indexed values from the optimizer unless you create CREATE INDEX ... ON emp(UPPER(last_name))."
+  },
+  {
+    "id": 170,
+    "conceptId": "14.4",
+    "topic": "14. Views & Other Database Objects",
+    "question": "Which constraints automatically create a B-Tree index behind the scenes in Oracle when created (unless an index already exists)?",
+    "code": "",
+    "options": [
+      "CHECK and NOT NULL",
+      "PRIMARY KEY and UNIQUE",
+      "FOREIGN KEY and NOT NULL",
+      "CHECK and FOREIGN KEY"
+    ],
+    "answer": 1,
+    "explanation": "Oracle automatically creates/uses an index to enforce PRIMARY KEY and UNIQUE constraints (Oracle does NOT auto-index FOREIGN KEYs)."
+  },
+  {
+    "id": 171,
+    "conceptId": "14.5",
+    "topic": "14. Views & Other Database Objects",
+    "question": "If user HR has both a private table named EMP and a PUBLIC SYNONYM named EMP pointing to SCOTT.EMP, which object does 'SELECT * FROM emp;' resolve to for HR?",
+    "code": "",
+    "options": [
+      "SCOTT.EMP (public synonym)",
+      "Raises ORA-00955",
+      "HR.EMP (HR's own schema object takes precedence over public synonyms)",
+      "Raises ORA-00942"
+    ],
+    "answer": 2,
+    "explanation": "Oracle checks: 1) User's own schema objects, 2) Private synonyms, 3) Public synonyms. HR's own object masks the public synonym."
+  },
+  {
+    "id": 172,
+    "conceptId": "14.5",
+    "topic": "14. Views & Other Database Objects",
+    "question": "What is the main difference between a Private Synonym and a Public Synonym?",
+    "code": "",
+    "options": [
+      "Private synonyms are read-only; Public synonyms allow DML",
+      "Public synonyms automatically grant SELECT privileges on the underlying table",
+      "Private synonyms cannot point to views",
+      "A Private Synonym belongs to one schema; a Public Synonym (created by DBA/privileged user) is accessible by all database users"
+    ],
+    "answer": 3,
+    "explanation": "Public synonyms provide global name aliases across all schemas, though users still need object privileges (like GRANT SELECT) on the target object."
+  },
+  {
+    "id": 173,
+    "conceptId": "15.1",
+    "topic": "15. Advanced SQL",
+    "question": "Given salaries (5000, 5000, 4000), what values do ROW_NUMBER(), RANK(), and DENSE_RANK() assign when ordered DESC?",
+    "code": "",
+    "options": [
+      "ROW_NUMBER: 1,2,3 | RANK: 1,1,3 | DENSE_RANK: 1,1,2",
+      "ROW_NUMBER: 1,2,3 | RANK: 1,1,2 | DENSE_RANK: 1,1,3",
+      "ROW_NUMBER: 1,1,3 | RANK: 1,1,2 | DENSE_RANK: 1,2,3",
+      "ROW_NUMBER: 1,2,3 | RANK: 1,2,3 | DENSE_RANK: 1,1,2"
+    ],
+    "answer": 0,
+    "explanation": "ROW_NUMBER assigns unique sequential 1,2,3; RANK ties at 1,1 and skips 2 -> 3; DENSE_RANK ties at 1,1 and continues to 2 with no gaps."
+  },
+  {
+    "id": 174,
+    "conceptId": "15.1",
+    "topic": "15. Advanced SQL",
+    "question": "Which ranking function should be used to find the 3rd highest distinct salary level even if two employees tie for 1st?",
+    "code": "",
+    "options": [
+      "ROW_NUMBER()",
+      "DENSE_RANK()",
+      "RANK()",
+      "NTILE(3)"
+    ],
+    "answer": 1,
+    "explanation": "DENSE_RANK() never leaves rank gaps on ties, so rank 3 reliably identifies the 3rd highest distinct salary level."
+  },
+  {
+    "id": 175,
+    "conceptId": "15.2",
+    "topic": "15. Advanced SQL",
+    "question": "Why does 'SELECT last_name, salary FROM employees WHERE DENSE_RANK() OVER (ORDER BY salary DESC) <= 3;' fail?",
+    "code": "",
+    "options": [
+      "DENSE_RANK requires PARTITION BY",
+      "<= cannot be used with ranking functions",
+      "Window functions are not allowed in the WHERE clause (ORA-30483); wrap the query in an inline view or CTE first",
+      "ORDER BY must be at the outer query end"
+    ],
+    "answer": 2,
+    "explanation": "WHERE executes before SELECT/window evaluation, so window functions cannot appear in WHERE (ORA-30483). Filter using an outer query or CTE."
+  },
+  {
+    "id": 176,
+    "conceptId": "15.2",
+    "topic": "15. Advanced SQL",
+    "question": "What does 'PARTITION BY department_id' inside 'ROW_NUMBER() OVER (PARTITION BY department_id ORDER BY salary DESC)' do?",
+    "code": "",
+    "options": [
+      "Collapses all rows of each department into 1 summary row like GROUP BY",
+      "Filters out NULL departments",
+      "Sorts departments descending",
+      "Restarts the numbering back at 1 for each department without collapsing individual rows"
+    ],
+    "answer": 3,
+    "explanation": "PARTITION BY divides rows into separate windows per department_id, resetting the analytic calculation while keeping every row visible."
+  },
+  {
+    "id": 177,
+    "conceptId": "15.3",
+    "topic": "15. Advanced SQL",
+    "question": "In 'SELECT hire_date, LAG(hire_date, 1) OVER (ORDER BY hire_date) FROM employees;', what does LAG return for the very first row?",
+    "code": "",
+    "options": [
+      "Returns NULL (unless a 3rd default argument is provided)",
+      "Raises ORA-01403",
+      "Returns 0",
+      "Returns the last row's hire_date"
+    ],
+    "answer": 0,
+    "explanation": "When there is no preceding row, LAG returns NULL by default (or the 3rd argument if specified, e.g. LAG(sal, 1, 0))."
+  },
+  {
+    "id": 178,
+    "conceptId": "15.3",
+    "topic": "15. Advanced SQL",
+    "question": "Which function lets you inspect a column's value from the NEXT row (looking forward in the ordered window) without a self-join?",
+    "code": "",
+    "options": [
+      "LAG()",
+      "LEAD()",
+      "FIRST_VALUE()",
+      "NEXT_DAY()"
+    ],
+    "answer": 1,
+    "explanation": "LEAD(expr, offset, default) looks forward by offset rows (default 1), while LAG looks backward."
+  },
+  {
+    "id": 179,
+    "conceptId": "15.4",
+    "topic": "15. Advanced SQL",
+    "question": "Given salaries (100, 200, 300), what does 'SUM(salary) OVER ()' return on each row?",
+    "code": "",
+    "options": [
+      "100, 300, 600 (running total)",
+      "100, 200, 300",
+      "600, 600, 600 (grand total across all rows)",
+      "Raises ORA-00937"
+    ],
+    "answer": 2,
+    "explanation": "An empty OVER () treats the entire result set as one window, repeating the grand total (600) on every row."
+  },
+  {
+    "id": 180,
+    "conceptId": "15.4",
+    "topic": "15. Advanced SQL",
+    "question": "Given distinct salaries (100, 200, 300), what does 'SUM(salary) OVER (ORDER BY salary)' return on each row?",
+    "code": "",
+    "options": [
+      "600, 600, 600",
+      "100, 200, 300",
+      "300, 500, 600",
+      "100, 300, 600 (cumulative running total)"
+    ],
+    "answer": 3,
+    "explanation": "Adding ORDER BY inside OVER (...) enables the default running-total window frame (RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), yielding 100, 300, 600."
+  }
+];

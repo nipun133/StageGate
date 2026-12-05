@@ -126,10 +126,16 @@ if (fs.existsSync(bipMcqsPath)) {
   bipMcqsData = JSON.parse(fs.readFileSync(bipMcqsPath, 'utf8'));
 }
 
+const sqlMcqsPath = path.join(__dirname, 'sql_drills', 'sql_mcqs.json');
+let sqlMcqsData = [];
+if (fs.existsSync(sqlMcqsPath)) {
+  sqlMcqsData = JSON.parse(fs.readFileSync(sqlMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');
