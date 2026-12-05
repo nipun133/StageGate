@@ -1,0 +1,2252 @@
+[
+  {
+    "id": 1,
+    "conceptId": "1.1",
+    "topic": "1. Architecture & Blocks",
+    "question": "Which statement cannot be placed directly as a static statement inside a PL/SQL BEGIN ... END block?",
+    "code": "",
+    "options": [
+      "COMMIT;",
+      "MERGE INTO target_emp USING src_emp ...",
+      "TRUNCATE TABLE temp_audit;",
+      "SAVEPOINT sp1;"
+    ],
+    "answer": 2,
+    "explanation": "Direct DDL (CREATE, ALTER, DROP, TRUNCATE) and DCL are disallowed in static PL/SQL and must be wrapped in EXECUTE IMMEDIATE."
+  },
+  {
+    "id": 2,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Blocks",
+    "question": "What happens when the following PL/SQL block is submitted to Oracle?",
+    "code": "DECLARE\n  v_count NUMBER := 10;\nBEGIN\nEND;\n/",
+    "options": [
+      "It executes v_count := 10 and returns PL/SQL procedure successfully completed",
+      "It fails at runtime with ORA-06503 because no value was returned",
+      "It compiles and exits silently without printing anything",
+      "It fails compilation with PLS-00103 because BEGIN ... END cannot be empty"
+    ],
+    "answer": 3,
+    "explanation": "PL/SQL requires at least one executable statement between BEGIN and END; an empty body raises PLS-00103 (use NULL; as a no-op)."
+  },
+  {
+    "id": 3,
+    "conceptId": "3.3",
+    "topic": "3. Control Structures",
+    "question": "How many times does the loop body execute before finishing?",
+    "code": "DECLARE\n  v_cnt NUMBER := 10;\nBEGIN\n  LOOP\n    v_cnt := v_cnt + 1;\n    DBMS_OUTPUT.PUT_LINE(v_cnt);\n    EXIT WHEN v_cnt > 5;\n  END LOOP;\nEND;\n/",
+    "options": [
+      "Infinite loop",
+      "5 times",
+      "1 time (prints 11)",
+      "0 times"
+    ],
+    "answer": 2,
+    "explanation": "A basic LOOP evaluates EXIT WHEN inside the body after incrementing v_cnt to 11; since 11 > 5 is TRUE, it executes once and exits."
+  },
+  {
+    "id": 4,
+    "conceptId": "1.6",
+    "topic": "1. Architecture & Blocks",
+    "question": "Why does the following anonymous block fail compilation?",
+    "code": "BEGIN\n  SELECT salary FROM employees WHERE employee_id = 100;\nEND;\n/",
+    "options": [
+      "PLS-00428: an INTO clause is expected in this SELECT statement",
+      "ORA-00911: invalid character after WHERE clause",
+      "ORA-01422: exact fetch returns more than requested number of rows",
+      "PLS-00201: identifier 'EMPLOYEES' must be declared"
+    ],
+    "answer": 0,
+    "explanation": "A static SELECT in a PL/SQL block must fetch into variables/records (or be part of a cursor); omitting INTO raises PLS-00428."
+  },
+  {
+    "id": 5,
+    "conceptId": "5.4",
+    "topic": "5. Records & Collections",
+    "question": "Given an initialized Nested Table of 3 items and a VARRAY(10) containing 3 items, what do `v_nt.LIMIT` and `v_va.LIMIT` return?",
+    "code": "",
+    "options": [
+      "v_nt.LIMIT returns 32767; v_va.LIMIT returns 3",
+      "Both return 3",
+      "v_nt.LIMIT returns NULL; v_va.LIMIT returns 10",
+      "Both return 10"
+    ],
+    "answer": 2,
+    "explanation": "LIMIT returns the declared upper bound for a VARRAY (10) and returns NULL for unbounded collections (Nested Tables and Associative Arrays)."
+  },
+  {
+    "id": 6,
+    "conceptId": "10.1",
+    "topic": "10. Packages",
+    "question": "A package `emp_pkg` declares `c_tax CONSTANT NUMBER := 0.1;` in the Specification and `v_secret NUMBER := 5;` only in the Body. What happens when external code runs `DBMS_OUTPUT.PUT_LINE(emp_pkg.v_secret);`?",
+    "code": "",
+    "options": [
+      "Prints 5 to server output",
+      "Raises PLS-00302 compile error",
+      "Prints NULL to server output",
+      "Raises ORA-06508 runtime error"
+    ],
+    "answer": 1,
+    "explanation": "Items declared exclusively in a Package Body are private and hidden from external callers; referencing them outside fails with PLS-00302."
+  },
+  {
+    "id": 7,
+    "conceptId": "4.2",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Assuming department 999 has zero employees, what does this block print?",
+    "code": "DECLARE\n  v_cnt NUMBER;\nBEGIN\n  SELECT COUNT(*) INTO v_cnt FROM employees WHERE department_id = 999;\n  DBMS_OUTPUT.PUT_LINE('Count=' || v_cnt);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('NO_ROWS');\nEND;\n/",
+    "options": [
+      "Count=0",
+      "Count=",
+      "NO_ROWS",
+      "ORA-01422: exact fetch returns more than requested number of rows"
+    ],
+    "answer": 0,
+    "explanation": "An aggregate query without GROUP BY always returns 1 row (0 for COUNT, NULL for MAX/SUM/AVG), so it never raises NO_DATA_FOUND."
+  },
+  {
+    "id": 8,
+    "conceptId": "2.3",
+    "topic": "2. Variables & Datatypes",
+    "question": "Under PL/SQL three-valued logic, what do `v1 := TRUE OR NULL;` and `v2 := FALSE AND NULL;` and `v3 := NOT NULL;` evaluate to?",
+    "code": "",
+    "options": [
+      "v1 = NULL, v2 = NULL, v3 = TRUE",
+      "v1 = TRUE, v2 = FALSE, v3 = NULL",
+      "v1 = TRUE, v2 = NULL, v3 = FALSE",
+      "v1 = NULL, v2 = FALSE, v3 = NULL"
+    ],
+    "answer": 1,
+    "explanation": "TRUE OR NULL is TRUE, FALSE AND NULL is FALSE, and NOT NULL stays NULL because the negation of unknown is still unknown."
+  },
+  {
+    "id": 9,
+    "conceptId": "7.5",
+    "topic": "7. Exception Handling",
+    "question": "What is printed when this nested block executes?",
+    "code": "BEGIN\n  DECLARE\n    v_x VARCHAR2(2) := 'TOOLONG';\n  BEGIN\n    DBMS_OUTPUT.PUT_LINE('Inner Begin');\n  EXCEPTION\n    WHEN VALUE_ERROR THEN\n      DBMS_OUTPUT.PUT_LINE('Inner Caught');\n  END;\nEXCEPTION\n  WHEN VALUE_ERROR THEN\n    DBMS_OUTPUT.PUT_LINE('Outer Caught');\nEND;\n/",
+    "options": [
+      "Outer Caught",
+      "Crashes unhandled with ORA-06502",
+      "Inner Caught",
+      "Inner Begin then Inner Caught"
+    ],
+    "answer": 0,
+    "explanation": "Errors occurring during DECLARE initialization bypass that block's own EXCEPTION section and propagate immediately to the enclosing outer block's handler."
+  },
+  {
+    "id": 10,
+    "conceptId": "9.3",
+    "topic": "9. Stored Functions",
+    "question": "A stored function inserts an audit row into `audit_log` (without autonomous transaction) and is called inside `SELECT get_tax(salary) FROM employees;`. What happens?",
+    "code": "",
+    "options": [
+      "Raises ORA-14551: cannot perform a DML operation inside a query",
+      "Fails at compile time with PLS-00382: expression of wrong type",
+      "Executes cleanly and inserts one audit row per employee",
+      "Inserts rows cleanly only when COMMIT is omitted inside the function"
+    ],
+    "answer": 0,
+    "explanation": "Functions invoked inside a SQL SELECT query cannot execute standard DML (INSERT/UPDATE/DELETE/MERGE), raising ORA-14551."
+  },
+  {
+    "id": 11,
+    "conceptId": "5.5",
+    "topic": "5. Records & Collections",
+    "question": "A query `SELECT employee_id BULK COLLECT INTO v_ids FROM employees WHERE department_id = 999;` matches 0 rows, where `v_ids` is an uninitialized Nested Table. What happens?",
+    "code": "",
+    "options": [
+      "Raises NO_DATA_FOUND (ORA-01403)",
+      "Leaves v_ids as NULL so calling v_ids.COUNT fails",
+      "Raises ORA-06531: COLLECTION_IS_NULL",
+      "Completes with no error and v_ids.COUNT equals 0"
+    ],
+    "answer": 3,
+    "explanation": "BULK COLLECT automatically initializes the target collection and never raises NO_DATA_FOUND when 0 rows match (COUNT is 0)."
+  },
+  {
+    "id": 12,
+    "conceptId": "2.2",
+    "topic": "2. Variables & Datatypes",
+    "question": "What happens at runtime if a PLS_INTEGER calculation exceeds 2,147,483,647?",
+    "code": "DECLARE\n  v_num PLS_INTEGER := 2147483647;\nBEGIN\n  v_num := v_num + 1;\nEND;\n/",
+    "options": [
+      "Oracle promotes v_num automatically to NUMBER(38)",
+      "It truncates to 2,147,483,647 without error",
+      "It raises ORA-01426: numeric overflow",
+      "It wraps around silently to -2,147,483,648"
+    ],
+    "answer": 2,
+    "explanation": "Exceeding the signed 32-bit range of PLS_INTEGER (+2,147,483,647) raises ORA-01426: numeric overflow."
+  },
+  {
+    "id": 13,
+    "conceptId": "7.2",
+    "topic": "7. Exception Handling",
+    "question": "Where must `PRAGMA EXCEPTION_INIT(e_err, -1400);` appear in an anonymous block?",
+    "code": "",
+    "options": [
+      "Inside the EXCEPTION section right above WHEN e_err",
+      "Directly before the DECLARE keyword as a block pragma",
+      "Inside DECLARE immediately following the `e_err EXCEPTION;` declaration",
+      "Inside BEGIN right before the INSERT statement that may fail"
+    ],
+    "answer": 2,
+    "explanation": "PRAGMA EXCEPTION_INIT is a compile-time directive placed in the DECLARE section after declaring the user exception."
+  },
+  {
+    "id": 14,
+    "conceptId": "5.2",
+    "topic": "5. Records & Collections",
+    "question": "Which collection type is ready for immediate sparse key assignment without calling a constructor or `.EXTEND`?",
+    "code": "",
+    "options": [
+      "Associative Array (INDEX BY)",
+      "VARRAY",
+      "REF CURSOR",
+      "Nested Table"
+    ],
+    "answer": 0,
+    "explanation": "Associative arrays (INDEX BY PLS_INTEGER or VARCHAR2) need neither a constructor call nor .EXTEND and work out-of-the-box in PL/SQL memory."
+  },
+  {
+    "id": 15,
+    "conceptId": "1.5",
+    "topic": "1. Architecture & Blocks",
+    "question": "With SERVEROUTPUT ON, what is displayed after running this block?",
+    "code": "VARIABLE g_res NUMBER;\nBEGIN\n  :g_res := 42;\n  DBMS_OUTPUT.PUT('Answer=');\n  DBMS_OUTPUT.PUT(:g_res);\nEND;\n/",
+    "options": [
+      "42 is printed by SQL*Plus automatically without using PRINT",
+      "Answer=42 is printed immediately after END;",
+      "Nothing is printed until PUT_LINE or NEW_LINE flushes the line buffer",
+      "PLS-00103 error because bind variables cannot appear inside DBMS_OUTPUT.PUT"
+    ],
+    "answer": 2,
+    "explanation": "DBMS_OUTPUT.PUT writes to the buffer without a newline and does not flush a line for display until PUT_LINE or NEW_LINE is called."
+  },
+  {
+    "id": 16,
+    "conceptId": "7.4",
+    "topic": "7. Exception Handling",
+    "question": "Why does this EXCEPTION section fail to compile?",
+    "code": "EXCEPTION\n  WHEN OTHERS THEN\n    DBMS_OUTPUT.PUT_LINE(SQLERRM);\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('Missing');\nEND;",
+    "options": [
+      "Both handlers cannot call DBMS_OUTPUT.PUT_LINE",
+      "NO_DATA_FOUND must be paired using OR with WHEN OTHERS",
+      "SQLERRM cannot be called inside WHEN OTHERS",
+      "PLS-00370: OTHERS handler must be last among the exception handlers of a block"
+    ],
+    "answer": 3,
+    "explanation": "WHEN OTHERS must always be the final handler in an EXCEPTION block; any handler placed after it triggers PLS-00370."
+  },
+  {
+    "id": 17,
+    "conceptId": "4.2",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Now add GROUP BY to the aggregate query when department 999 has zero employees. What happens?",
+    "code": "DECLARE\n  v_dept employees.department_id%TYPE;\n  v_cnt  NUMBER;\nBEGIN\n  SELECT department_id, COUNT(*) INTO v_dept, v_cnt\n  FROM employees WHERE department_id = 999 GROUP BY department_id;\n  DBMS_OUTPUT.PUT_LINE('Count=' || v_cnt);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('NO_ROWS');\nEND;\n/",
+    "options": [
+      "NO_ROWS",
+      "Count=0",
+      "ORA-01422: exact fetch returns more than requested number of rows",
+      "Count="
+    ],
+    "answer": 0,
+    "explanation": "When GROUP BY is present and 0 rows match the WHERE clause, 0 groups are returned, causing SELECT ... INTO to raise NO_DATA_FOUND (ORA-01403)."
+  },
+  {
+    "id": 18,
+    "conceptId": "6.1",
+    "topic": "6. Explicit Cursors",
+    "question": "What exception is raised if you attempt to OPEN an explicit cursor that is already open?",
+    "code": "",
+    "options": [
+      "ORA-01002: fetch out of sequence",
+      "CURSOR_ALREADY_OPEN (ORA-06511)",
+      "INVALID_CURSOR (ORA-01001)",
+      "TOO_MANY_ROWS (ORA-01422)"
+    ],
+    "answer": 1,
+    "explanation": "Calling OPEN on an already-open cursor without first calling CLOSE raises CURSOR_ALREADY_OPEN (ORA-06511)."
+  },
+  {
+    "id": 19,
+    "conceptId": "10.2",
+    "topic": "10. Packages",
+    "question": "If User A and User B are logged into the same Oracle database simultaneously and both invoke `counter_pkg.increment_and_show`, how is `v_calls` stored?",
+    "code": "",
+    "options": [
+      "Only User A can access the package until User A logs out",
+      "Shared in one global variable across User A and User B",
+      "Stored in a hidden database table committed after every call",
+      "Each user session maintains its own private copy of package state variables"
+    ],
+    "answer": 3,
+    "explanation": "Package session state is per-session (PGA): each connected session gets its own independent copy of package-level variables."
+  },
+  {
+    "id": 20,
+    "conceptId": "6.5",
+    "topic": "6. Explicit Cursors",
+    "question": "What is the purpose of `WHERE CURRENT OF c_lock` inside a cursor loop?",
+    "code": "",
+    "options": [
+      "Releases row locks immediately while keeping the c_lock pointer open",
+      "Re-executes the c_lock query from the first row after each update",
+      "Targets the exact row currently fetched by c_lock for UPDATE or DELETE",
+      "Prevents other user sessions from querying the table during the transaction"
+    ],
+    "answer": 2,
+    "explanation": "WHERE CURRENT OF <cursor> targets the exact row currently pointed to by a FOR UPDATE cursor for UPDATE or DELETE."
+  },
+  {
+    "id": 21,
+    "conceptId": "1.1",
+    "topic": "1. Architecture & Blocks",
+    "question": "A batch job updates 10,000 employee rows using a cursor FOR loop with a single UPDATE statement per iteration. How does Oracle execute this?",
+    "code": "BEGIN\n  FOR r IN (SELECT employee_id FROM employees) LOOP\n    UPDATE employees SET bonus = 500 WHERE employee_id = r.employee_id;\n  END LOOP;\nEND;",
+    "options": [
+      "Oracle rejects DML inside a cursor FOR loop at compile time with PLS-00428",
+      "The PL/SQL engine switches context to the SQL engine 10,000 times during the loop",
+      "The PL/SQL engine buffers all 10,000 updates and sends 1 batch call to the SQL engine at END LOOP",
+      "The SQL engine compiles the entire FOR loop natively inside SQL memory without context switching"
+    ],
+    "answer": 1,
+    "explanation": "Each SQL statement hit inside a PL/SQL loop forces a context switch from the PL/SQL engine to the SQL engine (10,000 trips), unlike a single SQL UPDATE or FORALL."
+  },
+  {
+    "id": 22,
+    "conceptId": "10.2",
+    "topic": "10. Packages",
+    "question": "How often does an anonymous `BEGIN ... END pkg_name;` initialization section at the bottom of a Package Body execute?",
+    "code": "",
+    "options": [
+      "Only after an unhandled exception invalidates package state",
+      "Once per user session upon the first reference to any package item",
+      "Once when the database instance starts up",
+      "Every single time any subprogram inside the package is invoked"
+    ],
+    "answer": 1,
+    "explanation": "A Package Body's bottom initialization block runs automatically once per session upon the first reference to the package in that session."
+  },
+  {
+    "id": 23,
+    "conceptId": "10.3",
+    "topic": "10. Packages",
+    "question": "Can you legally overload two procedures inside one package that differ ONLY by parameter names (`p_a` vs `p_b`) or parameter modes (`IN` vs `OUT`)?",
+    "code": "",
+    "options": [
+      "Yes, provided the declarations are placed inside a Bodiless Package",
+      "No, overloading requires distinct parameter count, order, or datatype family",
+      "Yes, provided callers always pass arguments using named notation (=>)",
+      "Yes, provided the differing parameter modes are IN versus OUT"
+    ],
+    "answer": 1,
+    "explanation": "Valid subprogram overloading requires parameters to differ in count, order, or distinct datatype families—never merely parameter names, modes, or function RETURN types."
+  },
+  {
+    "id": 24,
+    "conceptId": "7.3",
+    "topic": "7. Exception Handling",
+    "question": "What does the optional 3rd BOOLEAN parameter (`keep_errors`) control in `RAISE_APPLICATION_ERROR(num, msg, TRUE)`?",
+    "code": "",
+    "options": [
+      "Whether SQLCODE returns a positive number instead of negative",
+      "Whether uncommitted DML changes are kept or rolled back",
+      "Whether the procedure continues executing lines after the call",
+      "Whether earlier errors on the stack are preserved underneath (TRUE) or replaced (FALSE)"
+    ],
+    "answer": 3,
+    "explanation": "Passing TRUE pushes the custom error on top of any existing error stack; FALSE (the default) replaces the stack with the single custom error."
+  },
+  {
+    "id": 25,
+    "conceptId": "3.1",
+    "topic": "3. Control Structures",
+    "question": "Why does the following IF-block structure fail compilation?",
+    "code": "BEGIN\n  IF 10 = 20 THEN\n    DBMS_OUTPUT.PUT_LINE('A');\n  ELSE IF 10 = 10 THEN\n    DBMS_OUTPUT.PUT_LINE('B');\n  END IF;\nEND;\n/",
+    "options": [
+      "ELSE IF starts a nested IF inside ELSE and requires a second matching END IF;",
+      "DBMS_OUTPUT.PUT_LINE cannot appear inside conditional branches",
+      "PL/SQL prohibits numeric equality tests inside IF",
+      "ELSEIF must be written without space, whereas ELSE IF is treated as PLS-00201"
+    ],
+    "answer": 0,
+    "explanation": "In PL/SQL, the multi-branch keyword is ELSIF. Writing two words `ELSE IF` opens a nested IF inside ELSE, leaving one END IF missing."
+  },
+  {
+    "id": 26,
+    "conceptId": "5.5",
+    "topic": "5. Records & Collections",
+    "question": "Why does the following FORALL block fail compilation?",
+    "code": "FORALL i IN 1..v_ids.COUNT LOOP\n  UPDATE employees SET salary = salary * 1.1 WHERE employee_id = v_ids(i);\nEND LOOP;",
+    "options": [
+      "FORALL requires v_ids.FIRST..v_ids.LAST instead of 1..v_ids.COUNT",
+      "FORALL is a bulk DML statement and does NOT use LOOP or END LOOP; keywords",
+      "FORALL only supports INSERT statements, not UPDATE",
+      "FORALL cannot reference v_ids(i) inside a WHERE clause"
+    ],
+    "answer": 1,
+    "explanation": "FORALL is not a procedural loop; it wraps a single SQL DML statement directly without LOOP / END LOOP; keywords."
+  },
+  {
+    "id": 27,
+    "conceptId": "7.5",
+    "topic": "7. Exception Handling",
+    "question": "What does a bare `RAISE;` statement (with no exception name) do inside a `WHEN OTHERS` handler?",
+    "code": "",
+    "options": [
+      "Re-throws the exact currently active exception outward to the enclosing caller/block",
+      "Fails compilation with PLS-00103 because RAISE requires an exception name",
+      "Clears SQLCODE back to 0 and resumes the next statement",
+      "Converts any Oracle error into ORA-06510"
+    ],
+    "answer": 0,
+    "explanation": "Inside an EXCEPTION handler, bare `RAISE;` re-propagates the active exception unchanged after local logging or cleanup."
+  },
+  {
+    "id": 28,
+    "conceptId": "7.1",
+    "topic": "7. Exception Handling",
+    "question": "Assuming invalid string `'abc'`, which exceptions do blocks A and B raise respectively?",
+    "code": "-- Block A (PL/SQL assignment)\nDECLARE v_n NUMBER; BEGIN v_n := TO_NUMBER('abc'); END;\n\n-- Block B (SQL query inside PL/SQL)\nDECLARE v_n NUMBER; BEGIN SELECT TO_NUMBER('abc') INTO v_n FROM DUAL; END;",
+    "options": [
+      "Block A: VALUE_ERROR | Block B: VALUE_ERROR",
+      "Block A: INVALID_NUMBER | Block B: INVALID_NUMBER",
+      "Block A: VALUE_ERROR | Block B: INVALID_NUMBER",
+      "Block A: INVALID_NUMBER | Block B: VALUE_ERROR"
+    ],
+    "answer": 2,
+    "explanation": "Conversion failure inside procedural PL/SQL raises VALUE_ERROR (ORA-06502), whereas conversion failure inside a SQL statement raises INVALID_NUMBER (ORA-01722)."
+  },
+  {
+    "id": 29,
+    "conceptId": "3.6",
+    "topic": "3. Control Structures",
+    "question": "What is printed when this labeled nested loop runs?",
+    "code": "BEGIN\n  <<outer_loop>>\n  FOR i IN 1..3 LOOP\n    FOR j IN 1..3 LOOP\n      IF j = 2 THEN\n        CONTINUE outer_loop;\n      END IF;\n      DBMS_OUTPUT.PUT(i || '-' || j || ' ');\n    END LOOP;\n  END LOOP outer_loop;\n  DBMS_OUTPUT.NEW_LINE;\nEND;\n/",
+    "options": [
+      "1-1 1-3 2-1 2-3 3-1 3-3",
+      "1-1 2-1 3-1",
+      "1-1",
+      "1-1 1-2 2-1 2-2 3-1 3-2"
+    ],
+    "answer": 1,
+    "explanation": "When j reaches 2, CONTINUE outer_loop immediately skips the remainder of both the inner loop and current outer iteration, jumping to the next i."
+  },
+  {
+    "id": 30,
+    "conceptId": "8.2",
+    "topic": "8. Stored Procedures",
+    "question": "What happens if a formal procedure parameter specifies a precision or length such as `p_name IN VARCHAR2(50)`?",
+    "code": "",
+    "options": [
+      "Compilation fails with PLS-00103 on constrained parameter width",
+      "It compiles cleanly when a DEFAULT expression is provided",
+      "Oracle allocates a 50-byte string buffer at procedure entry",
+      "Oracle truncates incoming names longer than 50 characters silently"
+    ],
+    "answer": 0,
+    "explanation": "Formal parameter declarations in procedures and functions specify unconstrained datatypes (VARCHAR2, NUMBER) without widths (or use %TYPE)."
+  },
+  {
+    "id": 31,
+    "conceptId": "3.6",
+    "topic": "3. Control Structures",
+    "question": "When writing an IF statement where one branch intentionally performs no work before moving past END IF, which statement is required?",
+    "code": "",
+    "options": [
+      "BREAK;",
+      "NULL;",
+      "PASS;",
+      "RETURN;"
+    ],
+    "answer": 1,
+    "explanation": "NULL; is Oracle's explicit no-op statement required whenever a block or branch must contain a valid executable statement without performing any action."
+  },
+  {
+    "id": 32,
+    "conceptId": "3.4",
+    "topic": "3. Control Structures",
+    "question": "How many lines are printed when this WHILE loop runs?",
+    "code": "DECLARE\n  v_flag BOOLEAN;\n  v_i    NUMBER := 1;\nBEGIN\n  WHILE v_flag LOOP\n    DBMS_OUTPUT.PUT_LINE(v_i);\n    v_flag := TRUE;\n  END LOOP;\nEND;\n/",
+    "options": [
+      "1 line",
+      "0 lines",
+      "Raises ORA-06502",
+      "Infinite lines"
+    ],
+    "answer": 1,
+    "explanation": "WHILE is a pre-test loop: because uninitialized v_flag is NULL (not TRUE), the loop body executes 0 times."
+  },
+  {
+    "id": 33,
+    "conceptId": "2.5",
+    "topic": "2. Variables & Datatypes",
+    "question": "What happens when the following block compiles?",
+    "code": "DECLARE\n  v_base NUMBER NOT NULL := 10;\n  v_copy v_base%TYPE;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_copy);\nEND;\n/",
+    "options": [
+      "Fails compilation with PLS-00218",
+      "Raises ORA-06502 at runtime",
+      "Prints 10",
+      "Prints NULL"
+    ],
+    "answer": 0,
+    "explanation": "Unlike a table column, anchoring %TYPE to another PL/SQL variable declared NOT NULL DOES inherit the NOT NULL constraint, requiring initialization (PLS-00218)."
+  },
+  {
+    "id": 34,
+    "conceptId": "6.3",
+    "topic": "6. Explicit Cursors",
+    "question": "What occurs if a Cursor FOR loop is written as `FOR r_emp IN (SELECT employee_id FROM employees) LOOP ... END LOOP;` and `r_emp.employee_id` is printed after `END LOOP;`?",
+    "code": "",
+    "options": [
+      "Prints the last employee_id fetched",
+      "Fails compilation with PLS-00201 (out of scope)",
+      "Raises INVALID_CURSOR (ORA-01001) at runtime",
+      "Prints NULL after loop completion"
+    ],
+    "answer": 1,
+    "explanation": "The loop record r_emp is implicitly created for the loop and destroyed at END LOOP;; accessing it outside fails with PLS-00201."
+  },
+  {
+    "id": 35,
+    "conceptId": "11.2",
+    "topic": "11. Database Triggers",
+    "question": "Why does the following trigger fail compilation with `ORA-04082`?",
+    "code": "CREATE OR REPLACE TRIGGER trg_chk\nBEFORE UPDATE ON employees\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(:NEW.salary);\nEND;\n/",
+    "options": [
+      "Missing WHEN (NEW.salary IS NOT NULL) clause",
+      "UPDATE triggers support reading :OLD values only",
+      ":NEW and :OLD are disallowed in statement-level triggers",
+      "BEFORE UPDATE triggers cannot access :NEW values"
+    ],
+    "answer": 2,
+    "explanation": "Because `FOR EACH ROW` was omitted, this is a statement-level trigger; referencing `:NEW` or `:OLD` raises ORA-04082."
+  },
+  {
+    "id": 36,
+    "conceptId": "5.3",
+    "topic": "5. Records & Collections",
+    "question": "What exception occurs when accessing `v_list(3)` in this initialized Nested Table?",
+    "code": "DECLARE\n  TYPE t_list IS TABLE OF VARCHAR2(10);\n  v_list t_list := t_list('A', 'B');\nBEGIN\n  v_list(3) := 'C';\nEND;\n/",
+    "options": [
+      "SUBSCRIPT_BEYOND_COUNT (ORA-06533)",
+      "SUBSCRIPT_OUTSIDE_LIMIT (ORA-06532)",
+      "COLLECTION_IS_NULL (ORA-06531)",
+      "NO_DATA_FOUND (ORA-01403)"
+    ],
+    "answer": 0,
+    "explanation": "v_list is initialized with 2 slots; reading or assigning index 3 without first calling .EXTEND raises SUBSCRIPT_BEYOND_COUNT (ORA-06533)."
+  },
+  {
+    "id": 37,
+    "conceptId": "8.1",
+    "topic": "8. Stored Procedures",
+    "question": "What benefit does `CREATE OR REPLACE PROCEDURE` provide over `DROP PROCEDURE` followed by `CREATE PROCEDURE`?",
+    "code": "",
+    "options": [
+      "It skips PL/SQL compilation checks on invalid table names",
+      "It automatically commits any pending transactions in all user sessions",
+      "It preserves existing EXECUTE object privileges previously granted to other users",
+      "It allows the procedure to be called directly inside a SQL SELECT list"
+    ],
+    "answer": 2,
+    "explanation": "Using `OR REPLACE` updates the stored subprogram in place without wiping previously granted `GRANT EXECUTE` privileges."
+  },
+  {
+    "id": 38,
+    "conceptId": "4.1",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "What error is produced if a SELECT statement returns 3 columns but the INTO clause lists only 2 variables?",
+    "code": "SELECT employee_id, first_name, salary\nINTO v_id, v_name\nFROM employees\nWHERE employee_id = 100;",
+    "options": [
+      "PLS-00428: an INTO clause is expected in this SELECT statement",
+      "PLS-00394 / ORA-00947: not enough values",
+      "ORA-01403: no data found",
+      "ORA-01422: exact fetch returns more than requested number of rows"
+    ],
+    "answer": 1,
+    "explanation": "The SELECT list column count must match the INTO variable count; having fewer INTO targets triggers PLS-00394 / ORA-00947."
+  },
+  {
+    "id": 39,
+    "conceptId": "7.4",
+    "topic": "7. Exception Handling",
+    "question": "What value does `SQLCODE` return when called inside a normal `BEGIN` section where no exception has occurred?",
+    "code": "",
+    "options": [
+      "-1",
+      "100",
+      "0",
+      "NULL"
+    ],
+    "answer": 2,
+    "explanation": "When no error is active, SQLCODE returns 0."
+  },
+  {
+    "id": 40,
+    "conceptId": "3.2",
+    "topic": "3. Control Structures",
+    "question": "Compare the CASE expression below with a CASE statement. What does this block print?",
+    "code": "DECLARE\n  v_grade CHAR(1) := 'Z';\n  v_msg   VARCHAR2(20);\nBEGIN\n  v_msg := CASE v_grade\n             WHEN 'A' THEN 'High'\n             WHEN 'B' THEN 'Mid'\n           END;\n  DBMS_OUTPUT.PUT_LINE('Val=' || NVL(v_msg, 'NONE'));\nEND;\n/",
+    "options": [
+      "Prints Val=NONE",
+      "Prints Val=Z",
+      "Raises ORA-06592: CASE not found",
+      "Fails compilation with PLS-00103"
+    ],
+    "answer": 0,
+    "explanation": "Unlike a CASE statement, a CASE expression (ending with END;) silently evaluates to NULL when no WHEN clause matches and no ELSE is provided."
+  },
+  {
+    "id": 41,
+    "conceptId": "2.1",
+    "topic": "2. Variables & Datatypes",
+    "question": "A variable is declared as `v_code CHAR(5);` with no initial assignment. What is its initial value?",
+    "code": "",
+    "options": [
+      "Five blank spaces ('     ')",
+      "PLS-00218 compile error because CHAR requires a default value",
+      "An empty string ('') distinct from NULL",
+      "NULL until a value is assigned"
+    ],
+    "answer": 3,
+    "explanation": "An uninitialized CHAR variable defaults to NULL rather than blank spaces; fixed-width blank padding applies only after assigning a non-null string."
+  },
+  {
+    "id": 42,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Blocks",
+    "question": "Which statement accurately describes PL/SQL identifier rules and SQL*Plus execution terminators?",
+    "code": "",
+    "options": [
+      "Variables may start with digits as long as total length is 30 characters or less",
+      "Quoted identifiers like \"MyVar\" remain case-insensitive across the block",
+      "A semicolon after END; automatically executes the block in SQL*Plus",
+      "Unquoted identifiers are case-insensitive while \"MyVar\" preserves exact case"
+    ],
+    "answer": 3,
+    "explanation": "Unquoted identifiers start with a letter and are case-insensitive; double-quoted identifiers preserve exact casing, and / on a new line executes the block."
+  },
+  {
+    "id": 43,
+    "conceptId": "6.3",
+    "topic": "6. Explicit Cursors",
+    "question": "What happens when the following block runs?",
+    "code": "DECLARE\n  CURSOR c_dept IS SELECT department_id FROM departments;\nBEGIN\n  OPEN c_dept;\n  FOR r_dept IN c_dept LOOP\n    DBMS_OUTPUT.PUT_LINE(r_dept.department_id);\n  END LOOP;\nEND;\n/",
+    "options": [
+      "Raises CURSOR_ALREADY_OPEN (ORA-06511)",
+      "Skips the first department row silently",
+      "Fails compilation with PLS-00201",
+      "Prints every department ID cleanly"
+    ],
+    "answer": 0,
+    "explanation": "A Cursor FOR loop implicitly opens the cursor itself; manually calling OPEN beforehand triggers ORA-06511: CURSOR_ALREADY_OPEN."
+  },
+  {
+    "id": 44,
+    "conceptId": "9.1",
+    "topic": "9. Stored Functions",
+    "question": "Which function return header is valid in Oracle PL/SQL?",
+    "code": "",
+    "options": [
+      "CREATE FUNCTION f RETURN VARCHAR2 IS",
+      "CREATE FUNCTION f RETURN VARCHAR2(30) IS",
+      "CREATE FUNCTION f IS RETURN VARCHAR2",
+      "CREATE FUNCTION f(RETURN VARCHAR2) IS"
+    ],
+    "answer": 0,
+    "explanation": "The RETURN clause in a function header sits before IS/AS and must specify an unconstrained datatype (`RETURN VARCHAR2`, never `RETURN VARCHAR2(30)`)."
+  },
+  {
+    "id": 45,
+    "conceptId": "9.3",
+    "topic": "9. Stored Functions",
+    "question": "Inside a SQL statement, calling a function that returns a PL/SQL `BOOLEAN` triggers what problem?",
+    "code": "",
+    "options": [
+      "Converts BOOLEAN silently to 1 (TRUE) and 0 (FALSE)",
+      "Raises ORA-00902 / PLS-00382: invalid SQL return datatype",
+      "Raises ORA-14551: cannot perform DML inside a query",
+      "Raises ORA-06503: function returned without value"
+    ],
+    "answer": 1,
+    "explanation": "SQL-callable functions must return SQL-supported datatypes (NUMBER, VARCHAR2, DATE); returning PL/SQL-only types like BOOLEAN or RECORD raises ORA-00902 / PLS-00382."
+  },
+  {
+    "id": 46,
+    "conceptId": "10.1",
+    "topic": "10. Packages",
+    "question": "In what order must you compile the parts of a new package, and how do you run its procedure `raise_pay` in SQL*Plus?",
+    "code": "",
+    "options": [
+      "Spec first, then Body; run `EXEC emp_pkg.raise_pay(100, 500);`",
+      "Body first, then Spec; run `EXEC raise_pay(100, 500);`",
+      "Spec first, then Body; run `EXEC emp_pkg;` to run all procedures",
+      "Either order; run `EXEC emp_pkg(100, 500);`"
+    ],
+    "answer": 0,
+    "explanation": "The Package Specification must compile before the Package Body, and callers must always qualify members with dot notation (`package_name.item_name`)."
+  },
+  {
+    "id": 47,
+    "conceptId": "2.1",
+    "topic": "2. Variables & Datatypes",
+    "question": "What occurs when this block executes?",
+    "code": "DECLARE\n  v_amt NUMBER(5, 2);\nBEGIN\n  v_amt := 12.349;\n  DBMS_OUTPUT.PUT_LINE(v_amt);\n  v_amt := 1234.56;\nEND;\n/",
+    "options": [
+      "Prints 12.35, then crashes with ORA-06502 on 1234.56",
+      "Crashes immediately on 12.349 with ORA-06502",
+      "Prints 12.35, then stores 123.56 after truncating the leftmost digit",
+      "Prints 12.34, then prints 1234.56 cleanly"
+    ],
+    "answer": 0,
+    "explanation": "NUMBER(5, 2) allows 3 integer digits and 2 decimal digits. 12.349 rounds to 12.35 cleanly, whereas 1234.56 has 4 integer digits and raises ORA-06502."
+  },
+  {
+    "id": 48,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Blocks",
+    "question": "What happens when the following block is compiled?",
+    "code": "BEGIN\n  DECLARE\n    v_inner NUMBER := 40;\n  BEGIN\n    v_inner := v_inner + 10;\n  END;\n  DBMS_OUTPUT.PUT_LINE(v_inner);\nEND;\n/",
+    "options": [
+      "It prints 50 to output",
+      "It prints NULL to output",
+      "It raises ORA-01403: no data found",
+      "It raises PLS-00201: identifier error"
+    ],
+    "answer": 3,
+    "explanation": "Variables declared in an inner block go out of scope at its END;; referencing v_inner in the outer block raises PLS-00201."
+  },
+  {
+    "id": 49,
+    "conceptId": "8.1",
+    "topic": "8. Stored Procedures",
+    "question": "Which command correctly invokes a zero-parameter procedure `refresh_cache` using SQL `CALL` syntax?",
+    "code": "",
+    "options": [
+      "CALL refresh_cache();",
+      "CALL EXECUTE refresh_cache;",
+      "SELECT refresh_cache() FROM DUAL;",
+      "CALL refresh_cache;"
+    ],
+    "answer": 0,
+    "explanation": "SQL `CALL` syntax strictly requires parentheses even for zero-argument procedures (`CALL refresh_cache();`)."
+  },
+  {
+    "id": 50,
+    "conceptId": "9.3",
+    "topic": "9. Stored Functions",
+    "question": "Which keyword MUST be included in a stored function's header before creating a Function-Based Index (`CREATE INDEX idx ON emp(fn(col))`), otherwise Oracle raises `ORA-30553`?",
+    "code": "",
+    "options": [
+      "PIPELINED",
+      "PARALLEL_ENABLE",
+      "DETERMINISTIC",
+      "AUTHID CURRENT_USER"
+    ],
+    "answer": 2,
+    "explanation": "Function-based indexes require the function to guarantee identical outputs for identical inputs by declaring `DETERMINISTIC` (missing it raises ORA-30553)."
+  },
+  {
+    "id": 51,
+    "conceptId": "5.3",
+    "topic": "5. Records & Collections",
+    "question": "What exception is raised when this block runs?",
+    "code": "DECLARE\n  TYPE t_ids IS TABLE OF NUMBER;\n  v_ids t_ids;\nBEGIN\n  v_ids.EXTEND;\n  v_ids(1) := 10;\nEND;\n/",
+    "options": [
+      "NO_DATA_FOUND (ORA-01403)",
+      "COLLECTION_IS_NULL (ORA-06531)",
+      "SUBSCRIPT_OUTSIDE_LIMIT (ORA-06532)",
+      "SUBSCRIPT_BEYOND_COUNT (ORA-06533)"
+    ],
+    "answer": 1,
+    "explanation": "Nested tables and VARRAYs start atomically NULL; calling .EXTEND before initializing with v_ids := t_ids(); raises COLLECTION_IS_NULL (ORA-06531)."
+  },
+  {
+    "id": 52,
+    "conceptId": "8.2",
+    "topic": "8. Stored Procedures",
+    "question": "At entry inside `my_proc`, what is the initial value of an `OUT` parameter `p_res OUT NUMBER` even if the caller's argument previously held `42`?",
+    "code": "",
+    "options": [
+      "PLS-00363 error when reading p_res",
+      "42",
+      "0",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "On normal entry into a subprogram, any formal `OUT` parameter starts uninitialized as `NULL`, ignoring any prior caller value."
+  },
+  {
+    "id": 53,
+    "conceptId": "8.1",
+    "topic": "8. Stored Procedures",
+    "question": "Why does the following stored procedure header fail compilation?",
+    "code": "CREATE OR REPLACE PROCEDURE add_log (p_msg IN VARCHAR2) DECLARE\n  v_dt DATE := SYSDATE;\nBEGIN\n  NULL;\nEND;\n/",
+    "options": [
+      "IN parameter mode cannot appear on VARCHAR2 parameters",
+      "Local variables cannot be initialized in a procedure header",
+      "Stored procedures must use IS or AS before local declarations, never DECLARE",
+      "END must repeat the procedure name add_log"
+    ],
+    "answer": 2,
+    "explanation": "Unlike anonymous blocks, stored procedures (and functions) introduce local variable declarations with IS or AS, never DECLARE."
+  },
+  {
+    "id": 54,
+    "conceptId": "2.5",
+    "topic": "2. Variables & Datatypes",
+    "question": "Suppose `employees.employee_id` has a NOT NULL constraint and a DEFAULT value of 1 in the database table. What happens here?",
+    "code": "DECLARE\n  v_id employees.employee_id%TYPE;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(NVL(TO_CHAR(v_id), 'EMPTY'));\nEND;\n/",
+    "options": [
+      "It prints 1",
+      "It prints EMPTY because %TYPE on a column does not copy NOT NULL or DEFAULT",
+      "It fails at runtime with ORA-06502 because v_id starts as NULL",
+      "It fails compilation with PLS-00218 because employee_id is NOT NULL"
+    ],
+    "answer": 1,
+    "explanation": "Anchoring via %TYPE to a database column inherits datatype and length/precision only; it does NOT inherit NOT NULL constraints or DEFAULT values."
+  },
+  {
+    "id": 55,
+    "conceptId": "4.1",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Which statement correctly extracts a single employee row into PL/SQL without compilation errors?",
+    "code": "",
+    "options": [
+      "INTO v_name, v_sal SELECT first_name, salary FROM employees WHERE employee_id = 100;",
+      "SELECT first_name, salary FROM employees WHERE employee_id = 100;",
+      "SELECT first_name, salary INTO v_name, v_sal FROM employees;",
+      "SELECT first_name, salary INTO v_name, v_sal FROM employees WHERE employee_id = 100;"
+    ],
+    "answer": 3,
+    "explanation": "Static SELECT in PL/SQL requires INTO right after the SELECT list and must match exactly 1 row (assuming employee_id 100 is unique)."
+  },
+  {
+    "id": 56,
+    "conceptId": "6.2",
+    "topic": "6. Explicit Cursors",
+    "question": "What happens if you check `c_emp%FOUND` after calling `CLOSE c_emp;`?",
+    "code": "",
+    "options": [
+      "Returns NULL",
+      "Returns FALSE",
+      "Raises INVALID_CURSOR (ORA-01001)",
+      "Returns the result from the last FETCH"
+    ],
+    "answer": 2,
+    "explanation": "Only %ISOPEN can be inspected when a cursor is closed (returning FALSE); checking %FOUND, %NOTFOUND, or %ROWCOUNT after CLOSE raises INVALID_CURSOR (ORA-01001)."
+  },
+  {
+    "id": 57,
+    "conceptId": "1.5",
+    "topic": "1. Architecture & Blocks",
+    "question": "What happens when this block compiles with SERVEROUTPUT ON?",
+    "code": "DECLARE\n  v_active BOOLEAN := TRUE;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_active);\nEND;\n/",
+    "options": [
+      "Prints the string TRUE",
+      "Prints a blank line",
+      "Raises PLS-00306 error",
+      "Prints the digit 1"
+    ],
+    "answer": 2,
+    "explanation": "DBMS_OUTPUT.PUT_LINE has no overload accepting BOOLEAN; passing a BOOLEAN fails compilation with PLS-00306."
+  },
+  {
+    "id": 58,
+    "conceptId": "8.3",
+    "topic": "8. Stored Procedures",
+    "question": "Inside a procedure, what happens if you write `p_id := p_id + 1;` where `p_id` has no mode specified (`PROCEDURE p(p_id NUMBER)`)?",
+    "code": "",
+    "options": [
+      "Updates both p_id and the caller's variable directly",
+      "Updates p_id locally without changing the caller variable",
+      "Fails compilation with PLS-00363 (invalid assignment target)",
+      "Raises ORA-06502 numeric or value error at runtime"
+    ],
+    "answer": 2,
+    "explanation": "When parameter mode is omitted, it defaults to `IN`, which acts as a read-only constant inside the subprogram (assigning to it triggers PLS-00363)."
+  },
+  {
+    "id": 59,
+    "conceptId": "5.1",
+    "topic": "5. Records & Collections",
+    "question": "How does `TYPE ... IS RECORD` differ from `%ROWTYPE`?",
+    "code": "",
+    "options": [
+      "User-defined records can be compared directly using r1 = r2",
+      "User-defined records allow custom subsets of fields, NOT NULL/DEFAULT, and nested records",
+      "%ROWTYPE cannot be populated using SELECT * INTO",
+      "%ROWTYPE allows storing multiple rows simultaneously without cursors"
+    ],
+    "answer": 1,
+    "explanation": "TYPE ... IS RECORD lets you pick custom fields, attach NOT NULL or DEFAULT constraints, and nest other records."
+  },
+  {
+    "id": 60,
+    "conceptId": "11.3",
+    "topic": "11. Database Triggers",
+    "question": "Which set of conditional boolean predicates lets one combined DML trigger branch according to the triggering operation?",
+    "code": "",
+    "options": [
+      "IS_INSERT, IS_UPDATE, IS_DELETE",
+      "SQL%INSERT, SQL%UPDATE, SQL%DELETE",
+      "INSERTING, UPDATING, DELETING",
+      "BEFORE_INSERT, BEFORE_UPDATE, BEFORE_DELETE"
+    ],
+    "answer": 2,
+    "explanation": "PL/SQL provides the built-in trigger predicates INSERTING, UPDATING (with optional column argument), and DELETING."
+  },
+  {
+    "id": 61,
+    "conceptId": "11.1",
+    "topic": "11. Database Triggers",
+    "question": "Why does the trigger below fail to compile with `ORA-04076`?",
+    "code": "CREATE OR REPLACE TRIGGER trg_sal\nBEFORE INSERT ON employees\nFOR EACH ROW\nWHEN (:NEW.salary > 50000)\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(:NEW.last_name);\nEND;\n/",
+    "options": [
+      "DBMS_OUTPUT.PUT_LINE cannot run inside trigger bodies",
+      "BEFORE INSERT triggers do not support a WHEN clause",
+      ":NEW.last_name inside BEGIN ... END must omit the colon",
+      "NEW and OLD inside the WHEN (...) condition must omit the colon"
+    ],
+    "answer": 3,
+    "explanation": "Inside the trigger's WHEN (...) condition, NEW and OLD do not take a colon (:); putting `:NEW` there raises ORA-04076, whereas `:NEW` IS required inside BEGIN...END."
+  },
+  {
+    "id": 62,
+    "conceptId": "3.1",
+    "topic": "3. Control Structures",
+    "question": "What is printed when this PL/SQL block executes?",
+    "code": "DECLARE\n  v_score NUMBER;\nBEGIN\n  IF v_score > 50 THEN\n    DBMS_OUTPUT.PUT_LINE('PASS');\n  ELSIF v_score <= 50 THEN\n    DBMS_OUTPUT.PUT_LINE('FAIL');\n  ELSE\n    DBMS_OUTPUT.PUT_LINE('UNKNOWN');\n  END IF;\nEND;\n/",
+    "options": [
+      "FAIL",
+      "ORA-06592: CASE not found",
+      "PASS",
+      "UNKNOWN"
+    ],
+    "answer": 3,
+    "explanation": "Because v_score is NULL, both `v_score > 50` and `v_score <= 50` evaluate to unknown (NULL), not TRUE, so execution falls directly into ELSE and prints UNKNOWN."
+  },
+  {
+    "id": 63,
+    "conceptId": "9.3",
+    "topic": "9. Stored Functions",
+    "question": "A stored function computes a discount and defines a secondary `OUT` parameter `p_tier OUT VARCHAR2`. What happens when calling it in `SELECT calc_disc(salary, :t) FROM employees;`?",
+    "code": "",
+    "options": [
+      "Raises ORA-06572: Function CALC_DISC has out arguments",
+      "Raises ORA-04091: table is mutating",
+      "Executes cleanly and populates :t",
+      "Raises ORA-14552: cannot perform DDL, commit or rollback inside a query"
+    ],
+    "answer": 0,
+    "explanation": "Any PL/SQL function callable from SQL queries must accept `IN` parameters only; having `OUT` or `IN OUT` raises ORA-06572."
+  },
+  {
+    "id": 64,
+    "conceptId": "4.5",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Suppose the UPDATE touches 4 rows. What does this block print?",
+    "code": "BEGIN\n  UPDATE employees SET salary = salary + 100 WHERE department_id = 60;\n  COMMIT;\n  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT);\nEND;\n/",
+    "options": [
+      "4",
+      "TRUE",
+      "0 (or NULL)",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "Running COMMIT or any subsequent SQL statement resets the implicit SQL% cursor attributes; save v_rows := SQL%ROWCOUNT before issuing COMMIT."
+  },
+  {
+    "id": 65,
+    "conceptId": "1.6",
+    "topic": "1. Architecture & Blocks",
+    "question": "What error is raised at runtime when executing this dynamic SQL statement?",
+    "code": "BEGIN\n  EXECUTE IMMEDIATE 'TRUNCATE TABLE temp_audit;';\nEND;\n/",
+    "options": [
+      "No error occurs; SQL strings require a trailing semicolon",
+      "PLS-00103: Encountered the symbol 'TRUNCATE'",
+      "ORA-00903: invalid table name",
+      "ORA-00911: invalid character"
+    ],
+    "answer": 3,
+    "explanation": "Single SQL statements passed to EXECUTE IMMEDIATE must NOT contain a trailing semicolon inside the quotes; doing so raises ORA-00911."
+  },
+  {
+    "id": 66,
+    "conceptId": "11.5",
+    "topic": "11. Database Triggers",
+    "question": "Which DML operation is the well-known EXCEPTION that does NOT cause `ORA-04091` (mutating table) inside a `FOR EACH ROW` trigger querying the same table?",
+    "code": "",
+    "options": [
+      "Multi-row UPDATE",
+      "Single-row `INSERT INTO tbl VALUES (...)`",
+      "`INSERT INTO tbl SELECT ... FROM other_tbl`",
+      "DELETE with a WHERE clause"
+    ],
+    "answer": 1,
+    "explanation": "A single-row `INSERT INTO tbl VALUES (...)` does not put the table into a mutating state for its own row trigger, whereas UPDATE, DELETE, and INSERT...SELECT do."
+  },
+  {
+    "id": 67,
+    "conceptId": "5.5",
+    "topic": "5. Records & Collections",
+    "question": "How many SQL statements or procedural branches can appear inside a single FORALL statement?",
+    "code": "",
+    "options": [
+      "One DML statement and one DBMS_OUTPUT.PUT_LINE call",
+      "Multiple DML statements wrapped inside BEGIN ... END;",
+      "One DML statement plus one IF check",
+      "Strictly one single SQL DML statement (INSERT, UPDATE, DELETE, or MERGE)"
+    ],
+    "answer": 3,
+    "explanation": "FORALL allows only one single SQL DML statement—no IF conditions, BEGIN...END blocks, or DBMS_OUTPUT calls inside it."
+  },
+  {
+    "id": 68,
+    "conceptId": "11.3",
+    "topic": "11. Database Triggers",
+    "question": "In a combined trigger `BEFORE INSERT OR UPDATE OR DELETE ON employees FOR EACH ROW`, someone runs `UPDATE employees SET department_id = 50;`. What does `IF UPDATING('SALARY') THEN` return?",
+    "code": "",
+    "options": [
+      "Raises ORA-04076 because column names inside UPDATING must be lowercase",
+      "NULL",
+      "FALSE because the SALARY column was not included in the SET clause",
+      "TRUE because an UPDATE statement ran on employees"
+    ],
+    "answer": 2,
+    "explanation": "UPDATING('COLUMN_NAME') is case-insensitive and returns TRUE only if that specific column was targeted by the UPDATE's SET clause."
+  },
+  {
+    "id": 69,
+    "conceptId": "9.1",
+    "topic": "9. Stored Functions",
+    "question": "What happens when the following function is created and later called as `get_tier(40)`?",
+    "code": "CREATE OR REPLACE FUNCTION get_tier(p_score NUMBER) RETURN VARCHAR2 IS\nBEGIN\n  IF p_score >= 50 THEN\n    RETURN 'PASS';\n  END IF;\nEND;\n/",
+    "options": [
+      "Fails compilation due to missing ELSE branch",
+      "Compiles and returns 'PASS' when p_score is 40",
+      "Compiles and returns NULL when called with 40",
+      "Compiles, then raises ORA-06503 at runtime on get_tier(40)"
+    ],
+    "answer": 3,
+    "explanation": "Oracle compiles functions even if a branch lacks RETURN, but reaching END without executing RETURN raises ORA-06503 at runtime."
+  },
+  {
+    "id": 70,
+    "conceptId": "9.2",
+    "topic": "9. Stored Functions",
+    "question": "In which context can a stored function be invoked directly whereas a stored procedure CANNOT?",
+    "code": "",
+    "options": [
+      "Inside another stored procedure",
+      "Inside a SQL*Plus EXECUTE command",
+      "Inside the SELECT list or WHERE clause of a SQL query",
+      "Inside an anonymous PL/SQL BEGIN ... END block"
+    ],
+    "answer": 2,
+    "explanation": "Stored functions (meeting SQL purity rules) can execute inside SQL SELECT, WHERE, GROUP BY, ORDER BY, VALUES, and SET clauses, unlike stored procedures."
+  },
+  {
+    "id": 71,
+    "conceptId": "8.3",
+    "topic": "8. Stored Procedures",
+    "question": "Given `PROCEDURE adj(p_id NUMBER, p_amt NUMBER DEFAULT 100, p_pct NUMBER DEFAULT 0.1)`, which invocation causes `PLS-00312`?",
+    "code": "",
+    "options": [
+      "adj(10);",
+      "adj(p_id => 10, 500);",
+      "adj(10, p_pct => 0.2);",
+      "adj(p_pct => 0.2, p_id => 10);"
+    ],
+    "answer": 1,
+    "explanation": "In mixed parameter passing, positional arguments must come first; placing positional `500` after named `p_id => 10` raises PLS-00312."
+  },
+  {
+    "id": 72,
+    "conceptId": "5.4",
+    "topic": "5. Records & Collections",
+    "question": "What happens when this sparse Nested Table loop executes?",
+    "code": "DECLARE\n  TYPE t_list IS TABLE OF VARCHAR2(10);\n  v_list t_list := t_list('A', 'B', 'C');\nBEGIN\n  v_list.DELETE(2);\n  FOR i IN 1..v_list.COUNT LOOP\n    DBMS_OUTPUT.PUT_LINE(v_list(i));\n  END LOOP;\nEND;\n/",
+    "options": [
+      "Prints A and C without raising an error",
+      "Prints A, NULL, and C cleanly in order",
+      "Prints A, then raises ORA-01403 (NO_DATA_FOUND)",
+      "Prints A and B then exits loop early"
+    ],
+    "answer": 2,
+    "explanation": "After DELETE(2), COUNT is 2 while valid indices are 1 and 3. Loop iteration 2 reads deleted slot 2 and crashes with ORA-01403: NO_DATA_FOUND."
+  },
+  {
+    "id": 73,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Blocks",
+    "question": "What is printed when SERVEROUTPUT is ON and this nested block runs?",
+    "code": "<<outer_blk>>\nDECLARE\n  v_val NUMBER := 10;\nBEGIN\n  DECLARE\n    v_val NUMBER := 25;\n  BEGIN\n    DBMS_OUTPUT.PUT_LINE(v_val + outer_blk.v_val);\n  END;\nEND outer_blk;\n/",
+    "options": [
+      "PLS-00201: identifier 'OUTER_BLK.V_VAL' must be declared",
+      "20",
+      "50",
+      "35"
+    ],
+    "answer": 3,
+    "explanation": "Inside the nested block, v_val refers to the shadowed inner variable (25), while outer_blk.v_val accesses the labeled outer variable (10), totaling 35."
+  },
+  {
+    "id": 74,
+    "conceptId": "7.1",
+    "topic": "7. Exception Handling",
+    "question": "Which predefined exception is the ONLY Oracle error with a positive `SQLCODE` value (`+100`)?",
+    "code": "",
+    "options": [
+      "NO_DATA_FOUND",
+      "DUP_VAL_ON_INDEX",
+      "TOO_MANY_ROWS",
+      "ZERO_DIVIDE"
+    ],
+    "answer": 0,
+    "explanation": "NO_DATA_FOUND (ORA-01403) returns SQLCODE = +100, while all other predefined Oracle errors return negative SQLCODE integers."
+  },
+  {
+    "id": 75,
+    "conceptId": "7.2",
+    "topic": "7. Exception Handling",
+    "question": "You want to catch `ORA-02292: child record found` by name when deleting a parent department. Which syntax correctly associates a custom name with that Oracle error?",
+    "code": "",
+    "options": [
+      "RAISE_APPLICATION_ERROR(e_child, -2292);",
+      "e_child EXCEPTION; PRAGMA EXCEPTION_INIT(e_child, -2292);",
+      "e_child EXCEPTION := -2292;",
+      "PRAGMA EXCEPTION_INIT(-2292, e_child);"
+    ],
+    "answer": 1,
+    "explanation": "Declare an EXCEPTION identifier first, then map it to the negative Oracle error number with PRAGMA EXCEPTION_INIT(e_name, -number)."
+  },
+  {
+    "id": 76,
+    "conceptId": "3.2",
+    "topic": "3. Control Structures",
+    "question": "What does this simple CASE expression print?",
+    "code": "DECLARE\n  v_status VARCHAR2(10) := NULL;\n  v_label  VARCHAR2(10);\nBEGIN\n  v_label := CASE v_status\n               WHEN NULL THEN 'MISSING'\n               ELSE 'OK'\n             END;\n  DBMS_OUTPUT.PUT_LINE(v_label);\nEND;\n/",
+    "options": [
+      "ORA-06592: CASE not found",
+      "MISSING",
+      "OK",
+      "NULL"
+    ],
+    "answer": 2,
+    "explanation": "Simple `CASE v_status WHEN NULL` checks `v_status = NULL`, which is never TRUE even when v_status is NULL; use searched `CASE WHEN v_status IS NULL` instead."
+  },
+  {
+    "id": 77,
+    "conceptId": "5.4",
+    "topic": "5. Records & Collections",
+    "question": "Which loop safely iterates over a sparse collection after `.DELETE(2)` without raising NO_DATA_FOUND?",
+    "code": "",
+    "options": [
+      "WHILE v_idx IS NOT NULL ... v_idx := v_tab.NEXT(v_idx);",
+      "FOR i IN 1..v_tab.COUNT LOOP ... END LOOP;",
+      "FOR i IN REVERSE 1..v_tab.LIMIT LOOP ... END LOOP;",
+      "FOR i IN v_tab.FIRST..v_tab.LAST LOOP ... END LOOP;"
+    ],
+    "answer": 0,
+    "explanation": "Starting at v_tab.FIRST and advancing via v_tab.NEXT(v_idx) inside a WHILE v_idx IS NOT NULL loop automatically jumps over deleted gaps."
+  },
+  {
+    "id": 78,
+    "conceptId": "2.3",
+    "topic": "2. Variables & Datatypes",
+    "question": "What happens when the following block compiles?",
+    "code": "DECLARE\n  v_flag BOOLEAN := 1;\n  v_cnt  NUMBER;\nBEGIN\n  SELECT COUNT(*) INTO v_cnt FROM employees WHERE v_flag;\nEND;\n/",
+    "options": [
+      "Compiles cleanly and prints 0 rows due to FALSE evaluation",
+      "Compiles cleanly, then fails at runtime with ORA-06502",
+      "Compiles and stores the active row count in v_cnt",
+      "Fails compilation on BOOLEAN assignment and SQL WHERE usage"
+    ],
+    "answer": 3,
+    "explanation": "BOOLEAN only accepts TRUE, FALSE, or NULL (not 1/0), and SQL queries pre-23ai cannot evaluate PL/SQL BOOLEAN variables directly (PLS-00382/ORA-00902)."
+  },
+  {
+    "id": 79,
+    "conceptId": "1.6",
+    "topic": "1. Architecture & Blocks",
+    "question": "What happens when this dynamic SQL block runs with p_tbl := 'EMPLOYEES'?",
+    "code": "DECLARE\n  v_cnt NUMBER;\n  p_tbl VARCHAR2(30) := 'EMPLOYEES';\nBEGIN\n  EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM :1' INTO v_cnt USING p_tbl;\nEND;\n/",
+    "options": [
+      "ORA-00911: invalid character",
+      "ORA-00903: invalid table name",
+      "v_cnt receives the row count of EMPLOYEES",
+      "PLS-00428: an INTO clause is expected"
+    ],
+    "answer": 1,
+    "explanation": "Bind placeholders (:1 with USING) only bind data values, never schema object identifiers like table or column names, causing ORA-00903."
+  },
+  {
+    "id": 80,
+    "conceptId": "10.2",
+    "topic": "10. Packages",
+    "question": "When is it completely valid to create a Package Specification with NO Package Body (a Bodiless Package)?",
+    "code": "",
+    "options": [
+      "When Spec procedures have implementations stored externally in Java",
+      "When the Spec declares only constants, variables, types, or exceptions",
+      "When package variables need to be shared globally across database sessions",
+      "When overloaded subprograms are defined inside standalone procedures"
+    ],
+    "answer": 1,
+    "explanation": "If a Package Spec contains only constants, variables, types, or exceptions (and no procedures, functions, or full cursor definitions needing implementation), no Body is needed."
+  },
+  {
+    "id": 81,
+    "conceptId": "5.1",
+    "topic": "5. Records & Collections",
+    "question": "What happens when the following block compiles?",
+    "code": "DECLARE\n  r1 employees%ROWTYPE;\n  r2 employees%ROWTYPE;\nBEGIN\n  r1.employee_id := 100;\n  r2 := r1;\n  IF r1 = r2 THEN\n    DBMS_OUTPUT.PUT_LINE('EQUAL');\n  END IF;\nEND;\n/",
+    "options": [
+      "Fails compilation on r2 := r1",
+      "Prints EQUAL",
+      "Fails compilation on IF r1 = r2",
+      "Prints nothing"
+    ],
+    "answer": 2,
+    "explanation": "Whole-record assignment (r2 := r1) works for matching types, but direct record comparison (r1 = r2 or r1 IS NULL) fails compilation with PLS-00306."
+  },
+  {
+    "id": 82,
+    "conceptId": "8.2",
+    "topic": "8. Stored Procedures",
+    "question": "Why does calling `get_emp(100, 'IT');` fail compilation when parameter 2 is declared `OUT VARCHAR2`?",
+    "code": "",
+    "options": [
+      "PLS-00363: 'IT' is a literal, whereas OUT/IN OUT requires a writable caller variable",
+      "ORA-06502: string literal too short for OUT buffer",
+      "Because VARCHAR2 literals must be wrapped in TO_CHAR",
+      "PLS-00312: positional association cannot mix numbers and strings"
+    ],
+    "answer": 0,
+    "explanation": "Actual arguments passed to OUT or IN OUT parameters must be writable variables (never literals, constants, or expressions), else PLS-00363 occurs."
+  },
+  {
+    "id": 83,
+    "conceptId": "9.2",
+    "topic": "9. Stored Functions",
+    "question": "What error occurs when executing `EXEC get_annual_sal(100);` or calling `get_annual_sal(100);` as a standalone PL/SQL statement?",
+    "code": "",
+    "options": [
+      "ORA-14551: cannot perform a DML operation inside a query",
+      "ORA-06503: PL/SQL: Function returned without value",
+      "PLS-00221: 'GET_ANNUAL_SAL' is not a procedure or is undefined",
+      "Executes cleanly and discards the returned salary"
+    ],
+    "answer": 2,
+    "explanation": "A function must be called as part of an expression (assignment, comparison, SELECT, DBMS_OUTPUT); invoking it standalone raises PLS-00221."
+  },
+  {
+    "id": 84,
+    "conceptId": "6.4",
+    "topic": "6. Explicit Cursors",
+    "question": "What happens when trying to fetch mismatched columns into a record using `SYS_REFCURSOR` (Weak REF CURSOR)?",
+    "code": "DECLARE\n  v_rc  SYS_REFCURSOR;\n  v_emp employees%ROWTYPE;\nBEGIN\n  OPEN v_rc FOR SELECT department_id FROM departments;\n  FETCH v_rc INTO v_emp;\n  CLOSE v_rc;\nEND;\n/",
+    "options": [
+      "Fails compilation with PLS-00382",
+      "Raises INVALID_CURSOR (ORA-01001) on OPEN",
+      "Compiles and fills only the first column of v_emp",
+      "Compiles, then raises ROWTYPE_MISMATCH (ORA-06504) at FETCH"
+    ],
+    "answer": 3,
+    "explanation": "Because SYS_REFCURSOR is weak (no RETURN clause), Oracle performs no compile-time structure check; column mismatch raises ROWTYPE_MISMATCH (ORA-06504) at runtime."
+  },
+  {
+    "id": 85,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Blocks",
+    "question": "Why does the following anonymous block fail to compile?",
+    "code": "DECLARE\n  v_msg VARCHAR2(30);\nBEGIN\n  v_msg := 'Oracle's Engine';\n  DBMS_OUTPUT.PUT_LINE(v_msg);\nEND;\n/",
+    "options": [
+      "ORA-06502: character string buffer too small",
+      "PLS-00306: wrong number or types of arguments",
+      "ORA-01756: quoted string not properly terminated",
+      "PLS-00201: identifier 'ORACLE' must be declared"
+    ],
+    "answer": 2,
+    "explanation": "An unescaped single quote inside 'Oracle's Engine' prematurely closes the literal, causing ORA-01756; use doubled quotes '' or q'[Oracle's Engine]'."
+  },
+  {
+    "id": 86,
+    "conceptId": "11.1",
+    "topic": "11. Database Triggers",
+    "question": "Suppose a single `UPDATE` modifies **2 rows**, and the table has all four trigger timings defined: BEFORE STATEMENT (BS), BEFORE EACH ROW (BR), AFTER EACH ROW (AR), and AFTER STATEMENT (AS). What is the execution order?",
+    "code": "",
+    "options": [
+      "BR -> BS -> AR -> AS -> BR -> AR",
+      "BS -> BR -> BR -> AR -> AR -> AS",
+      "BS -> BR -> AR -> BR -> AR -> AS",
+      "BS -> AR -> BR -> AS"
+    ],
+    "answer": 2,
+    "explanation": "Multi-row firing order is: BEFORE STATEMENT once -> for each row (BEFORE EACH ROW -> DML change -> AFTER EACH ROW) -> AFTER STATEMENT once."
+  },
+  {
+    "id": 87,
+    "conceptId": "11.5",
+    "topic": "11. Database Triggers",
+    "question": "A user runs `UPDATE employees SET salary = 8000 WHERE employee_id = 100;`. A `BEFORE UPDATE FOR EACH ROW` trigger on `employees` runs `SELECT MAX(salary) INTO v_max FROM employees;`. What happens?",
+    "code": "",
+    "options": [
+      "Raises ORA-04092: cannot query inside a trigger",
+      "Compiles cleanly only if FOR UPDATE is omitted",
+      "v_max receives the current maximum salary before the update",
+      "Raises ORA-04091: table EMPLOYEES is mutating, trigger/function may not see it"
+    ],
+    "answer": 3,
+    "explanation": "A `FOR EACH ROW` trigger cannot query or modify the same table currently mid-modification (`UPDATE`, `DELETE`, `INSERT...SELECT`), raising ORA-04091."
+  },
+  {
+    "id": 88,
+    "conceptId": "9.3",
+    "topic": "9. Stored Functions",
+    "question": "A stored function runs `COMMIT;` before returning a numeric tax rate, and is invoked inside `UPDATE employees SET bonus = get_rate();`. What error does Oracle raise?",
+    "code": "",
+    "options": [
+      "ORA-04092 (cannot COMMIT inside trigger)",
+      "ORA-14552 (cannot perform DDL/TCL in DML)",
+      "ORA-06572 (Function has out arguments)",
+      "ORA-01002 (cursor fetch out of sequence)"
+    ],
+    "answer": 1,
+    "explanation": "Functions invoked inside a query or DML statement cannot execute COMMIT, ROLLBACK, or DDL, raising ORA-14552."
+  },
+  {
+    "id": 89,
+    "conceptId": "2.3",
+    "topic": "2. Variables & Datatypes",
+    "question": "Which expression correctly evaluates `TRUE AND NULL` in PL/SQL?",
+    "code": "",
+    "options": [
+      "TRUE",
+      "NULL",
+      "FALSE",
+      "Raises ORA-06502"
+    ],
+    "answer": 1,
+    "explanation": "Because the right operand of TRUE AND NULL is unknown (might be FALSE), the combined result cannot be confirmed and evaluates to NULL."
+  },
+  {
+    "id": 90,
+    "conceptId": "4.5",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Immediately after a successful `UPDATE` that modifies 5 rows, what is the value of `SQL%ISOPEN`?",
+    "code": "",
+    "options": [
+      "TRUE until COMMIT executes",
+      "NULL",
+      "5",
+      "Always FALSE"
+    ],
+    "answer": 3,
+    "explanation": "Oracle closes the implicit SQL cursor immediately after the SQL statement completes, so SQL%ISOPEN always evaluates to FALSE."
+  },
+  {
+    "id": 91,
+    "conceptId": "4.4",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Where is direct COMMIT or ROLLBACK syntax allowed in PL/SQL?",
+    "code": "",
+    "options": [
+      "Anonymous blocks and stored procedures (banned in triggers and SQL-called functions)",
+      "Database triggers and anonymous blocks (banned in stored procedures)",
+      "Stored functions invoked from SELECT queries (banned in stored procedures)",
+      "SQL*Plus command scripts only (banned inside all PL/SQL blocks)"
+    ],
+    "answer": 0,
+    "explanation": "TCL statements (COMMIT/ROLLBACK/SAVEPOINT) run directly in blocks and procedures, but are banned in normal triggers (ORA-04092) and SQL-called functions (ORA-14552)."
+  },
+  {
+    "id": 92,
+    "conceptId": "2.4",
+    "topic": "2. Variables & Datatypes",
+    "question": "What will be printed when this block executes with SERVEROUTPUT ON?",
+    "code": "DECLARE\n  v_total NUMBER;\nBEGIN\n  v_total := v_total + 10;\n  DBMS_OUTPUT.PUT_LINE('Total=' || v_total);\nEND;\n/",
+    "options": [
+      "Total=0",
+      "Total=10",
+      "Raises ORA-06502 numeric or value error",
+      "Total="
+    ],
+    "answer": 3,
+    "explanation": "Uninitialized numeric variables start as NULL; NULL + 10 equals NULL, so concatenating produces 'Total='."
+  },
+  {
+    "id": 93,
+    "conceptId": "6.4",
+    "topic": "6. Explicit Cursors",
+    "question": "Compare a Strong REF CURSOR vs. a Weak REF CURSOR (`SYS_REFCURSOR`). Which statement is true?",
+    "code": "",
+    "options": [
+      "Both Strong and Weak REF CURSORs support `FOR r IN v_rc LOOP` cursor FOR syntax",
+      "A Strong REF CURSOR includes a RETURN clause and catches column mismatches at compile time (PLS-00382)",
+      "SYS_REFCURSOR is an example of a Strong REF CURSOR tied to employees%ROWTYPE",
+      "A Weak REF CURSOR enforces a fixed RETURN record structure at compile time"
+    ],
+    "answer": 1,
+    "explanation": "Strong REF CURSORs define a RETURN clause (compile-time PLS-00382 check), whereas Weak REF CURSORs like SYS_REFCURSOR omit RETURN and check at runtime."
+  },
+  {
+    "id": 94,
+    "conceptId": "5.3",
+    "topic": "5. Records & Collections",
+    "question": "What exception is raised at runtime by this VARRAY block?",
+    "code": "DECLARE\n  TYPE t_arr IS VARRAY(2) OF NUMBER;\n  v_arr t_arr := t_arr(10, 20);\nBEGIN\n  v_arr.EXTEND;\n  v_arr(3) := 30;\nEND;\n/",
+    "options": [
+      "SUBSCRIPT_OUTSIDE_LIMIT (ORA-06532)",
+      "SUBSCRIPT_BEYOND_COUNT (ORA-06533)",
+      "COLLECTION_IS_NULL (ORA-06531)",
+      "VALUE_ERROR (ORA-06502)"
+    ],
+    "answer": 0,
+    "explanation": "Extending a VARRAY beyond its declared maximum size (2) raises SUBSCRIPT_OUTSIDE_LIMIT (ORA-06532)."
+  },
+  {
+    "id": 95,
+    "conceptId": "6.5",
+    "topic": "6. Explicit Cursors",
+    "question": "What runtime error occurs when `COMMIT;` runs inside a `FOR UPDATE` cursor loop?",
+    "code": "OPEN c_lock;\nLOOP\n  FETCH c_lock INTO v_id;\n  EXIT WHEN c_lock%NOTFOUND;\n  UPDATE employees SET salary = salary + 10 WHERE CURRENT OF c_lock;\n  COMMIT;\nEND LOOP;\nCLOSE c_lock;",
+    "options": [
+      "ORA-04091: table employees is mutating",
+      "ORA-04092: cannot COMMIT inside a cursor loop",
+      "ORA-01002: fetch out of sequence on the next FETCH",
+      "ORA-06511: CURSOR_ALREADY_OPEN"
+    ],
+    "answer": 2,
+    "explanation": "COMMIT inside a FOR UPDATE loop releases row locks and invalidates the active cursor state, causing the next FETCH to crash with ORA-01002: fetch out of sequence."
+  },
+  {
+    "id": 96,
+    "conceptId": "11.5",
+    "topic": "11. Database Triggers",
+    "question": "What is the standard Oracle architectural pattern to fix an `ORA-04091` mutating-table error when validating against multiple rows of the same table?",
+    "code": "",
+    "options": [
+      "Collect touched IDs at row level and query once in AFTER STATEMENT or a Compound Trigger",
+      "Replace FOR EACH ROW with WHEN (NEW.salary > 0)",
+      "Move the table SELECT from BEFORE EACH ROW into AFTER EACH ROW",
+      "Add NOWAIT to the SELECT statement inside the row trigger"
+    ],
+    "answer": 0,
+    "explanation": "Saving touched row keys during the row-level phase and querying the table once in the AFTER STATEMENT phase (or via a Compound Trigger) avoids ORA-04091."
+  },
+  {
+    "id": 97,
+    "conceptId": "10.3",
+    "topic": "10. Packages",
+    "question": "Which pair of overloaded declarations inside the SAME Package Spec fails immediately?",
+    "code": "",
+    "options": [
+      "FUNCTION calc(p_id NUMBER) RETURN NUMBER; and FUNCTION calc(p_name VARCHAR2) RETURN NUMBER;",
+      "PROCEDURE log_msg(p_id NUMBER); and PROCEDURE log_msg(p_id NUMBER, p_txt VARCHAR2);",
+      "FUNCTION calc(p_id NUMBER) RETURN NUMBER; and FUNCTION calc(p_id NUMBER) RETURN VARCHAR2;",
+      "PROCEDURE find_emp(p_id NUMBER); and PROCEDURE find_emp(p_dt DATE);"
+    ],
+    "answer": 2,
+    "explanation": "Two overloaded functions whose parameter lists are identical and differ ONLY by their RETURN datatype are illegal in PL/SQL."
+  },
+  {
+    "id": 98,
+    "conceptId": "8.3",
+    "topic": "8. Stored Procedures",
+    "question": "What error occurs if you declare `p_msg OUT VARCHAR2 DEFAULT 'OK'` in a procedure header?",
+    "code": "",
+    "options": [
+      "Compiles cleanly and initializes p_msg to 'OK'",
+      "PLS-00103: syntax error near DEFAULT",
+      "PLS-00363: expression 'OK' cannot be used as an assignment target",
+      "PLS-00230: OUT and IN OUT formal parameters may not have default expressions"
+    ],
+    "answer": 3,
+    "explanation": "Only `IN` parameters can specify `DEFAULT` or `:=`; adding `DEFAULT` on `OUT` or `IN OUT` raises PLS-00230."
+  },
+  {
+    "id": 99,
+    "conceptId": "11.4",
+    "topic": "11. Database Triggers",
+    "question": "You add `PRAGMA AUTONOMOUS_TRANSACTION;` to an audit trigger so it logs attempts even if the caller rolls back, insert a row into `audit_log`, and forget to write `COMMIT;` or `ROLLBACK;` before `END;`. What happens at runtime?",
+    "code": "",
+    "options": [
+      "ORA-04092: cannot COMMIT in a trigger",
+      "Oracle auto-commits the audit row upon reaching END;",
+      "Oracle raises ORA-06519: active autonomous transaction detected and rolled back",
+      "The trigger merges back into the main transaction cleanly"
+    ],
+    "answer": 2,
+    "explanation": "An autonomous transaction must explicitly conclude with COMMIT or ROLLBACK before returning; otherwise Oracle rolls it back and raises ORA-06519."
+  },
+  {
+    "id": 100,
+    "conceptId": "11.4",
+    "topic": "11. Database Triggers",
+    "question": "How does `PRAGMA AUTONOMOUS_TRANSACTION` help an audit trigger persist an error log even when the main DML transaction fails or rolls back?",
+    "code": "",
+    "options": [
+      "Disables ROLLBACK across the caller's entire active database session",
+      "Suspends the main transaction, runs an independent transaction, and resumes",
+      "Converts a row-level table trigger into an INSTEAD OF trigger",
+      "Defers trigger firing until the caller explicitly issues COMMIT"
+    ],
+    "answer": 1,
+    "explanation": "PRAGMA AUTONOMOUS_TRANSACTION pauses the caller's transaction so the trigger can commit/rollback its own independent audit transaction."
+  },
+  {
+    "id": 101,
+    "conceptId": "6.5",
+    "topic": "6. Explicit Cursors",
+    "question": "If another session holds a lock on a row matched by a `FOR UPDATE OF salary NOWAIT` cursor, what happens when your session runs `OPEN`?",
+    "code": "",
+    "options": [
+      "OPEN waits up to 5 seconds then skips the locked row",
+      "ORA-01002 is raised during the very first FETCH",
+      "OPEN fails immediately with ORA-00054: resource busy",
+      "OPEN succeeds and waits indefinitely until COMMIT"
+    ],
+    "answer": 2,
+    "explanation": "NOWAIT instructs Oracle not to queue if a matching row is already locked, failing immediately on OPEN with ORA-00054."
+  },
+  {
+    "id": 102,
+    "conceptId": "8.2",
+    "topic": "8. Stored Procedures",
+    "question": "A procedure parameter is declared `p_out OUT NUMBER`. Before calling `my_proc(v_x)`, `v_x` holds `99`. Inside `my_proc`, what happens if an exception aborts after setting `p_out := 500;` without handling?",
+    "code": "",
+    "options": [
+      "v_x becomes 500",
+      "v_x becomes 0",
+      "v_x stays 99",
+      "v_x becomes NULL"
+    ],
+    "answer": 2,
+    "explanation": "By default (passed by value), an unhandled exception prevents OUT/IN OUT copy-back, leaving the caller's variable unchanged at 99."
+  },
+  {
+    "id": 103,
+    "conceptId": "3.2",
+    "topic": "3. Control Structures",
+    "question": "What happens at runtime when this block runs?",
+    "code": "DECLARE\n  v_grade CHAR(1) := 'Z';\n  v_msg   VARCHAR2(20);\nBEGIN\n  CASE v_grade\n    WHEN 'A' THEN v_msg := 'High';\n    WHEN 'B' THEN v_msg := 'Mid';\n  END CASE;\n  DBMS_OUTPUT.PUT_LINE(v_msg);\nEND;\n/",
+    "options": [
+      "It prints NULL because no WHEN matched",
+      "It raises ORA-06592: CASE not found while executing CASE statement",
+      "It fails compilation because CASE statements require an ELSE branch",
+      "It prints Z cleanly without error"
+    ],
+    "answer": 1,
+    "explanation": "A CASE statement (ending with END CASE;) with no matching WHEN and no ELSE compiles cleanly but crashes at runtime with ORA-06592."
+  },
+  {
+    "id": 104,
+    "conceptId": "11.2",
+    "topic": "11. Database Triggers",
+    "question": "What error is raised when compiling an `AFTER UPDATE FOR EACH ROW` trigger containing `:NEW.email := UPPER(:NEW.email);`?",
+    "code": "",
+    "options": [
+      "ORA-04076: invalid NEW or OLD specification",
+      "ORA-04082: NEW or OLD references not allowed in table level triggers",
+      "ORA-04091: table employees is mutating",
+      "ORA-04084: cannot change NEW values for this trigger type"
+    ],
+    "answer": 3,
+    "explanation": "Modifying `:NEW` column values is only permitted in `BEFORE EACH ROW` triggers; attempting it in an `AFTER` trigger fails with ORA-04084."
+  },
+  {
+    "id": 105,
+    "conceptId": "4.2",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Which Oracle exception is raised when SELECT ... INTO finds 3 matching rows?",
+    "code": "",
+    "options": [
+      "TOO_MANY_ROWS (ORA-01422)",
+      "NO_DATA_FOUND (ORA-01403)",
+      "VALUE_ERROR (ORA-06502)",
+      "CURSOR_ALREADY_OPEN (ORA-06511)"
+    ],
+    "answer": 0,
+    "explanation": "SELECT ... INTO expects at most 1 row; 2 or more matching rows raise TOO_MANY_ROWS (ORA-01422)."
+  },
+  {
+    "id": 106,
+    "conceptId": "7.5",
+    "topic": "7. Exception Handling",
+    "question": "Suppose an inner nested block catches `NO_DATA_FOUND`, logs a message, and finishes its `EXCEPTION` block cleanly without `RAISE;`. What happens next?",
+    "code": "",
+    "options": [
+      "Oracle prints ORA-01403 automatically after the outer block exits",
+      "Execution resumes in the outer block right after the inner END;",
+      "The entire outer block rolls back uncommitted DML and terminates",
+      "Execution jumps straight to the outer block's EXCEPTION section"
+    ],
+    "answer": 1,
+    "explanation": "Once an exception is caught and handled completely in an inner block, normal execution continues at the statement immediately following that inner block in the outer block."
+  },
+  {
+    "id": 107,
+    "conceptId": "2.2",
+    "topic": "2. Variables & Datatypes",
+    "question": "Why is PLS_INTEGER preferred over NUMBER for intensive loop counters in PL/SQL?",
+    "code": "",
+    "options": [
+      "PLS_INTEGER uses CPU hardware integer arithmetic instead of Oracle's decimal math library",
+      "PLS_INTEGER stores floating-point decimals up to 38 digits of precision",
+      "PLS_INTEGER can be used directly as a database table column datatype",
+      "PLS_INTEGER never raises an overflow exception even past 2 billion"
+    ],
+    "answer": 0,
+    "explanation": "PLS_INTEGER uses native CPU hardware integer math (faster than NUMBER's decimal library) across -2,147,483,648 to +2,147,483,647."
+  },
+  {
+    "id": 108,
+    "conceptId": "4.5",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Before any SELECT ... INTO or DML statement executes in a session's PL/SQL block, what does `SQL%FOUND` evaluate to?",
+    "code": "",
+    "options": [
+      "TRUE",
+      "NULL",
+      "FALSE",
+      "Raises ORA-01001: invalid cursor"
+    ],
+    "answer": 1,
+    "explanation": "Before any SQL statement runs in the session, SQL%FOUND, SQL%NOTFOUND, and SQL%ROWCOUNT are all NULL (while SQL%ISOPEN is FALSE)."
+  },
+  {
+    "id": 109,
+    "conceptId": "6.2",
+    "topic": "6. Explicit Cursors",
+    "question": "What does `c_emp%ROWCOUNT` return right after `OPEN c_emp;` completes, before any `FETCH` executes?",
+    "code": "",
+    "options": [
+      "Total rows matching the SELECT query",
+      "0",
+      "NULL",
+      "INVALID_CURSOR (ORA-01001)"
+    ],
+    "answer": 1,
+    "explanation": "Immediately after OPEN and before the first FETCH, %ROWCOUNT is 0, %ISOPEN is TRUE, and %FOUND/%NOTFOUND are NULL."
+  },
+  {
+    "id": 110,
+    "conceptId": "5.2",
+    "topic": "5. Records & Collections",
+    "question": "What happens when the following block compiles or runs?",
+    "code": "DECLARE\n  TYPE t_map IS TABLE OF NUMBER INDEX BY VARCHAR2(20);\n  v_sal t_map;\nBEGIN\n  v_sal('IT') := 9000;\n  v_sal.EXTEND;\nEND;\n/",
+    "options": [
+      "Fails because .EXTEND cannot be called on an Associative Array",
+      "Extends v_sal to 2 entries cleanly",
+      "Raises ORA-06531: COLLECTION_IS_NULL because t_map() was omitted",
+      "Fails compilation because INDEX BY only supports PLS_INTEGER"
+    ],
+    "answer": 0,
+    "explanation": "Associative arrays accept string or PLS_INTEGER keys directly without initialization, and calling .EXTEND on one is illegal."
+  },
+  {
+    "id": 111,
+    "conceptId": "4.3",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "Which two approaches safely prevent the variable-column naming collision in PL/SQL SQL statements?",
+    "code": "",
+    "options": [
+      "Prefix variables with v_/p_ or qualify using <<label>>.var_name",
+      "Pass the variable unquoted directly inside EXECUTE IMMEDIATE",
+      "Wrap the variable identifier in double quotes or anchor with %TYPE",
+      "Declare the colliding variable using CONSTANT NUMBER := 105"
+    ],
+    "answer": 0,
+    "explanation": "Using naming prefixes (v_, p_) or qualifying the identifier with an enclosing <<label>>.var_name resolves the ambiguity safely."
+  },
+  {
+    "id": 112,
+    "conceptId": "3.5",
+    "topic": "3. Control Structures",
+    "question": "What is the output of this numeric FOR loop?",
+    "code": "BEGIN\n  FOR i IN REVERSE 5..1 LOOP\n    DBMS_OUTPUT.PUT_LINE(i);\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE('DONE');\nEND;\n/",
+    "options": [
+      "Prints only DONE",
+      "Fails compilation with PLS-00103",
+      "Prints 5, 4, 3, 2, 1, DONE",
+      "Prints 1, 2, 3, 4, 5, DONE"
+    ],
+    "answer": 0,
+    "explanation": "Even with REVERSE, bounds must be written as lower..upper (1..5). Writing 5..1 means lower > upper, so the loop body runs 0 times cleanly and prints DONE."
+  },
+  {
+    "id": 113,
+    "conceptId": "6.4",
+    "topic": "6. Explicit Cursors",
+    "question": "Why does the following parameterized cursor declaration fail compilation?",
+    "code": "DECLARE\n  CURSOR c_emp (p_job VARCHAR2(10)) IS\n    SELECT last_name FROM employees WHERE job_id = p_job;\nBEGIN\n  NULL;\nEND;\n/",
+    "options": [
+      "Cursor parameters must include IN mode explicitly",
+      "Cursor parameters cannot include datatype lengths such as VARCHAR2(10)",
+      "Cursor parameters must be prefixed with :",
+      "Parameterized cursors require a DEFAULT clause"
+    ],
+    "answer": 1,
+    "explanation": "Cursor parameter types must remain unconstrained (e.g., VARCHAR2, NUMBER); writing VARCHAR2(10) fails compilation with PLS-00103."
+  },
+  {
+    "id": 114,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Blocks",
+    "question": "What occurs when this declaration section is compiled?",
+    "code": "DECLARE\n  v_first  NUMBER := v_second * 2;\n  v_second NUMBER := 5;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_first);\nEND;\n/",
+    "options": [
+      "It fails at runtime with ORA-06502 numeric error",
+      "It prints 10",
+      "It prints NULL when DBMS_OUTPUT runs",
+      "It fails compilation on forward reference to v_second"
+    ],
+    "answer": 3,
+    "explanation": "PL/SQL requires forward declaration order: referencing v_second before it is declared in DECLARE fails compilation."
+  },
+  {
+    "id": 115,
+    "conceptId": "5.2",
+    "topic": "5. Records & Collections",
+    "question": "Which statement correctly distinguishes a VARRAY from a Nested Table?",
+    "code": "",
+    "options": [
+      "VARRAYs cannot be stored in database table columns, whereas Associative Arrays can",
+      "Nested tables have a fixed upper bound declared in TYPE, whereas VARRAYs grow infinitely",
+      "VARRAYs accept VARCHAR2 string keys, whereas Nested Tables accept integer keys only",
+      "VARRAYs have a fixed max size and remain always dense (no .DELETE(i)), whereas Nested Tables allow .DELETE(i)"
+    ],
+    "answer": 3,
+    "explanation": "VARRAYs enforce a declared max bound (VARRAY(N)) and stay dense (disallowing single-element .DELETE(i)), whereas Nested Tables are unbounded and can become sparse via .DELETE(i)."
+  },
+  {
+    "id": 116,
+    "conceptId": "3.3",
+    "topic": "3. Control Structures",
+    "question": "Why does the loop below turn into an infinite loop?",
+    "code": "DECLARE\n  v_cnt NUMBER;\nBEGIN\n  LOOP\n    v_cnt := v_cnt + 1;\n    EXIT WHEN v_cnt = 5;\n  END LOOP;\nEND;\n/",
+    "options": [
+      "PLS_INTEGER must be used for loop counters",
+      "Basic LOOP requires an explicit CONTINUE statement before EXIT WHEN",
+      "v_cnt starts NULL, so v_cnt + 1 stays NULL and v_cnt = 5 is never TRUE",
+      "EXIT WHEN cannot compare numeric equality"
+    ],
+    "answer": 2,
+    "explanation": "Uninitialized v_cnt starts as NULL; NULL + 1 remains NULL indefinitely, so `v_cnt = 5` never becomes TRUE."
+  },
+  {
+    "id": 117,
+    "conceptId": "6.2",
+    "topic": "6. Explicit Cursors",
+    "question": "Given `employees` has 2 rows matching `c_emp`, how many lines are printed by this buggy loop?",
+    "code": "OPEN c_emp;\nLOOP\n  FETCH c_emp INTO v_name;\n  DBMS_OUTPUT.PUT_LINE(v_name);\n  EXIT WHEN c_emp%NOTFOUND;\nEND LOOP;\nCLOSE c_emp;",
+    "options": [
+      "3 lines (2nd employee printed twice)",
+      "Raises ORA-01403: no data found on iteration 3",
+      "1 line (exits immediately after row 1)",
+      "2 lines (each employee printed once)"
+    ],
+    "answer": 0,
+    "explanation": "When FETCH reaches the end and finds no row, %NOTFOUND becomes TRUE while v_name retains the previous row's value; placing EXIT WHEN below PUT_LINE prints the last row twice."
+  },
+  {
+    "id": 118,
+    "conceptId": "7.3",
+    "topic": "7. Exception Handling",
+    "question": "If a PL/SQL block raises a declared user-defined exception (`RAISE e_bad_sal;`) and omits a matching `WHEN e_bad_sal` or `WHEN OTHERS` handler, what does the caller see?",
+    "code": "",
+    "options": [
+      "ORA-06510: PL/SQL: unhandled user-defined exception",
+      "The block finishes normally without error",
+      "ORA-01403: no data found",
+      "ORA-20000: user-defined exception"
+    ],
+    "answer": 0,
+    "explanation": "An uncaught user-defined EXCEPTION bubbles out to the caller as generic ORA-06510: PL/SQL: unhandled user-defined exception."
+  },
+  {
+    "id": 119,
+    "conceptId": "1.5",
+    "topic": "1. Architecture & Blocks",
+    "question": "When prompted for &enter_name, the user types Steven. What happens next?",
+    "code": "DECLARE\n  v_name VARCHAR2(30) := &enter_name;\nBEGIN\n  DBMS_OUTPUT.PUT_LINE(v_name);\nEND;\n/",
+    "options": [
+      "Raises ORA-06502 conversion error",
+      "Raises PLS-00201 identifier error",
+      "Prints Steven as mixed case",
+      "Prints STEVEN in uppercase"
+    ],
+    "answer": 1,
+    "explanation": "Substitution variables perform raw text replacement before compilation. Without single quotes around '&enter_name', Oracle compiles v_name := Steven; and fails with PLS-00201."
+  },
+  {
+    "id": 120,
+    "conceptId": "7.1",
+    "topic": "7. Exception Handling",
+    "question": "Which exception is caught when a PL/SQL INSERT attempts to write a duplicate key into a UNIQUE column?",
+    "code": "",
+    "options": [
+      "PROGRAM_ERROR (ORA-06501)",
+      "VALUE_ERROR (ORA-06502)",
+      "INVALID_NUMBER (ORA-01722)",
+      "DUP_VAL_ON_INDEX (ORA-00001)"
+    ],
+    "answer": 3,
+    "explanation": "Violating a PRIMARY KEY or UNIQUE index triggers the predefined exception DUP_VAL_ON_INDEX (ORA-00001)."
+  },
+  {
+    "id": 121,
+    "conceptId": "10.1",
+    "topic": "10. Packages",
+    "question": "You fix a calculation bug inside a Package Body without modifying the Package Specification. What happens to standalone procedures and triggers that depend on `emp_pkg`?",
+    "code": "",
+    "options": [
+      "Dependent callers must be dropped and recreated manually",
+      "All dependent standalone procedures become INVALID immediately",
+      "All dependent procedures remain VALID automatically",
+      "Only database triggers invalidate while procedures remain VALID"
+    ],
+    "answer": 2,
+    "explanation": "Because external callers depend on the Package Specification, recompiling only the Package Body leaves callers VALID."
+  },
+  {
+    "id": 122,
+    "conceptId": "11.1",
+    "topic": "11. Database Triggers",
+    "question": "By default, if you omit `FOR EACH ROW` in `CREATE OR REPLACE TRIGGER trg BEFORE UPDATE ON employees BEGIN ... END;`, what level of trigger is created?",
+    "code": "",
+    "options": [
+      "Statement-level trigger",
+      "Row-level trigger",
+      "INSTEAD OF trigger",
+      "Compound trigger"
+    ],
+    "answer": 0,
+    "explanation": "Statement-level is the default whenever `FOR EACH ROW` is omitted."
+  },
+  {
+    "id": 123,
+    "conceptId": "3.4",
+    "topic": "3. Control Structures",
+    "question": "Which statement accurately differentiates a basic LOOP from a WHILE LOOP?",
+    "code": "",
+    "options": [
+      "WHILE runs at least once, whereas basic LOOP can run 0 times",
+      "Basic LOOP runs at least once before EXIT WHEN at bottom, whereas WHILE checks before iteration 1",
+      "WHILE loops automatically declare their loop counter as PLS_INTEGER",
+      "Both loops guarantee at least 1 execution even if the condition starts FALSE"
+    ],
+    "answer": 1,
+    "explanation": "Basic LOOP is post-test (runs >= 1 time when EXIT WHEN is after body logic), whereas WHILE is pre-test (runs 0 times if condition starts FALSE or NULL)."
+  },
+  {
+    "id": 124,
+    "conceptId": "11.2",
+    "topic": "11. Database Triggers",
+    "question": "Which trigger timing MUST be used if you want to automatically normalize `:NEW.email := LOWER(:NEW.email);` before a row is saved?",
+    "code": "",
+    "options": [
+      "BEFORE INSERT OR UPDATE (statement-level)",
+      "AFTER INSERT OR UPDATE (statement-level)",
+      "AFTER INSERT OR UPDATE FOR EACH ROW",
+      "BEFORE INSERT OR UPDATE FOR EACH ROW"
+    ],
+    "answer": 3,
+    "explanation": "Only a `BEFORE ... FOR EACH ROW` trigger can assign/modify `:NEW` column values before the row is written to the table."
+  },
+  {
+    "id": 125,
+    "conceptId": "4.3",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "If `employees` has 107 rows with non-null employee_id values, how many rows are deleted by this block?",
+    "code": "DECLARE\n  employee_id NUMBER := 105;\nBEGIN\n  DELETE FROM employees WHERE employee_id = employee_id;\nEND;\n/",
+    "options": [
+      "0 rows (raises PLS-00307)",
+      "1 row (employee 105 only)",
+      "Raises ORA-01422 at runtime",
+      "All 107 rows (entire table)"
+    ],
+    "answer": 3,
+    "explanation": "In SQL inside PL/SQL, table columns take precedence over identically named PL/SQL variables, turning WHERE employee_id = employee_id into a column self-comparison that deletes every row."
+  },
+  {
+    "id": 126,
+    "conceptId": "9.1",
+    "topic": "9. Stored Functions",
+    "question": "What does a `RETURN` statement inside a stored procedure do versus inside a stored function?",
+    "code": "",
+    "options": [
+      "In both procedures and functions, RETURN must carry an expression value",
+      "In a procedure, bare `RETURN;` exits early with no value; in a function, `RETURN expr;` is required to send back a value",
+      "In a function, execution continues through remaining statements after RETURN until END;",
+      "RETURN is illegal inside stored procedures (raises PLS-00372)"
+    ],
+    "answer": 1,
+    "explanation": "In a stored procedure, RETURN; takes no expression and exits immediately; in a stored function, RETURN expr; returns a value and exits immediately."
+  },
+  {
+    "id": 127,
+    "conceptId": "7.4",
+    "topic": "7. Exception Handling",
+    "question": "Why does `INSERT INTO error_log VALUES (SQLCODE, SQLERRM);` inside a `WHEN OTHERS` handler fail compilation?",
+    "code": "",
+    "options": [
+      "Error logging inside EXCEPTION requires PRAGMA EXCEPTION_INIT",
+      "SQLCODE returns a BOOLEAN rather than a NUMBER column value",
+      "DML statements are disallowed inside EXCEPTION handlers",
+      "SQLCODE and SQLERRM cannot be called directly in SQL statements"
+    ],
+    "answer": 3,
+    "explanation": "SQLCODE and SQLERRM cannot appear directly inside SQL DML (ORA-00904/PLS-00231); assign them to local variables first before inserting."
+  },
+  {
+    "id": 128,
+    "conceptId": "11.1",
+    "topic": "11. Database Triggers",
+    "question": "An `UPDATE employees SET salary = salary * 1.1 WHERE department_id = 999;` matches **0 rows**. How many times do a statement-level trigger (A) and a row-level `FOR EACH ROW` trigger (B) fire?",
+    "code": "",
+    "options": [
+      "A fires 0 times; B raises NO_DATA_FOUND",
+      "A fires 1 time; B fires 0 times",
+      "A fires 0 times; B fires 0 times",
+      "A fires 1 time; B fires 1 time"
+    ],
+    "answer": 1,
+    "explanation": "A statement-level trigger (without FOR EACH ROW) fires once per DML statement even if 0 rows match; a row-level trigger fires once per affected row (0 times here)."
+  },
+  {
+    "id": 129,
+    "conceptId": "3.5",
+    "topic": "3. Control Structures",
+    "question": "How many times does the loop print 'X'?",
+    "code": "DECLARE\n  v_limit NUMBER := 3;\nBEGIN\n  FOR i IN 1..v_limit LOOP\n    DBMS_OUTPUT.PUT_LINE('X');\n    v_limit := 10;\n  END LOOP;\nEND;\n/",
+    "options": [
+      "3 times",
+      "Infinite loop",
+      "1 time",
+      "10 times"
+    ],
+    "answer": 0,
+    "explanation": "FOR loop bounds are evaluated once before the loop starts; changing v_limit inside the body does not extend the iteration range."
+  },
+  {
+    "id": 130,
+    "conceptId": "2.4",
+    "topic": "2. Variables & Datatypes",
+    "question": "What error occurs when you attempt to assign a new value to a CONSTANT variable inside BEGIN ... END?",
+    "code": "DECLARE\n  c_tax CONSTANT NUMBER := 0.05;\nBEGIN\n  c_tax := 0.08;\nEND;\n/",
+    "options": [
+      "PLS-00322: declaration of a constant 'C_TAX' must contain an initialization assignment",
+      "PLS-00218: a variable declared NOT NULL must have an initialization assignment",
+      "PLS-00363: expression 'C_TAX' cannot be used as an assignment target",
+      "ORA-06502: PL/SQL: numeric or value error"
+    ],
+    "answer": 2,
+    "explanation": "Attempting to reassign a CONSTANT inside the executable section fails compilation with PLS-00363."
+  },
+  {
+    "id": 131,
+    "conceptId": "7.3",
+    "topic": "7. Exception Handling",
+    "question": "What happens when the following block runs?",
+    "code": "BEGIN\n  RAISE_APPLICATION_ERROR(-25000, 'Invalid salary');\nEND;\n/",
+    "options": [
+      "Fails compilation with PLS-00306: wrong argument types",
+      "Raises custom error -25000 with message 'Invalid salary'",
+      "Raises ORA-21000: error number argument is out of range",
+      "Truncates -25000 silently to -20000 and stops execution"
+    ],
+    "answer": 2,
+    "explanation": "RAISE_APPLICATION_ERROR strictly requires an error code between -20000 and -20999; outside that range triggers ORA-21000."
+  },
+  {
+    "id": 132,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Blocks",
+    "question": "Which two block sections are mandatory in a valid anonymous PL/SQL block?",
+    "code": "",
+    "options": [
+      "BEGIN and EXCEPTION",
+      "DECLARE and BEGIN",
+      "DECLARE and END;",
+      "BEGIN and END;"
+    ],
+    "answer": 3,
+    "explanation": "Only BEGIN and END; are mandatory; DECLARE and EXCEPTION are optional sections."
+  },
+  {
+    "id": 133,
+    "conceptId": "5.5",
+    "topic": "5. Records & Collections",
+    "question": "A cursor has 230 rows and fetches in chunks of `LIMIT 100`. Why does placing `EXIT WHEN c%NOTFOUND;` right after FETCH before processing discard the final 30 rows?",
+    "code": "LOOP\n  FETCH c BULK COLLECT INTO v_ids LIMIT 100;\n  EXIT WHEN c%NOTFOUND; -- Bug!\n  process_batch(v_ids);\nEND LOOP;",
+    "options": [
+      "On the 3rd fetch (30 rows), %NOTFOUND immediately becomes TRUE, skipping process_batch",
+      "c%NOTFOUND only applies to scalar variables, not collections",
+      "LIMIT 100 triggers NO_DATA_FOUND on partial batches",
+      "Oracle clears v_ids when fewer than 100 rows remain"
+    ],
+    "answer": 0,
+    "explanation": "When a BULK COLLECT fetch returns fewer than LIMIT rows (30 < 100), %NOTFOUND becomes TRUE immediately; always exit via `EXIT WHEN v_ids.COUNT = 0;` instead."
+  },
+  {
+    "id": 134,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Blocks",
+    "question": "What is the result of compiling and running this block in SQL*Plus?",
+    "code": "DECLARE\n  v_bonus NUMBER := 100;\nBEGIN\n  v_bonus = 500;\n  DBMS_OUTPUT.PUT_LINE(v_bonus);\nEND;\n/",
+    "options": [
+      "It prints 100 because = performs comparison rather than assignment",
+      "It prints 500",
+      "It fails compilation with PLS-00103 at v_bonus = 500;",
+      "It fails at runtime with ORA-06502 numeric or value error"
+    ],
+    "answer": 2,
+    "explanation": "PL/SQL requires := for variable assignment; writing = as an assignment statement triggers PLS-00103 at compile time."
+  },
+  {
+    "id": 135,
+    "conceptId": "11.5",
+    "topic": "11. Database Triggers",
+    "question": "What happens when you try to create a `BEFORE INSERT` or `AFTER UPDATE` trigger directly on a database `VIEW` instead of using `INSTEAD OF`?",
+    "code": "",
+    "options": [
+      "Succeeds if the view contains no JOIN or GROUP BY",
+      "Fails with ORA-04084: cannot change NEW values for this trigger type",
+      "Oracle automatically converts it into an INSTEAD OF trigger",
+      "Fails with ORA-25001: cannot create this trigger type on views"
+    ],
+    "answer": 3,
+    "explanation": "Standard BEFORE/AFTER triggers cannot be created on Views (ORA-25001); views only support `INSTEAD OF` triggers, which always operate at row level."
+  },
+  {
+    "id": 136,
+    "conceptId": "4.4",
+    "topic": "4. SQL & Implicit Cursors",
+    "question": "An UPDATE statement inside a PL/SQL block matches 0 rows. What happens immediately after the UPDATE runs?",
+    "code": "BEGIN\n  UPDATE employees SET salary = salary * 1.1 WHERE department_id = 999;\n  DBMS_OUTPUT.PUT_LINE('Rows: ' || SQL%ROWCOUNT);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('Caught NO_DATA_FOUND');\nEND;\n/",
+    "options": [
+      "Prints Rows: ",
+      "Prints Rows: 0",
+      "Raises ORA-01001: invalid cursor",
+      "Prints Caught NO_DATA_FOUND"
+    ],
+    "answer": 1,
+    "explanation": "Zero-row DML (INSERT/UPDATE/DELETE/MERGE) does NOT raise NO_DATA_FOUND; execution continues normally and SQL%ROWCOUNT equals 0."
+  },
+  {
+    "id": 137,
+    "conceptId": "5.2",
+    "topic": "5. Records & Collections",
+    "question": "Which of the three PL/SQL collection types CANNOT be used as the datatype of a database table column?",
+    "code": "",
+    "options": [
+      "Nested Table",
+      "Associative Array (INDEX BY)",
+      "All three can be stored in table columns",
+      "VARRAY"
+    ],
+    "answer": 1,
+    "explanation": "Associative arrays exist strictly in PL/SQL memory and cannot be stored as database table columns, whereas Nested Tables and VARRAYs can."
+  },
+  {
+    "id": 138,
+    "conceptId": "3.5",
+    "topic": "3. Control Structures",
+    "question": "What happens when this numeric FOR loop compiles?",
+    "code": "BEGIN\n  FOR i IN 1..5 LOOP\n    i := i + 1;\n  END LOOP;\n  DBMS_OUTPUT.PUT_LINE(i);\nEND;\n/",
+    "options": [
+      "Prints 1, 3, 5, and 6 without error",
+      "Prints 6 cleanly after loop finishes",
+      "Raises ORA-06502 at runtime on i := i + 1",
+      "Fails compilation on i := i + 1 and PUT_LINE(i)"
+    ],
+    "answer": 3,
+    "explanation": "A FOR loop counter is an implicitly declared read-only PLS_INTEGER (PLS-00363 on assignment) destroyed at END LOOP; (PLS-00201 outside)."
+  },
+  {
+    "id": 139,
+    "conceptId": "2.5",
+    "topic": "2. Variables & Datatypes",
+    "question": "Why is `v_emp employees%ROWTYPE;` preferred over scalar variables when selecting all columns of one employee row?",
+    "code": "",
+    "options": [
+      "It automatically adapts all record fields if columns are added or resized in the table",
+      "It executes SQL queries without creating an implicit SQL cursor",
+      "It allows comparing two rows directly with IF v_emp1 = v_emp2 THEN",
+      "It stores multiple employee rows in memory at once like a nested table"
+    ],
+    "answer": 0,
+    "explanation": "%ROWTYPE creates a composite record matching all table columns and automatically reflects column size changes or schema updates on recompilation."
+  },
+  {
+    "id": 140,
+    "conceptId": "3.5",
+    "topic": "3. Control Structures",
+    "question": "Which datatype does Oracle implicitly assign to the counter `i` in `FOR i IN 1..10 LOOP`?",
+    "code": "",
+    "options": [
+      "NUMBER(38)",
+      "BINARY_FLOAT",
+      "VARCHAR2(10)",
+      "PLS_INTEGER"
+    ],
+    "answer": 3,
+    "explanation": "Oracle implicitly creates numeric FOR loop iterators as read-only PLS_INTEGER variables scoped strictly to the loop."
+  },
+  {
+    "id": 141,
+    "conceptId": "2.4",
+    "topic": "2. Variables & Datatypes",
+    "question": "Which declaration line fails compilation with PLS-00218?",
+    "code": "DECLARE\n  c_rate CONSTANT NUMBER := 0.18;\n  v_dept VARCHAR2(10) DEFAULT 'SALES';\n  v_code VARCHAR2(10) NOT NULL;\nBEGIN\n  NULL;\nEND;\n/",
+    "options": [
+      "v_code VARCHAR2(10) NOT NULL;",
+      "c_rate CONSTANT NUMBER := 0.18;",
+      "All three declarations compile cleanly",
+      "v_dept VARCHAR2(10) DEFAULT 'SALES';"
+    ],
+    "answer": 0,
+    "explanation": "A variable constrained with NOT NULL must have an initial assignment in DECLARE; omitting it raises PLS-00218."
+  },
+  {
+    "id": 142,
+    "conceptId": "10.2",
+    "topic": "10. Packages",
+    "question": "Package `counter_pkg` has `v_calls NUMBER := 0;` in the Body and increments it by 1 per call. In a single session, User A calls `increment_and_show` twice, runs `ROLLBACK;`, then calls it a 3rd time. What does call #3 print?",
+    "code": "",
+    "options": [
+      "Raises ORA-04068",
+      "Call count: 3",
+      "Call count: 0",
+      "Call count: 1"
+    ],
+    "answer": 1,
+    "explanation": "Package variables keep session state across calls for the entire login session, and SQL `COMMIT`/`ROLLBACK` never reset package variables."
+  },
+  {
+    "id": 143,
+    "conceptId": "11.4",
+    "topic": "11. Database Triggers",
+    "question": "What happens if a standard (non-autonomous) trigger executes `COMMIT;` inside its body?",
+    "code": "",
+    "options": [
+      "Commits both the user's DML and the trigger's DML permanently",
+      "Commits the trigger's changes while keeping the user's DML uncommitted",
+      "Fails with ORA-04092: cannot COMMIT in a trigger",
+      "Silently ignores COMMIT inside trigger execution"
+    ],
+    "answer": 2,
+    "explanation": "Standard triggers execute inside the caller's transaction and cannot issue COMMIT, ROLLBACK, or SAVEPOINT (ORA-04092)."
+  },
+  {
+    "id": 144,
+    "conceptId": "10.3",
+    "topic": "10. Packages",
+    "question": "Consider the overloaded declarations in `util_pkg` Spec below. What happens when you compile the Spec and then call `util_pkg.show_val(10);`?",
+    "code": "CREATE OR REPLACE PACKAGE util_pkg IS\n  PROCEDURE show_val(p_num IN NUMBER);\n  PROCEDURE show_val(p_int IN PLS_INTEGER);\nEND util_pkg;\n/",
+    "options": [
+      "The Spec compiles cleanly, but calling show_val(10) fails with PLS-00307 (too many declarations match)",
+      "The Spec fails to compile because NUMBER and PLS_INTEGER are disallowed in overloading",
+      "Calls show_val(p_int) first and falls back to p_num on error",
+      "Both Spec and call succeed; NUMBER is chosen automatically for literals"
+    ],
+    "answer": 0,
+    "explanation": "Overloading parameters from the same datatype family (NUMBER vs INTEGER/PLS_INTEGER, or CHAR vs VARCHAR2) compiles in the Spec, but fails at call time with PLS-00307."
+  },
+  {
+    "id": 145,
+    "conceptId": "6.1",
+    "topic": "6. Explicit Cursors",
+    "question": "When does Oracle raise `INVALID_CURSOR` (`ORA-01001`)?",
+    "code": "",
+    "options": [
+      "When open cursors exceed the database OPEN_CURSORS limit",
+      "When a cursor SELECT query returns 0 rows cleanly",
+      "When a cursor parameter specifies VARCHAR2(10)",
+      "When FETCH or CLOSE runs on an unopened or closed cursor"
+    ],
+    "answer": 3,
+    "explanation": "Calling FETCH or CLOSE on an unopened or already-closed cursor raises INVALID_CURSOR (ORA-01001)."
+  },
+  {
+    "id": 146,
+    "conceptId": "2.1",
+    "topic": "2. Variables & Datatypes",
+    "question": "A PL/SQL variable declared as VARCHAR2(10000) holds 5,000 bytes and is inserted directly into a standard SQL VARCHAR2(4000) table column (MAX_STRING_SIZE = STANDARD). What happens?",
+    "code": "",
+    "options": [
+      "The INSERT fails with ORA-01461 or ORA-12899 on the 4,000-byte SQL limit",
+      "Oracle silently truncates the string to 4,000 bytes during INSERT",
+      "PL/SQL rejects strings larger than 4,000 bytes during variable assignment",
+      "Oracle auto-expands the table column up to 32,767 bytes at runtime"
+    ],
+    "answer": 0,
+    "explanation": "PL/SQL VARCHAR2 allows up to 32,767 bytes, whereas standard SQL VARCHAR2 columns cap at 4,000 bytes; inserting 5,000 bytes triggers ORA-01461 or ORA-12899."
+  },
+  {
+    "id": 147,
+    "conceptId": "11.2",
+    "topic": "11. Database Triggers",
+    "question": "What are the values of `:OLD` and `:NEW` column fields during an `INSERT` trigger vs. a `DELETE` trigger?",
+    "code": "",
+    "options": [
+      "INSERT: :OLD raises ORA-04082 | DELETE: :NEW raises ORA-04082",
+      "INSERT: both :OLD and :NEW hold inserted values | DELETE: both :OLD and :NEW are NULL",
+      "INSERT: :NEW is NULL until AFTER INSERT | DELETE: :OLD is NULL until AFTER DELETE",
+      "INSERT: :OLD is NULL, :NEW has inserted values | DELETE: :OLD has deleted values, :NEW is NULL"
+    ],
+    "answer": 3,
+    "explanation": "On INSERT there is no prior row (:OLD columns are NULL); on DELETE there is no post-delete row (:NEW columns are NULL); on UPDATE both are populated."
+  },
+  {
+    "id": 148,
+    "conceptId": "10.1",
+    "topic": "10. Packages",
+    "question": "What happens if a developer runs `EXEC emp_pkg;` on the package name itself in SQL*Plus?",
+    "code": "",
+    "options": [
+      "Runs the package's one-time initialization block silently",
+      "Executes the first procedure listed in the Package Specification",
+      "Resets all package session state variables to default values",
+      "Fails unless qualified as `package_name.procedure_name`"
+    ],
+    "answer": 3,
+    "explanation": "A package is a container, not a standalone executable procedure; callers must always invoke `package_name.procedure_name`."
+  },
+  {
+    "id": 149,
+    "conceptId": "6.4",
+    "topic": "6. Explicit Cursors",
+    "question": "What happens when `OPEN v_rc FOR SELECT department_id FROM departments;` is compiled or executed on a Strong REF CURSOR?",
+    "code": "DECLARE\n  TYPE t_emp_rc IS REF CURSOR RETURN employees%ROWTYPE;\n  v_rc t_emp_rc;\nBEGIN\n  OPEN v_rc FOR SELECT department_id FROM departments;\nEND;\n/",
+    "options": [
+      "Compiles and coerces department_id into employee_id automatically",
+      "Fails compilation with PLS-00382 due to RETURN type mismatch",
+      "Compiles cleanly and treats v_rc dynamically as a Weak REF CURSOR",
+      "Compiles cleanly and raises ROWTYPE_MISMATCH (ORA-06504) at runtime"
+    ],
+    "answer": 1,
+    "explanation": "A Strong REF CURSOR validates the SELECT list against its RETURN type at compile time, rejecting mismatches immediately with PLS-00382."
+  },
+  {
+    "id": 150,
+    "conceptId": "10.3",
+    "topic": "10. Packages",
+    "question": "Can standalone top-level stored procedures outside a package (e.g., `CREATE PROCEDURE find_emp ...`) share the same overloaded name in the same schema?",
+    "code": "",
+    "options": [
+      "Yes, whenever the parameter counts or datatypes differ",
+      "Yes, when compiled with the OR OVERLOAD clause",
+      "Yes, whenever one unit is a procedure and the other is a function",
+      "No, overloading applies to packages and local blocks, not standalone procedures"
+    ],
+    "answer": 3,
+    "explanation": "Schema-level stored objects must have unique names; subprogram overloading applies inside packages (and nested local declarations)."
+  }
+]

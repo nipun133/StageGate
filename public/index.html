@@ -688,6 +688,24 @@
           <span id="sidebarSqlMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">180 Qs</span>
         </button>
 
+        <button id="sidebarPlsqlMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarPlsqlMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarPlsqlMcqsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>PL/SQL Practice MCQs</span>
+                <span id="sidebarPlsqlMcqsDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarPlsqlMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">150 Qs</span>
+        </button>
+
         <button id="sidebarBipMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarBipMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
@@ -1397,7 +1415,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796461242201"></script>
+  <script src="topics-data.js?v=1796483365584"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1529,7 +1547,21 @@
         isSqlMcqsActive, 'emerald'
       );
 
-      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      const isPlsqlMcqsActive = Boolean(window.isPlsqlMcqsActive);
+      const sPlsqlMcqsBadge = document.getElementById('sidebarPlsqlMcqsBadge');
+      if (sPlsqlMcqsBadge) {
+        sPlsqlMcqsBadge.textContent = `${(window.STAGE_GATE_PLSQL_MCQS || []).length || 150} Qs`;
+      }
+      applySidebarBtnState(
+        document.getElementById('sidebarPlsqlMcqsBtn'),
+        document.getElementById('sidebarPlsqlMcqsIconBox'),
+        document.getElementById('sidebarPlsqlMcqsTitle'),
+        document.getElementById('sidebarPlsqlMcqsDot'),
+        sPlsqlMcqsBadge,
+        isPlsqlMcqsActive, 'sky'
+      );
+
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
       applySidebarBtnState(
         document.getElementById('sidebarErpBtn'),
         document.getElementById('sidebarErpIconBox'),
@@ -1652,7 +1684,7 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
         const activeBorder = isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400');
@@ -1777,6 +1809,7 @@
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
         window.lastRevisionJump = null;
@@ -1986,6 +2019,18 @@
           text += `### Oracle SQL Solution\n\`\`\`sql\n${p.solution}\n\`\`\`\n\n---\n\n`;
         });
         navigator.clipboard.writeText(text);
+      } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive) {
+        const activeMcqs = window.isSqlMcqsActive ? (window.STAGE_GATE_SQL_MCQS || []) : (window.isPlsqlMcqsActive ? (window.STAGE_GATE_PLSQL_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || []));
+        const bankTitle = window.isSqlMcqsActive ? 'SQL Practice MCQs' : (window.isPlsqlMcqsActive ? 'PL/SQL Practice MCQs' : 'BIP Practice MCQs');
+        const letters = ['A', 'B', 'C', 'D'];
+        let text = `# Stage Gate - ${bankTitle}\n\n`;
+        activeMcqs.forEach(q => {
+          text += `## Question ${q.id} (${q.topic})\n${q.question}\n`;
+          if (q.code && q.code.trim()) text += `\`\`\`sql\n${q.code}\n\`\`\`\n`;
+          q.options.forEach((opt, idx) => { text += `- ${letters[idx]}. ${opt}\n`; });
+          text += `**Answer:** ${letters[q.answer]} — ${q.explanation}\n\n`;
+        });
+        navigator.clipboard.writeText(text);
       } else {
         const topic = topics[currentTopicIndex];
         navigator.clipboard.writeText(topic.content);
@@ -1993,7 +2038,7 @@
       copyAllBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400 hidden sm:inline">Copied!</span>';
       lucide.createIcons();
       setTimeout(() => {
-        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : 'Copy Notes');
+        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive) ? 'Copy MCQs' : 'Copy Notes'));
         copyAllBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">' + copyLabel + '</span>';
         lucide.createIcons();
       }, 2000);
@@ -3840,6 +3885,7 @@
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
       const hashName = revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision');
@@ -4129,6 +4175,9 @@
       } else if (hash === 'sql-mcqs') {
         loadSqlMcqsView();
         restored = true;
+      } else if (hash === 'plsql-mcqs') {
+        loadPlsqlMcqsView();
+        restored = true;
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash || ('topic-' + t.id) === hash);
         if (foundIdx !== -1) {
@@ -4156,6 +4205,9 @@
           restored = true;
         } else if (savedView === 'sql-mcqs') {
           loadSqlMcqsView();
+          restored = true;
+        } else if (savedView === 'plsql-mcqs') {
+          loadPlsqlMcqsView();
           restored = true;
         } else if (savedView !== null) {
           const idx = parseInt(savedView, 10);
@@ -4289,6 +4341,7 @@
       window.isPracticalsActive = true;
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
       hideRevisionReturnButton();
 
       try {
@@ -4393,6 +4446,7 @@
         const headerPracticalsBtn = document.getElementById('headerPracticalsBtn');
     const sidebarPracticalsBtn = document.getElementById('sidebarPracticalsBtn');
     const sidebarSqlMcqsBtn = document.getElementById('sidebarSqlMcqsBtn');
+    const sidebarPlsqlMcqsBtn = document.getElementById('sidebarPlsqlMcqsBtn');
     const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
     const sidebarErpBtn = document.getElementById('sidebarErpBtn');
 
@@ -4410,6 +4464,12 @@
     if (sidebarSqlMcqsBtn) {
       sidebarSqlMcqsBtn.addEventListener('click', () => {
         loadSqlMcqsView();
+        closeSidebar();
+      });
+    }
+    if (sidebarPlsqlMcqsBtn) {
+      sidebarPlsqlMcqsBtn.addEventListener('click', () => {
+        loadPlsqlMcqsView();
         closeSidebar();
       });
     }
@@ -4471,13 +4531,19 @@
 
       const accentPill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400'
-        : 'bg-violet-500/20 text-violet-300 border border-violet-400';
+        : (cfg.accent === 'sky'
+          ? 'bg-sky-500/20 text-sky-300 border border-sky-400'
+          : 'bg-violet-500/20 text-violet-300 border border-violet-400');
       const topicPill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-        : 'bg-violet-500/10 text-violet-400 border border-violet-500/20';
+        : (cfg.accent === 'sky'
+          ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
+          : 'bg-violet-500/10 text-violet-400 border border-violet-500/20');
       const scorePill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-        : 'bg-violet-500/15 border-violet-500/30 text-violet-300';
+        : (cfg.accent === 'sky'
+          ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
+          : 'bg-violet-500/15 border-violet-500/30 text-violet-300');
 
       const filterBtnsHtml = topicsList.map(tp => {
         const isSel = curFilter === tp;
@@ -4620,6 +4686,7 @@
       window.isPracticalsActive = false;
       window.isBipMcqsActive = true;
       window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
       hideRevisionReturnButton();
       try {
         localStorage.setItem('stage_gate_active_view', 'bip-mcqs');
@@ -4683,6 +4750,7 @@
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = true;
+      window.isPlsqlMcqsActive = false;
       hideRevisionReturnButton();
       try {
         localStorage.setItem('stage_gate_active_view', 'sql-mcqs');
@@ -4717,6 +4785,70 @@
       }, scrollToTop);
     }
 
+    window.plsqlMcqTopicFilter = 'ALL';
+    window.plsqlMcqRevealAll = false;
+    window.selectPlsqlMcqOption = function(qId, optIdx) {
+      const answers = getMcqAnswersMap('stage_gate_plsql_mcq_answers');
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_plsql_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderPlsqlMcqsContent(false);
+    };
+    window.filterPlsqlMcqs = function(topicLabel) { window.plsqlMcqTopicFilter = topicLabel; renderPlsqlMcqsContent(true); };
+    window.togglePlsqlMcqsReveal = function() { window.plsqlMcqRevealAll = !window.plsqlMcqRevealAll; renderPlsqlMcqsContent(false); };
+    window.resetPlsqlMcqs = function() {
+      if (!confirm('Reset all your selected PL/SQL MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_plsql_mcq_answers'); } catch (e) {}
+      window.plsqlMcqRevealAll = false;
+      renderPlsqlMcqsContent(true);
+    };
+    window.openPlsqlMcqContext = function(topicLabel) {
+      const m = (topicLabel || '').match(/^(\d+)\./);
+      const num = m ? parseInt(m[1], 10) : 1;
+      const plsqlTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'PLSQL');
+      const target = plsqlTopics[num - 1] || plsqlTopics[0];
+      if (target) loadTopic(target.i);
+    };
+
+    function loadPlsqlMcqsView() {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = true;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'plsql-mcqs');
+        if (history.replaceState) history.replaceState(null, '', '#plsql-mcqs');
+        else location.hash = 'plsql-mcqs';
+      } catch (e) {}
+      const mcqs = window.STAGE_GATE_PLSQL_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-400';
+      topicBadge.textContent = `ORACLE PL/SQL • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'PL/SQL Practice MCQs';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderPlsqlMcqsContent(true);
+    }
+
+    function renderPlsqlMcqsContent(scrollToTop = false) {
+      renderInteractiveMcqBank({
+        mcqs: window.STAGE_GATE_PLSQL_MCQS || [],
+        storageKey: 'stage_gate_plsql_mcq_answers',
+        filterKey: 'plsqlMcqTopicFilter',
+        revealKey: 'plsqlMcqRevealAll',
+        accent: 'sky',
+        idPrefix: 'plsql-mcq',
+        onSelectFn: 'selectPlsqlMcqOption',
+        onFilterFn: 'filterPlsqlMcqs',
+        onRevealFn: 'togglePlsqlMcqsReveal',
+        onResetFn: 'resetPlsqlMcqs',
+        onContextFn: 'openPlsqlMcqContext'
+      }, scrollToTop);
+    }
+
     window.addEventListener('hashchange', () => {
       const hash = (location.hash || '').replace(/^#/, '').trim();
       if (hash === 'sql-revision' || hash === 'hard-revision' || hash === 'revision') {
@@ -4731,9 +4863,11 @@
         if (!window.isBipMcqsActive) loadBipMcqsView();
       } else if (hash === 'sql-mcqs') {
         if (!window.isSqlMcqsActive) loadSqlMcqsView();
+      } else if (hash === 'plsql-mcqs') {
+        if (!window.isPlsqlMcqsActive) loadPlsqlMcqsView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }

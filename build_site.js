@@ -132,10 +132,16 @@ if (fs.existsSync(sqlMcqsPath)) {
   sqlMcqsData = JSON.parse(fs.readFileSync(sqlMcqsPath, 'utf8'));
 }
 
+const plsqlMcqsPath = path.join(__dirname, 'PLSQL', 'plsql_mcqs.json');
+let plsqlMcqsData = [];
+if (fs.existsSync(plsqlMcqsPath)) {
+  plsqlMcqsData = JSON.parse(fs.readFileSync(plsqlMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');
