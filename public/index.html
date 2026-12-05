@@ -1397,7 +1397,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796459780313"></script>
+  <script src="topics-data.js?v=1796461242201"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4439,7 +4439,7 @@
       const prevScrollY = window.scrollY;
       const mcqs = cfg.mcqs || [];
       const answers = getMcqAnswersMap(cfg.storageKey);
-      const topicsList = ['ALL', ...Array.from(new Set(mcqs.map(q => q.topic)))];
+      const topicsList = ['ALL', ...Array.from(new Set(mcqs.map(q => q.topic))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))];
       const curFilter = window[cfg.filterKey] || 'ALL';
       const revealAll = Boolean(window[cfg.revealKey]);
 
