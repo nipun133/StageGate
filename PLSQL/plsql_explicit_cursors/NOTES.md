@@ -56,9 +56,15 @@
   ```
   - Lets you reuse one cursor query with different inputs (`FOR r IN c_dept_emp(90) LOOP ...`).
   - **Parameter Length Trap**: Never specify a size on cursor parameters (`NUMBER`, `VARCHAR2` only—writing `p_job VARCHAR2(10)` fails with `PLS-00103`).
-- **`SYS_REFCURSOR` (Flexible Cursor Variable)**:
-  - **What Is It?**: A normal `CURSOR` is locked to one fixed `SELECT` query inside one block. `SYS_REFCURSOR` is a **cursor variable** (`v_rc SYS_REFCURSOR;`) that you can point to *any* `SELECT` query at runtime (`OPEN v_rc FOR SELECT ...;`) and pass back out of a stored procedure (`OUT SYS_REFCURSOR`) to Java, Python, or another PL/SQL block!
-  - **Trap**: Cannot be used directly in a `FOR r IN v_rc LOOP`—you must use `OPEN` / `FETCH` / `CLOSE`.
+- **`SYS_REFCURSOR` & Weak vs. Strong `REF CURSOR` (Cursor Variables)**:
+  - **What Is a `REF CURSOR`?**: A normal `CURSOR` is locked to one fixed `SELECT` query inside one block. A **`REF CURSOR`** is a **cursor variable** that you can point to *different* `SELECT` queries at runtime (`OPEN v_rc FOR SELECT ...;`) and pass out of stored procedures (`OUT`) to Java, Python, or another PL/SQL block!
+  - **Strong vs. Weak `REF CURSOR` Comparison (Exam Classic)**:
+    | Feature | Strong `REF CURSOR` | Weak `REF CURSOR` (`SYS_REFCURSOR`) |
+    | :--- | :--- | :--- |
+    | **Declaration** | Has a **`RETURN` clause**: `TYPE t_emp_rc IS REF CURSOR RETURN employees%ROWTYPE;` | **No `RETURN` clause**: `TYPE t_weak_rc IS REF CURSOR;` (or built-in **`SYS_REFCURSOR`**) |
+    | **Flexibility** | **Strict**: Every `OPEN ... FOR` query must return the exact same column structure | **Flexible**: Can open *any* `SELECT` query with any number/type of columns |
+    | **Error Checking** | Catches column mismatches at **compile time** (`PLS-00382`) | No compile check—mismatch fails at **runtime** (`ROWTYPE_MISMATCH` / `ORA-06504`) |
+  - **Trap**: Neither Strong nor Weak `REF CURSOR` can be used in a Cursor `FOR` loop (`FOR r IN v_rc LOOP`)—you must use `OPEN` / `FETCH` / `CLOSE`.
 
 ## 5. Locking Rows with FOR UPDATE & WHERE CURRENT OF
 - **`FOR UPDATE` Clause (Prevent Concurrent Edits)**:

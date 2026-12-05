@@ -35,8 +35,12 @@ module.exports = {
       "output": "High: King\nDept 20: Hartstein"
     },
     {
-      "sql": "-- Dynamic Pointer: Returning SYS_REFCURSOR from a stored procedure via OUT parameter\nCREATE OR REPLACE PROCEDURE get_dept_emps (p_dept_id IN NUMBER, p_rc OUT SYS_REFCURSOR) IS\nBEGIN\n  OPEN p_rc FOR SELECT last_name FROM employees WHERE department_id = p_dept_id;\nEND;\n/\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name employees.last_name%TYPE;\nBEGIN\n  get_dept_emps(60, v_rc);\n  LOOP\n    FETCH v_rc INTO v_name;\n    EXIT WHEN v_rc%NOTFOUND;\n    DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  END LOOP;\n  CLOSE v_rc;\nEND;\n/",
+      "sql": "-- Weak REF CURSOR (SYS_REFCURSOR): Flexible, can open different queries at runtime\nCREATE OR REPLACE PROCEDURE get_dept_emps (p_dept_id IN NUMBER, p_rc OUT SYS_REFCURSOR) IS\nBEGIN\n  OPEN p_rc FOR SELECT last_name FROM employees WHERE department_id = p_dept_id;\nEND;\n/\nDECLARE\n  v_rc   SYS_REFCURSOR;\n  v_name employees.last_name%TYPE;\nBEGIN\n  get_dept_emps(60, v_rc);\n  LOOP\n    FETCH v_rc INTO v_name;\n    EXIT WHEN v_rc%NOTFOUND;\n    DBMS_OUTPUT.PUT_LINE('Emp: ' || v_name);\n  END LOOP;\n  CLOSE v_rc;\nEND;\n/",
       "output": "Emp: Hunold\nEmp: Ernst"
+    },
+    {
+      "sql": "-- Strong REF CURSOR (with RETURN): Enforces exact row structure at compile time\nDECLARE\n  TYPE t_emp_strong_rc IS REF CURSOR RETURN employees%ROWTYPE;\n  v_rc  t_emp_strong_rc;\n  v_row employees%ROWTYPE;\nBEGIN\n  OPEN v_rc FOR SELECT * FROM employees WHERE employee_id = 100;\n  FETCH v_rc INTO v_row;\n  DBMS_OUTPUT.PUT_LINE(v_row.last_name || ': ' || v_row.salary);\n  CLOSE v_rc;\nEND;\n/",
+      "output": "King: 24000\nNote: Opening v_rc for a query that does not match employees%ROWTYPE fails compilation (PLS-00382)."
     }
   ],
   "5": [
