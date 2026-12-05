@@ -1,7 +1,5 @@
 # ERP Basics — 5-Minute Exam Cheat Sheet
 
-> Distilled from all 103 slides of *Deloitte Technology Academy — Enterprise Resource Planning (ERP) Basics*. Zero fluff—only testable facts.
-
 ## 1. Core Definition, Extended Enterprise & BI
 - **ERP Breakdown**: **Enterprise** (economic unit) + **Resource** (money, material, staff, assets) + **Planning** (goals, policies, procedures).
 - **What ERP Does**: Real-time business-process management using **integrated modules** sharing **one central relational database**—eliminating **functional silos** and manual re-entry.
