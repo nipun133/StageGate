@@ -22,6 +22,11 @@
      END emp_pkg;
      /
      ```
+- **How to Call Package Items (Always Use Dot Notation: `package_name.item_name`)**:
+  - **Call a Procedure**: `emp_pkg.raise_pay(100, 500);` inside PL/SQL (or `EXEC emp_pkg.raise_pay(100, 500);` / `CALL emp_pkg.raise_pay(100, 500);` from SQL*Plus / SQL Developer).
+  - **Call a Function**: `v_tax := emp_pkg.get_tax(5000);` or inside SQL: `SELECT emp_pkg.get_tax(salary) FROM employees;`.
+  - **Read a Public Constant/Variable**: `DBMS_OUTPUT.PUT_LINE(emp_pkg.c_min_sal);` (trying to access private Body variables like `emp_pkg.v_private_counter` fails with `PLS-00302`).
+  - **Trap**: You can never run `EXEC emp_pkg;` on the package name alone—you must specify `package_name.procedure_name`!
 - **Recompilation Benefit**:
   - Fixing a bug inside **only the Package Body** does **NOT break or invalidate** other procedures/triggers that call the package (because the public Spec headers didn't change!).
   - Changing the **Package Spec** invalidates its Body and dependent external callers.
