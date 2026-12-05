@@ -688,6 +688,23 @@
           </div>
           <span id="sidebarBipMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">60 Qs</span>
         </button>
+
+        <button id="sidebarErpBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarErpIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarErpTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>ERP Basics</span>
+                <span id="sidebarErpDot" class="hidden w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarErpBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">5m Read</span>
+        </button>
       </div>
 
       <!-- Track Switcher: SQL vs PL/SQL vs BIP -->
@@ -1362,7 +1379,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796450196834"></script>
+  <script src="topics-data.js?v=1796457660909"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1480,6 +1497,16 @@
         }
       }
 
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      applySidebarBtnState(
+        document.getElementById('sidebarErpBtn'),
+        document.getElementById('sidebarErpIconBox'),
+        document.getElementById('sidebarErpTitle'),
+        document.getElementById('sidebarErpDot'),
+        document.getElementById('sidebarErpBadge'),
+        isErpActive, 'teal'
+      );
+
       const headerPracticals = document.getElementById('headerPracticalsBtn');
       const headerPracticalsBadge = document.getElementById('headerPracticalsBadge');
       if (headerPracticals) {
@@ -1502,16 +1529,19 @@
           const btnMap = {
             sky: "from-sky-950/60 border-sky-500/60 shadow-sky-950/40",
             violet: "from-violet-950/60 border-violet-500/60 shadow-violet-950/40",
+            teal: "from-teal-950/60 border-teal-500/60 shadow-teal-950/40",
             emerald: "from-emerald-950/60 border-emerald-500/60 shadow-emerald-950/40"
           };
           const iconMap = {
             sky: "bg-sky-500/20 text-sky-400 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-400 border-violet-500/40",
+            teal: "bg-teal-500/20 text-teal-400 border-teal-500/40",
             emerald: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
           };
           const badgeMap = {
             sky: "bg-sky-500/20 text-sky-300 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-300 border-violet-500/40",
+            teal: "bg-teal-500/20 text-teal-300 border-teal-500/40",
             emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
           };
           btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r via-zinc-900 to-zinc-900 border text-white shadow-lg cursor-pointer ${btnMap[color] || btnMap.emerald}`;
@@ -1734,7 +1764,10 @@
 
       currentTopicTitle.textContent = topic.title;
       topicBadge.classList.remove('hidden');
-      if (topic.track === 'BIP') {
+      if (topic.track === 'ERP') {
+        topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20 text-teal-400';
+        topicBadge.textContent = 'ERP BASICS • 5-MIN CHEAT SHEET';
+      } else if (topic.track === 'BIP') {
         const bipList = topics.filter(t => t.track === 'BIP');
         const bipPos = bipList.indexOf(topic) + 1;
         topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400';
@@ -4319,6 +4352,7 @@
         const headerPracticalsBtn = document.getElementById('headerPracticalsBtn');
     const sidebarPracticalsBtn = document.getElementById('sidebarPracticalsBtn');
     const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
+    const sidebarErpBtn = document.getElementById('sidebarErpBtn');
 
     if (headerPracticalsBtn) {
       headerPracticalsBtn.addEventListener('click', () => {
@@ -4334,6 +4368,13 @@
     if (sidebarBipMcqsBtn) {
       sidebarBipMcqsBtn.addEventListener('click', () => {
         loadBipMcqsView();
+        closeSidebar();
+      });
+    }
+    if (sidebarErpBtn) {
+      sidebarErpBtn.addEventListener('click', () => {
+        const erpIdx = topics.findIndex(t => t.id === 'erp_basics');
+        if (erpIdx !== -1) loadTopic(erpIdx);
         closeSidebar();
       });
     }

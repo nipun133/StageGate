@@ -97,6 +97,18 @@ for (const t of BIP_TOPIC_ORDER) {
   }
 }
 
+const erpNotePath = path.join(__dirname, 'ERP', 'erp_basics', 'NOTES.md');
+if (fs.existsSync(erpNotePath)) {
+  topicsData.push({
+    id: 'erp_basics',
+    title: 'ERP Basics (5-Min Cheat Sheet)',
+    folder: 'erp_basics',
+    track: 'ERP',
+    content: fs.readFileSync(erpNotePath, 'utf8'),
+    examples: {}
+  });
+}
+
 const publicDir = path.join(__dirname, 'public');
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
