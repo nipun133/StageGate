@@ -49,6 +49,9 @@
     ...
   END IF;
   ```
+- **`UPDATING` vs. `UPDATING('COLUMN')` Rule**:
+  - `UPDATING` (with no column name) returns **`TRUE`** for *any* `UPDATE` on the table.
+  - `UPDATING('SALARY')` (case-insensitive column name) returns **`TRUE` only if `SALARY` is included in the `UPDATE`'s `SET` clause**—if someone runs `UPDATE employees SET department_id = 50;`, `UPDATING` is `TRUE` while `UPDATING('SALARY')` returns **`FALSE`**.
 
 ## 4. Transaction Control Restriction (ORA-04092) & Autonomous Transactions
 - **Why Triggers Ban `COMMIT` and `ROLLBACK` (`ORA-04092`)**: Triggers run as part of the user's SQL transaction. If a trigger ran `COMMIT`, it would prematurely lock in changes even if the user later wanted to `ROLLBACK`! So Oracle strictly blocks `COMMIT`/`ROLLBACK`/`SAVEPOINT` inside normal triggers with:
