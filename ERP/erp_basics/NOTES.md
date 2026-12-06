@@ -56,13 +56,14 @@
   - **Project Sponsor**: Key decision maker; approves budget, time, resources.
   - **SMEs / Key Users**: Domain experts; define business requirements and validate data.
   - **Change Management Team**: Handles stakeholder communication, eliminates fear/doubts, prepares users.
-- **Technical Consultant Deliverables Across Phases**:
-  | Phase | Mental Hook | Deliverables & Full Forms |
+- **Technical Consultant Deliverables Across Phases (4-Step Story)**:
+  | Phase | Mental Hook | What You Actually Do (With Full Forms) |
   | :--- | :--- | :--- |
-  | **Design** | Plan what to build | Identify **RICEW** (**R**eports, **I**nterfaces, **C**onversions, **E**xtensions, **W**orkflows), **RICEW Tracker**, Technical **POCs** *(Proof of Concepts)*, update **RTM** *(Requirement Traceability Matrix)* |
-  | **Configure / Build** | Code & move to TEST | Technical Specs from **FSD** *(Functional Specification Document)*, Dev build, **Unit Testing & FUT** *(Functional Unit Testing)*, Migration checklist, migrate custom objects to **TEST** |
-  | **Test** | Fix bugs | Bug fixes for **SIT** *(System Integration Testing)* / **UAT** *(User Acceptance Testing)* defects |
-  | **Deploy** | Go live & support | Migrate to **Production**, **Cutover Plan / Execution**, **Hypercare** *(post go-live support)* |
+  | **1. Design** | **Plan what to build** | • Identify **RICEW** (**R**eports, **I**nterfaces, **C**onversions, **E**xtensions, **W**orkflows) & track in **RICEW Tracker**<br>• Build **Technical POCs** *(Proof of Concepts)*<br>• Update **RTM** *(Requirement Traceability Matrix)* |
+  | **2. Configure / Build** | **Code it & move to TEST** | • Write **Technical Specs** from **FSD** *(Functional Specification Document)*<br>• **Dev Build** in DEV<br>• Run **Unit Testing & FUT** *(Functional Unit Testing)*<br>• Prepare **Migration Checklist** & **migrate custom objects to TEST** |
+  | **3. Test** | **Fix bugs** | • Fix defects found during **SIT** *(System Integration Testing)* & **UAT** *(User Acceptance Testing)* |
+  | **4. Deploy** | **Go live & babysit** | • **Migrate to Production**<br>• **Cutover Plan / Execution** *(go-live switchover)*<br>• **Hypercare** *(post go-live support)* |
+- **Phase Trap Cheatsheet**: Tech Spec from **FSD** → **Build** | **FUT** → **Build** | **SIT & UAT fixes** → **Test** | **Cutover & Hypercare** → **Deploy**.
 
 ## 6. ERP Vendors (SAP, Oracle, Microsoft, Workday)
 - **SAP**: Founded in **1972** by **5 former IBM engineers**; **#1 Tier-I** ERP market leader (>30,000 relational tables; criticized for complexity for small/medium firms); offerings include **RISE with SAP** & **Business Technology Platform (BTP)**.
