@@ -733,6 +733,24 @@
           <span id="sidebarBipMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">60 Qs</span>
         </button>
 
+        <button id="sidebarMockExamBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarMockExamIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarMockExamTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>Stage Gate Mock</span>
+                <span id="sidebarMockExamDot" class="hidden w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarMockExamBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">30 Qs</span>
+        </button>
+
         <button id="sidebarErpBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarErpIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
@@ -1423,7 +1441,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796548570402"></script>
+  <script src="topics-data.js?v=1796549919470"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1569,7 +1587,17 @@
         isPlsqlMcqsActive, 'sky'
       );
 
-      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      const isMockExamActive = Boolean(window.isMockExamActive);
+      applySidebarBtnState(
+        document.getElementById('sidebarMockExamBtn'),
+        document.getElementById('sidebarMockExamIconBox'),
+        document.getElementById('sidebarMockExamTitle'),
+        document.getElementById('sidebarMockExamDot'),
+        document.getElementById('sidebarMockExamBadge'),
+        isMockExamActive, 'amber'
+      );
+
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
       applySidebarBtnState(
         document.getElementById('sidebarErpBtn'),
         document.getElementById('sidebarErpIconBox'),
@@ -1602,19 +1630,22 @@
             sky: "from-sky-950/60 border-sky-500/60 shadow-sky-950/40",
             violet: "from-violet-950/60 border-violet-500/60 shadow-violet-950/40",
             teal: "from-teal-950/60 border-teal-500/60 shadow-teal-950/40",
-            emerald: "from-emerald-950/60 border-emerald-500/60 shadow-emerald-950/40"
+            emerald: "from-emerald-950/60 border-emerald-500/60 shadow-emerald-950/40",
+            amber: "from-amber-950/60 border-amber-500/60 shadow-amber-950/40"
           };
           const iconMap = {
             sky: "bg-sky-500/20 text-sky-400 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-400 border-violet-500/40",
             teal: "bg-teal-500/20 text-teal-400 border-teal-500/40",
-            emerald: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
+            emerald: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
+            amber: "bg-amber-500/20 text-amber-400 border-amber-500/40"
           };
           const badgeMap = {
             sky: "bg-sky-500/20 text-sky-300 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-300 border-violet-500/40",
             teal: "bg-teal-500/20 text-teal-300 border-teal-500/40",
-            emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+            emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+            amber: "bg-amber-500/20 text-amber-300 border-amber-500/40"
           };
           btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r via-zinc-900 to-zinc-900 border text-white shadow-lg cursor-pointer ${btnMap[color] || btnMap.emerald}`;
           if (iconBox) iconBox.className = `w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border ${iconMap[color] || iconMap.emerald}`;
@@ -1692,7 +1723,7 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isMockExamActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
         const activeBorder = isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400');
@@ -1818,6 +1849,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
         window.lastRevisionJump = null;
@@ -2028,6 +2060,17 @@
           text += `### Oracle SQL Solution\n\`\`\`sql\n${p.solution}\n\`\`\`\n\n---\n\n`;
         });
         navigator.clipboard.writeText(text);
+      } else if (window.isMockExamActive) {
+        const state = getMockExamState();
+        const letters = ['A', 'B', 'C', 'D'];
+        let text = '# Stage Gate - 30-MCQ Mock Exam\n\n';
+        (state.items || []).forEach((q, idx) => {
+          text += `## Question ${idx + 1} (${q.track} - ${q.topic})\n${q.question}\n`;
+          if (q.code && q.code.trim()) text += `\`\`\`sql\n${q.code}\n\`\`\`\n`;
+          q.options.forEach((opt, oi) => { text += `- ${letters[oi]}. ${opt}\n`; });
+          text += `**Answer:** ${letters[q.answer]} — ${q.explanation}\n\n`;
+        });
+        navigator.clipboard.writeText(text);
       } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive) {
         const activeMcqs = window.isSqlMcqsActive ? (window.STAGE_GATE_SQL_MCQS || []) : (window.isPlsqlMcqsActive ? (window.STAGE_GATE_PLSQL_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || []));
         const bankTitle = window.isSqlMcqsActive ? 'SQL Practice MCQs' : (window.isPlsqlMcqsActive ? 'PL/SQL Practice MCQs' : 'BIP Practice MCQs');
@@ -2047,7 +2090,7 @@
       copyAllBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400 hidden sm:inline">Copied!</span>';
       lucide.createIcons();
       setTimeout(() => {
-        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive) ? 'Copy MCQs' : 'Copy Notes'));
+        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isMockExamActive) ? 'Copy MCQs' : 'Copy Notes'));
         copyAllBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">' + copyLabel + '</span>';
         lucide.createIcons();
       }, 2000);
@@ -3510,6 +3553,7 @@
         if (jump.mcqType === 'SQL') loadSqlMcqsView(false);
         else if (jump.mcqType === 'PLSQL') loadPlsqlMcqsView(false);
         else if (jump.mcqType === 'BIP') loadBipMcqsView(false);
+        else if (jump.mcqType === 'MOCK') loadMockExamView(false);
         window.lastRevisionJump = null;
         setTimeout(() => {
           const card = jump.cardId ? document.getElementById(jump.cardId) : null;
@@ -3911,6 +3955,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
       const hashName = revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision');
@@ -4203,6 +4248,9 @@
       } else if (hash === 'plsql-mcqs') {
         loadPlsqlMcqsView();
         restored = true;
+      } else if (hash === 'mock-exam') {
+        loadMockExamView();
+        restored = true;
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash || ('topic-' + t.id) === hash);
         if (foundIdx !== -1) {
@@ -4233,6 +4281,9 @@
           restored = true;
         } else if (savedView === 'plsql-mcqs') {
           loadPlsqlMcqsView();
+          restored = true;
+        } else if (savedView === 'mock-exam') {
+          loadMockExamView();
           restored = true;
         } else if (savedView !== null) {
           const idx = parseInt(savedView, 10);
@@ -4367,6 +4418,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = false;
       hideRevisionReturnButton();
 
       try {
@@ -4473,6 +4525,7 @@
     const sidebarSqlMcqsBtn = document.getElementById('sidebarSqlMcqsBtn');
     const sidebarPlsqlMcqsBtn = document.getElementById('sidebarPlsqlMcqsBtn');
     const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
+    const sidebarMockExamBtn = document.getElementById('sidebarMockExamBtn');
     const sidebarErpBtn = document.getElementById('sidebarErpBtn');
 
     if (headerPracticalsBtn) {
@@ -4501,6 +4554,12 @@
     if (sidebarBipMcqsBtn) {
       sidebarBipMcqsBtn.addEventListener('click', () => {
         loadBipMcqsView();
+        closeSidebar();
+      });
+    }
+    if (sidebarMockExamBtn) {
+      sidebarMockExamBtn.addEventListener('click', () => {
+        loadMockExamView();
         closeSidebar();
       });
     }
@@ -4720,6 +4779,7 @@
       window.isBipMcqsActive = true;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
         localStorage.setItem('stage_gate_active_view', 'bip-mcqs');
@@ -4793,6 +4853,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = true;
       window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
         localStorage.setItem('stage_gate_active_view', 'sql-mcqs');
@@ -4866,6 +4927,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = true;
+      window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
         localStorage.setItem('stage_gate_active_view', 'plsql-mcqs');
@@ -4882,6 +4944,309 @@
       if (copySpan) copySpan.textContent = 'Copy MCQs';
       renderNav();
       renderPlsqlMcqsContent(scrollToTop);
+    }
+
+    const MOCK_EXAM_STORAGE_KEY = 'stage_gate_mock_exam_state';
+    window.mockTimerInterval = null;
+
+    function pickRandomSubset(arr, n) {
+      const copy = [...(arr || [])];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(n, copy.length));
+    }
+
+    function createFreshMockExamState() {
+      const bipPick = pickRandomSubset(window.STAGE_GATE_BIP_MCQS, 15).map(q => ({ ...q, track: 'BIP' }));
+      const erpPick = pickRandomSubset(window.STAGE_GATE_ERP_MCQS, 1).map(q => ({ ...q, track: 'ERP' }));
+      const sqlPick = pickRandomSubset(window.STAGE_GATE_SQL_MCQS, 7).map(q => ({ ...q, track: 'SQL' }));
+      const plsqlPick = pickRandomSubset(window.STAGE_GATE_PLSQL_MCQS, 7).map(q => ({ ...q, track: 'PLSQL' }));
+      const combined = [...bipPick, ...erpPick, ...sqlPick, ...plsqlPick];
+      for (let i = combined.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [combined[i], combined[j]] = [combined[j], combined[i]];
+      }
+      const items = combined.map((q, idx) => ({ ...q, slot: idx + 1 }));
+      const state = { items, answers: {}, submitted: false, startedAt: Date.now(), elapsedSec: 0 };
+      try { localStorage.setItem(MOCK_EXAM_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      return state;
+    }
+
+    function getMockExamState() {
+      try {
+        const raw = localStorage.getItem(MOCK_EXAM_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length === 30) return parsed;
+        }
+      } catch (e) {}
+      return createFreshMockExamState();
+    }
+
+    function saveMockExamState(state) {
+      try { localStorage.setItem(MOCK_EXAM_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    window.startNewMockExam = function() {
+      const cur = getMockExamState();
+      if (!cur.submitted && Object.keys(cur.answers || {}).length > 0) {
+        if (!confirm('Generate a brand new 30-MCQ mock test? Your current answers will be cleared.')) return;
+      }
+      createFreshMockExamState();
+      renderMockExamContent(true);
+    };
+
+    window.selectMockOption = function(slot, optIdx) {
+      const state = getMockExamState();
+      if (state.submitted) return;
+      state.answers[String(slot)] = optIdx;
+      saveMockExamState(state);
+      renderMockExamContent(false);
+    };
+
+    window.submitMockExam = function() {
+      const state = getMockExamState();
+      const answeredCount = Object.keys(state.answers || {}).length;
+      if (answeredCount < state.items.length) {
+        if (!confirm(`You answered ${answeredCount}/30 questions. Submit the mock exam now?`)) return;
+      }
+      state.submitted = true;
+      state.elapsedSec = Math.max(0, Math.floor((Date.now() - (state.startedAt || Date.now())) / 1000));
+      saveMockExamState(state);
+      if (window.mockTimerInterval) { clearInterval(window.mockTimerInterval); window.mockTimerInterval = null; }
+      renderMockExamContent(true);
+    };
+
+    window.openMockContext = function(track, topicLabel, slot, conceptId) {
+      const cm = (conceptId || '').match(/\.(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      let targetIdx = -1;
+      if (track === 'ERP') {
+        targetIdx = topics.findIndex(t => t.id === 'erp_basics');
+      } else if (track === 'BIP') {
+        const m = (topicLabel || '').match(/^(\d+)\./);
+        const num = m ? parseInt(m[1], 10) : 1;
+        const list = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'BIP');
+        targetIdx = (list[num - 1] || list[0] || {}).i ?? -1;
+      } else if (track === 'PLSQL') {
+        const m = (topicLabel || '').match(/^(\d+)\./);
+        const num = m ? parseInt(m[1], 10) : 1;
+        const list = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'PLSQL');
+        targetIdx = (list[num - 1] || list[0] || {}).i ?? -1;
+      } else {
+        const m = (topicLabel || '').match(/^(\d+)\./);
+        const num = m ? parseInt(m[1], 10) : 1;
+        const list = topics.map((t, i) => ({ t, i })).filter(x => (x.t.track || 'SQL') === 'SQL' && x.t.id !== 'general_knowledge');
+        targetIdx = (list[num - 1] || list[0] || {}).i ?? -1;
+      }
+      if (targetIdx !== -1) {
+        jumpToConcept(targetIdx, conceptNum, {
+          mcqType: 'MOCK',
+          returnLabel: 'Return to Mock Exam',
+          cardId: slot ? `mock-mcq-${slot}` : null,
+          scrollY: window.scrollY
+        });
+      }
+    };
+
+    function formatMockDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function loadMockExamView(scrollToTop = true) {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
+      window.isMockExamActive = true;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'mock-exam');
+        if (history.replaceState) history.replaceState(null, '', '#mock-exam');
+        else location.hash = 'mock-exam';
+      } catch (e) {}
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-400';
+      topicBadge.textContent = 'SIMULATOR • 30 MCQS';
+      currentTopicTitle.textContent = 'Stage Gate 30-MCQ Mock';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderMockExamContent(scrollToTop);
+    }
+
+    function renderMockExamContent(scrollToTop = false) {
+      const prevScrollY = window.scrollY;
+      const state = getMockExamState();
+      const items = state.items || [];
+      const answers = state.answers || {};
+      const submitted = Boolean(state.submitted);
+      const answeredCount = items.filter(q => answers[String(q.slot)] !== undefined && answers[String(q.slot)] !== null).length;
+
+      const trackStats = { BIP: { ok: 0, tot: 0 }, SQL: { ok: 0, tot: 0 }, PLSQL: { ok: 0, tot: 0 }, ERP: { ok: 0, tot: 0 } };
+      let totalCorrect = 0;
+      items.forEach(q => {
+        const st = trackStats[q.track] || (trackStats[q.track] = { ok: 0, tot: 0 });
+        st.tot++;
+        const picked = answers[String(q.slot)];
+        if (submitted && picked === q.answer) {
+          st.ok++;
+          totalCorrect++;
+        }
+      });
+
+      const displayItems = submitted
+        ? [...items].sort((a, b) => {
+            const pa = answers[String(a.slot)];
+            const pb = answers[String(b.slot)];
+            const ra = (pa === undefined || pa === null) ? 1 : (pa !== a.answer ? 0 : 2);
+            const rb = (pb === undefined || pb === null) ? 1 : (pb !== b.answer ? 0 : 2);
+            return ra !== rb ? ra - rb : (a.slot - b.slot);
+          })
+        : items;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const cardsHtml = displayItems.map(q => {
+        const picked = answers[String(q.slot)];
+        const hasPicked = picked !== undefined && picked !== null;
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = 'bg-zinc-900/70 hover:bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-white';
+          let badgeCls = 'bg-zinc-800 text-zinc-400 border-zinc-700';
+          if (submitted) {
+            if (idx === q.answer) {
+              cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-200';
+              badgeCls = 'bg-emerald-500/30 text-emerald-300 border-emerald-500/50';
+            } else if (hasPicked && idx === picked && picked !== q.answer) {
+              cls = 'bg-rose-500/15 border-rose-500/60 text-rose-200';
+              badgeCls = 'bg-rose-500/30 text-rose-300 border-rose-500/50';
+            } else {
+              cls = 'bg-zinc-950/50 border-zinc-800/60 text-zinc-500';
+            }
+          } else if (hasPicked && idx === picked) {
+            cls = 'bg-amber-500/15 border-amber-400/70 text-amber-100';
+            badgeCls = 'bg-amber-500/30 text-amber-300 border-amber-400/60';
+          }
+          return `
+            <button type="button" ${submitted ? 'disabled' : `onclick="selectMockOption(${q.slot}, ${idx})"`} class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${submitted ? 'cursor-default' : 'cursor-pointer'} ${cls}">
+              <span class="w-5 h-5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
+              <span class="leading-relaxed">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const codeHtml = (q.code && q.code.trim()) ? `
+          <div class="rounded-lg overflow-hidden border border-zinc-800 bg-[#0d1117]">
+            <pre class="p-3 text-xs font-mono overflow-x-auto text-zinc-100"><code class="language-sql">${escapeHtml(q.code)}</code></pre>
+          </div>
+        ` : '';
+
+        const headerRightHtml = submitted ? `
+          <div class="flex items-center gap-1.5 flex-wrap justify-end">
+            <span class="text-[11px] px-2 py-0.5 rounded font-medium bg-zinc-900 text-zinc-300 border border-zinc-700">${escapeHtml(q.track)} • ${escapeHtml(q.topic)}</span>
+            <button type="button" onclick="openMockContext('${escapeHtml(q.track)}', '${escapeHtml(q.topic).replace(/'/g, "\\'")}', ${q.slot}, '${escapeHtml(q.conceptId || '').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[11px] font-medium transition cursor-pointer flex items-center gap-1">
+              <span>Context</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+            </button>
+          </div>
+        ` : `<span class="text-[11px] font-mono ${hasPicked ? 'text-amber-400' : 'text-zinc-500'}">${hasPicked ? 'Answered' : 'Unanswered'}</span>`;
+
+        const explainHtml = submitted ? `
+          <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-xs text-zinc-300 leading-relaxed">
+            <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-sky-400'}">
+              ${hasPicked ? (picked === q.answer ? 'Correct! ' : `Incorrect (Answer: ${letters[q.answer]}). `) : `Skipped (Answer: ${letters[q.answer]}). `}
+            </span>
+            ${escapeHtml(q.explanation)}
+          </div>
+        ` : '';
+
+        return `
+          <div class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-4 sm:p-5 shadow space-y-3" id="mock-mcq-${q.slot}">
+            <div class="flex items-center justify-between gap-2 border-b border-zinc-800/70 pb-2">
+              <span class="font-bold text-sm text-white">Question ${q.slot}</span>
+              ${headerRightHtml}
+            </div>
+            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${escapeHtml(q.question)}</div>
+            ${codeHtml}
+            <div class="space-y-2 pt-1">${optionsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join('');
+
+      const pct = Math.round((totalCorrect / (items.length || 30)) * 100);
+      const summaryBanner = submitted ? `
+        <div class="rounded-xl bg-zinc-950 border ${pct >= 70 ? 'border-emerald-500/40' : 'border-rose-500/40'} p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="px-3 py-1 rounded-lg text-sm font-mono font-bold border ${pct >= 70 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-rose-500/15 border-rose-500/40 text-rose-300'}">Score: ${totalCorrect}/30 (${pct}%)</span>
+              <span class="text-xs font-mono text-zinc-400">Time: ${formatMockDuration(state.elapsedSec || 0)}</span>
+              <span class="text-xs font-semibold ${pct >= 70 ? 'text-emerald-400' : 'text-amber-400'}">${pct >= 70 ? 'Exam Ready!' : 'Wrong answers sorted to top for review'}</span>
+            </div>
+            <button type="button" onclick="startNewMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-black transition cursor-pointer">New 30-Q Mock</button>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-500/30 text-violet-300">BIP: ${trackStats.BIP.ok}/${trackStats.BIP.tot}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">SQL: ${trackStats.SQL.ok}/${trackStats.SQL.tot}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-300">PL/SQL: ${trackStats.PLSQL.ok}/${trackStats.PLSQL.tot}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/30 text-teal-300">ERP: ${trackStats.ERP.ok}/${trackStats.ERP.tot}</span>
+          </div>
+        </div>
+      ` : `
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs font-mono flex-wrap">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold">15 BIP • 7 SQL • 7 PL/SQL • 1 ERP</span>
+            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">Answered: ${answeredCount}/30</span>
+            <span id="mockExamTimerBadge" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">${formatMockDuration(Math.max(0, Math.floor((Date.now() - (state.startedAt || Date.now())) / 1000)))}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="startNewMockExam()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 transition cursor-pointer">New Mock</button>
+            <button type="button" onclick="submitMockExam()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-black transition cursor-pointer">Submit Exam</button>
+          </div>
+        </div>
+      `;
+
+      contentContainer.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-4 pb-16 pt-1">
+          ${summaryBanner}
+          ${cardsHtml}
+          ${!submitted ? `<div class="pt-2 flex justify-end"><button type="button" onclick="submitMockExam()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-black shadow-lg transition cursor-pointer">Submit 30-MCQ Exam (${answeredCount}/30)</button></div>` : ''}
+        </div>
+      `;
+
+      if (window.hljs) {
+        contentContainer.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+      }
+      if (window.mockTimerInterval) {
+        clearInterval(window.mockTimerInterval);
+        window.mockTimerInterval = null;
+      }
+      if (!submitted) {
+        window.mockTimerInterval = setInterval(() => {
+          const el = document.getElementById('mockExamTimerBadge');
+          if (!el || !window.isMockExamActive) {
+            clearInterval(window.mockTimerInterval);
+            window.mockTimerInterval = null;
+            return;
+          }
+          el.textContent = formatMockDuration(Math.max(0, Math.floor((Date.now() - (state.startedAt || Date.now())) / 1000)));
+        }, 1000);
+      }
+
+      const topicNavFooter = document.getElementById('topicNavFooter');
+      if (topicNavFooter) topicNavFooter.innerHTML = '';
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        window.scrollTo({ top: prevScrollY, behavior: 'instant' });
+      }
     }
 
     function renderPlsqlMcqsContent(scrollToTop = false) {
@@ -4916,9 +5281,11 @@
         if (!window.isSqlMcqsActive) loadSqlMcqsView();
       } else if (hash === 'plsql-mcqs') {
         if (!window.isPlsqlMcqsActive) loadPlsqlMcqsView();
+      } else if (hash === 'mock-exam') {
+        if (!window.isMockExamActive) loadMockExamView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isMockExamActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }

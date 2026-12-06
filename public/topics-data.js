@@ -8208,3 +8208,155 @@ window.STAGE_GATE_PLSQL_MCQS = [
     "explanation": "Variables declared in an inner block go out of scope at its END;; referencing v_inner in the outer block raises PLS-00201."
   }
 ];
+window.STAGE_GATE_ERP_MCQS = [
+  {
+    "id": 1,
+    "conceptId": "6.4",
+    "topic": "ERP Basics",
+    "question": "Which ERP implementation model places its primary focus on Risk Management across iterative prototyping loops?",
+    "code": "",
+    "options": [
+      "Waterfall Model",
+      "Spiral Model",
+      "Big Bang Model",
+      "V-Model"
+    ],
+    "answer": 1,
+    "explanation": "The Spiral Model uses iterative prototyping cycles with Risk Management as its primary focus."
+  },
+  {
+    "id": 2,
+    "conceptId": "6.3",
+    "topic": "ERP Basics",
+    "question": "In the Oracle Cloud Financials Data Flow, which ESS job moves accounting lines from Subledger Accounting (SLA) into the GL Interface?",
+    "code": "",
+    "options": [
+      "Journal Import (JI)",
+      "Posting",
+      "Create Accounting",
+      "SmartView Refresh"
+    ],
+    "answer": 2,
+    "explanation": "Step 1 runs ESS: Create Accounting to move Subledger/SLA lines into the GL Interface; Journal Import moves GL Interface to GL Journals; Posting updates GL_BALANCES & Essbase."
+  },
+  {
+    "id": 3,
+    "conceptId": "6.3",
+    "topic": "ERP Basics",
+    "question": "In the Oracle Cloud Financials Data Flow, what are the destinations updated when the `Posting` ESS job runs on GL Journals?",
+    "code": "",
+    "options": [
+      "SLA and AP Subledger",
+      "GL_BALANCES and Essbase",
+      "GL Interface and PO",
+      "BI Catalog and SmartView"
+    ],
+    "answer": 1,
+    "explanation": "ESS: Posting moves posted GL Journals into GL_BALANCES and Essbase cubes for Info Delivery."
+  },
+  {
+    "id": 4,
+    "conceptId": "6.5",
+    "topic": "ERP Basics",
+    "question": "In the Technical Consultant deliverables lifecycle, during which phase are Technical Specs written from the FSD and FUT executed?",
+    "code": "",
+    "options": [
+      "Design",
+      "Configure / Build",
+      "Test",
+      "Deploy"
+    ],
+    "answer": 1,
+    "explanation": "Configure / Build covers writing Technical Specs from FSD, Dev build, Unit Testing & FUT, Migration checklist, and migrating custom objects to TEST."
+  },
+  {
+    "id": 5,
+    "conceptId": "6.5",
+    "topic": "ERP Basics",
+    "question": "What does the acronym RICEW stand for in ERP technical deliverables?",
+    "code": "",
+    "options": [
+      "Reports, Interfaces, Conversions, Extensions, Workflows",
+      "Requirements, Integration, Configuration, Execution, Workbooks",
+      "Roles, Instances, Catalogs, Environments, Webhooks",
+      "Records, Indexes, Constraints, Exceptions, Windows"
+    ],
+    "answer": 0,
+    "explanation": "RICEW stands for Reports, Interfaces, Conversions, Extensions, and Workflows."
+  },
+  {
+    "id": 6,
+    "conceptId": "6.5",
+    "topic": "ERP Basics",
+    "question": "Which deliverables belong specifically to the Deploy phase of an ERP implementation?",
+    "code": "",
+    "options": [
+      "RICEW Tracker and Technical POCs",
+      "Unit Testing & FUT and Migration to TEST",
+      "Bug fixes for SIT and UAT defects",
+      "Migrate to Production, Cutover Plan, and Hypercare"
+    ],
+    "answer": 3,
+    "explanation": "Deploy covers Migrating to Production, executing the Cutover Plan, and providing post-go-live Hypercare support."
+  },
+  {
+    "id": 7,
+    "conceptId": "6.3",
+    "topic": "ERP Basics",
+    "question": "Under which Oracle Cloud Financials process area do Fixed Assets, General Ledger, and Sub Ledger Accounting (SLA) fall?",
+    "code": "",
+    "options": [
+      "Order to Cash (O2C)",
+      "Procure to Pay (P2P)",
+      "Projects to Close",
+      "Record to Report (R2R)"
+    ],
+    "answer": 3,
+    "explanation": "Record to Report (R2R) covers Fixed Assets, General Ledger, Accounting Hub, and Sub Ledger Accounting (SLA)."
+  },
+  {
+    "id": 8,
+    "conceptId": "6.4",
+    "topic": "ERP Basics",
+    "question": "Which statement accurately describes Quality Control and Risk Management in the Waterfall ERP implementation model?",
+    "code": "",
+    "options": [
+      "Testing runs at the end of every sprint with sprint retrospectives",
+      "Testing occurs in the last phase with no upfront risk identification",
+      "Risk identification happens during every iterative prototyping loop",
+      "Regression testing and risk mitigation execute per iteration"
+    ],
+    "answer": 1,
+    "explanation": "Waterfall tests only at the last phase (Analysis > Design > Code > Test) with no structured risk identification."
+  },
+  {
+    "id": 9,
+    "conceptId": "6.2",
+    "topic": "ERP Basics",
+    "question": "In the evolution of ERP systems, in which decade did ERP itself emerge for inter-functional integration (accounting, logistics, inventory)?",
+    "code": "",
+    "options": [
+      "1960s",
+      "1980s",
+      "1990s",
+      "2010s"
+    ],
+    "answer": 2,
+    "explanation": "1960s brought MRP, 1980s brought MRP II, and the 1990s gave birth to ERP with inter-functional integration."
+  },
+  {
+    "id": 10,
+    "conceptId": "6.1",
+    "topic": "ERP Basics",
+    "question": "How do ERP and Business Intelligence (BI) differ in an enterprise architecture?",
+    "code": "",
+    "options": [
+      "BI stores transactional data; ERP mines data for dashboards",
+      "ERP organizes/stores transactional data; BI mines it for reports/visuals",
+      "ERP handles external customers only; BI handles internal accounting",
+      "BI replaces relational databases while ERP manages hardware servers"
+    ],
+    "answer": 1,
+    "explanation": "ERP organizes and stores transactional business data in a central database, while BI mines that ERP data to present reports and visuals."
+  }
+];
