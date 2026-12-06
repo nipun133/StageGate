@@ -14,13 +14,13 @@
 | **1970s** | First commercial MRP software providers appeared |
 | **1980s** | **MRP II** (advanced manufacturing capabilities) |
 | **1990s** | **ERP** born — inter-functional integration (accounting, logistics, inventory) |
-| **2000s** | Extended add-ons (**SCM, CRM, BI, Advanced Reporting**) |
+| **2000s** | Extended add-ons (**SCM, CRM *(Customer Relationship Management)*, BI, Advanced Reporting**) |
 | **2010s** | Real-time processing + **Machine Learning & IoT** |
 | **2015s** | **Artificial Intelligence (AI)** mixed into ERP |
 | **2020s** | **Cloud ERP**, built-in intelligence, integrated security, mobile-friendly, modular |
 
 ## 3. Core Modules & Oracle Cloud Process Flows
-- **Core ERP Modules**: Finance, Sales, Purchase, HRMS, CRM, Inventory Management, Warehouse Management, e-Commerce.
+- **Core ERP Modules**: Finance, Sales, Purchase, HRMS, CRM *(Customer Relationship Management)*, Inventory Management, Warehouse Management, e-Commerce.
 - **Key Module Groupings (MCQ Traps)**:
   - **SCM (Supply Chain Management)**: Product Mgmt, Order Mgmt, **Inventory**, Manufacturing, Maintenance.
   - **GRC (Governance, Risk & Compliance)**: **Financial Compliance**, Issue & Risk Manager, Access/Transaction/Configuration Controls.
