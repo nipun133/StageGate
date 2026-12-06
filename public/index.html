@@ -1441,7 +1441,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796551788493"></script>
+  <script src="topics-data.js?v=1796551911983"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4946,7 +4946,7 @@
       renderPlsqlMcqsContent(scrollToTop);
     }
 
-    const MOCK_EXAM_STORAGE_KEY = 'stage_gate_mock_exam_state';
+    const MOCK_EXAM_STORAGE_KEY = 'stage_gate_mock_exam_state_v2';
     const MOCK_SEEN_STORAGE_KEY = 'stage_gate_mock_seen_keys';
     window.mockTimerInterval = null;
 
@@ -5001,6 +5001,14 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.items) && parsed.items.length === 30) return parsed;
+        }
+        const legacyRaw = localStorage.getItem('stage_gate_mock_exam_state');
+        if (legacyRaw) {
+          localStorage.removeItem('stage_gate_mock_exam_state');
+          const legacyParsed = JSON.parse(legacyRaw);
+          if (legacyParsed && Array.isArray(legacyParsed.items)) {
+            return createFreshMockExamState(legacyParsed.items);
+          }
         }
       } catch (e) {}
       return createFreshMockExamState();
