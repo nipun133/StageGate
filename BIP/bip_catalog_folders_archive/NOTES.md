@@ -39,3 +39,12 @@
 - **The Broken-Link Migration Trap (CRITICAL MCQ)**:
   - A Report (`.xdo`) only stores a **path reference** to its Data Model (`.xdm`), NOT the Data Model itself!
   - If you **Archive** and **Unarchive** *only* the Report (`.xdoz`) into another environment without migrating its Data Model to the exact expected folder path, running the report fails with **`Data model not found`** (you must migrate **both**, or archive the shared folder holding both!).
+
+## 4. Oracle BI / BIP Application Roles
+- **Hierarchy**: **`BI Consumer`** → **`BI Author`** → **`BI Administrator`** *(each higher role inherits everything below it)*.
+  | Role | What It Can Do |
+  | :--- | :--- |
+  | **BI Consumer** | **Run, view, and schedule** existing reports only *(cannot create or edit)* |
+  | **BI Author** | Inherits Consumer + **create/edit reports & layout templates** *(cannot edit Data Models or admin settings)* |
+  | **BI Publisher Data Model Developer** | **Create/edit Data Models** (SQL queries, XML datasets, parameters, bursting) |
+  | **BI Administrator** | **Superuser** — inherits all roles + manages **catalog permissions/ACLs, data sources, delivery channels, & server config** |
