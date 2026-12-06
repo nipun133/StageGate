@@ -31,7 +31,13 @@
   2. **Procure to Pay (P2P)**: Payables, Payments (+ Project Management)
   3. **Projects to Close**: Project Costing, Project Billing
   4. **Record to Report (R2R)**: Fixed Assets, General Ledger, Accounting Hub, Sub Ledger Accounting (SLA)
-- **Financials Data Flow**: `Subledgers (AP, AR, PO, FA)` -> `SLA` -> **`ESS: Create Accounting`** -> `GL Interface` -> **`ESS: JI`** -> `GL Journals` -> **`ESS: Posting`** -> `GL_BALANCES` & `Essbase` -> **Info Delivery** (`Smartview (Excel)`, `GAM Dashboard`, `Inquiry & Reporting`, `FR`).
+- **Financials Data Flow**:
+  | Step | Source | ESS Job / Process | Destination |
+  | :--- | :--- | :--- | :--- |
+  | **1** | Subledgers (`AP, AR, PO, FA`) → `SLA` | **Create Accounting** | `GL Interface` |
+  | **2** | `GL Interface` | **Journal Import (JI)** | `GL Journals` |
+  | **3** | `GL Journals` | **Posting** | `GL_BALANCES` & `Essbase` |
+  | **4** | `GL_BALANCES` & `Essbase` | **Info Delivery** | `SmartView (Excel)`, `GAM Dashboard`, `Inquiry & Reporting`, `FR` |
 
 ## 4. Implementation Approaches, Life Cycle & Challenges
 - **ERP Life Cycle**: `Initial Planning` -> `Planning` -> `Requirements` -> `Analysis & Design` -> `Implementation` -> `Test` -> `Deployment` -> `Evaluation`.
