@@ -1441,7 +1441,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796549919470"></script>
+  <script src="topics-data.js?v=1796551788493"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4947,27 +4947,48 @@
     }
 
     const MOCK_EXAM_STORAGE_KEY = 'stage_gate_mock_exam_state';
+    const MOCK_SEEN_STORAGE_KEY = 'stage_gate_mock_seen_keys';
     window.mockTimerInterval = null;
 
-    function pickRandomSubset(arr, n) {
+    function shuffleCopy(arr) {
       const copy = [...(arr || [])];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      return copy.slice(0, Math.min(n, copy.length));
+      return copy;
     }
 
-    function createFreshMockExamState() {
-      const bipPick = pickRandomSubset(window.STAGE_GATE_BIP_MCQS, 15).map(q => ({ ...q, track: 'BIP' }));
-      const erpPick = pickRandomSubset(window.STAGE_GATE_ERP_MCQS, 1).map(q => ({ ...q, track: 'ERP' }));
-      const sqlPick = pickRandomSubset(window.STAGE_GATE_SQL_MCQS, 7).map(q => ({ ...q, track: 'SQL' }));
-      const plsqlPick = pickRandomSubset(window.STAGE_GATE_PLSQL_MCQS, 7).map(q => ({ ...q, track: 'PLSQL' }));
-      const combined = [...bipPick, ...erpPick, ...sqlPick, ...plsqlPick];
-      for (let i = combined.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [combined[i], combined[j]] = [combined[j], combined[i]];
+    function pickUnseenSubset(arr, n, trackKey, seenMap, prevItems) {
+      const pool = arr || [];
+      const seenSet = new Set(seenMap[trackKey] || []);
+      const prevSet = new Set((prevItems || []).filter(x => x.track === trackKey).map(x => x.id));
+      let unseen = shuffleCopy(pool.filter(q => !seenSet.has(q.id) && !prevSet.has(q.id)));
+      let chosen = unseen.slice(0, n);
+      if (chosen.length < n) {
+        const chosenIds = new Set(chosen.map(q => q.id));
+        const resetPool = shuffleCopy(pool.filter(q => !chosenIds.has(q.id) && !prevSet.has(q.id)));
+        chosen = chosen.concat(resetPool.slice(0, n - chosen.length));
+        seenMap[trackKey] = chosen.map(q => q.id);
+      } else {
+        seenMap[trackKey] = Array.from(new Set([...(seenMap[trackKey] || []), ...chosen.map(q => q.id)]));
       }
+      return chosen.map(q => ({ ...q, track: trackKey }));
+    }
+
+    function createFreshMockExamState(prevItems = []) {
+      let seenMap = {};
+      try { seenMap = JSON.parse(localStorage.getItem(MOCK_SEEN_STORAGE_KEY) || '{}') || {}; } catch (e) { seenMap = {}; }
+      (prevItems || []).forEach(q => {
+        if (!q || !q.track) return;
+        seenMap[q.track] = Array.from(new Set([...(seenMap[q.track] || []), q.id]));
+      });
+      const bipPick = pickUnseenSubset(window.STAGE_GATE_BIP_MCQS, 15, 'BIP', seenMap, prevItems);
+      const erpPick = pickUnseenSubset(window.STAGE_GATE_ERP_MCQS, 1, 'ERP', seenMap, prevItems);
+      const sqlPick = pickUnseenSubset(window.STAGE_GATE_SQL_MCQS, 7, 'SQL', seenMap, prevItems);
+      const plsqlPick = pickUnseenSubset(window.STAGE_GATE_PLSQL_MCQS, 7, 'PLSQL', seenMap, prevItems);
+      try { localStorage.setItem(MOCK_SEEN_STORAGE_KEY, JSON.stringify(seenMap)); } catch (e) {}
+      const combined = shuffleCopy([...bipPick, ...erpPick, ...sqlPick, ...plsqlPick]);
       const items = combined.map((q, idx) => ({ ...q, slot: idx + 1 }));
       const state = { items, answers: {}, submitted: false, startedAt: Date.now(), elapsedSec: 0 };
       try { localStorage.setItem(MOCK_EXAM_STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -4994,7 +5015,7 @@
       if (!cur.submitted && Object.keys(cur.answers || {}).length > 0) {
         if (!confirm('Generate a brand new 30-MCQ mock test? Your current answers will be cleared.')) return;
       }
-      createFreshMockExamState();
+      createFreshMockExamState(cur.items || []);
       renderMockExamContent(true);
     };
 
