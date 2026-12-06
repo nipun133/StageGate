@@ -182,7 +182,7 @@
 
     .markdown-body table {
       width: 100%;
-      min-width: 480px;
+      min-width: 600px;
       border-collapse: collapse;
       font-size: 0.85rem;
     }
@@ -191,6 +191,14 @@
       border: 1px solid #27272a;
       padding: 0.65rem 0.85rem;
       text-align: left;
+      word-break: normal;
+      overflow-wrap: break-word;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      white-space: nowrap;
+      background: #18181b;
     }
 
     /* Hard Revision Card Table Tweaks */
@@ -1415,7 +1423,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796540250592"></script>
+  <script src="topics-data.js?v=1796540429907"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
