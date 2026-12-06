@@ -30,6 +30,9 @@
   - Click the gear/arrow on a key column (`DEPARTMENT_ID`) in the **Diagram** view and drag a **Create Link** to the matching column in the child Data Set—forming a nested parent-child XML structure!
 - **Group & Element Properties**:
   - You can rename the Group (`G_1` -> `G_DEPT`), add **Group Filters**, set **XML Tag Name** vs **Display Name**, and control **Value If Null** (e.g., display `'0'` or blank when a numeric XML element is `NULL`).
+- **Summary Column & Global-Level Functions (Diagram View)**:
+  - **Summary Column (Group-Level)**: Computes **`Sum`, `Average`, `Count`, `Minimum`, `Maximum`, `First`, or `Last`** on a child element *per group* (e.g., total salary inside `G_DEPT`) without needing `GROUP BY` in SQL—keeping all detail rows + subtotals in XML.
+  - **Global-Level Functions**: Computes a **grand total** across the entire Data Model.
 
 ## 4. Viewing Data & Mandatory "Save As Sample Data" Rule
 - **Testing via the `Data` Tab**:
