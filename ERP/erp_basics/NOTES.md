@@ -57,10 +57,12 @@
   - **SMEs / Key Users**: Domain experts; define business requirements and validate data.
   - **Change Management Team**: Handles stakeholder communication, eliminates fear/doubts, prepares users.
 - **Technical Consultant Deliverables Across Phases**:
-  - **Design**: Identify **RICEW** (**R**eports, **I**nterfaces, **C**onversions, **E**xtensions, **W**orkflows), **RICEW Tracker**, Technical POCs, update **RTM (Requirement Traceability Matrix)**.
-  - **Configure / Build**: Technical Specs from **FSD**, Dev build, **Unit Testing & FUT**, Migration checklist, migrate custom objects to **TEST**.
-  - **Test**: Bug fixes for **SIT / UAT** defects.
-  - **Deploy**: Migrate to **Production**, **Cutover Plan / Execution**, **Hypercare (post go-live support)**.
+  | Phase | Mental Hook | Deliverables & Full Forms |
+  | :--- | :--- | :--- |
+  | **Design** | Plan what to build | Identify **RICEW** (**R**eports, **I**nterfaces, **C**onversions, **E**xtensions, **W**orkflows), **RICEW Tracker**, Technical **POCs** *(Proof of Concepts)*, update **RTM** *(Requirement Traceability Matrix)* |
+  | **Configure / Build** | Code & move to TEST | Technical Specs from **FSD** *(Functional Specification Document)*, Dev build, **Unit Testing & FUT** *(Functional Unit Testing)*, Migration checklist, migrate custom objects to **TEST** |
+  | **Test** | Fix bugs | Bug fixes for **SIT** *(System Integration Testing)* / **UAT** *(User Acceptance Testing)* defects |
+  | **Deploy** | Go live & support | Migrate to **Production**, **Cutover Plan / Execution**, **Hypercare** *(post go-live support)* |
 
 ## 6. ERP Vendors (SAP, Oracle, Microsoft, Workday)
 - **SAP**: Founded in **1972** by **5 former IBM engineers**; **#1 Tier-I** ERP market leader (>30,000 relational tables; criticized for complexity for small/medium firms); offerings include **RISE with SAP** & **Business Technology Platform (BTP)**.
