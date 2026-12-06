@@ -24,7 +24,7 @@
 - **Key Module Groupings (MCQ Traps)**:
   - **SCM (Supply Chain Management)**: Product Mgmt, Order Mgmt, **Inventory**, Manufacturing, Maintenance.
   - **GRC (Governance, Risk & Compliance)**: **Financial Compliance**, Issue & Risk Manager, Access/Transaction/Configuration Controls.
-  - **EPM**: Reconciliation, Planning & Budgeting, Profitability Analysis.
+  - **EPM (Enterprise Performance Management)**: Reconciliation, Planning & Budgeting, Profitability Analysis.
   - **HCM**: Global HR, Workforce Lifecycle, Recruitment, Payroll, Talent Mgmt, Compensation, Benefits.
 - **Oracle Cloud Financials — 4 Process Areas**:
   1. **Order to Cash (O2C)**: Receivables, Cash Management
