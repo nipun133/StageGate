@@ -2026,6 +2026,38 @@ window.STAGE_GATE_DATA = [
     "examples": {}
   },
   {
+    "id": "otbi_architecture_navigation",
+    "title": "1. OTBI Architecture & Navigation",
+    "folder": "otbi_architecture_navigation",
+    "track": "OTBI",
+    "content": "# OTBI Architecture, Subject Areas & Navigation - Notes\n\n## 1. OTBI Overview & Key Features\n- **What Is OTBI?**: **Oracle Transactional Business Intelligence** — real-time, self-service operational reporting built directly into Oracle Fusion Cloud Applications (ERP/Financials, HCM, SCM, CX), powered by Oracle BI Enterprise Edition (OBIEE) / Analytics.\n- **4 Core Features**:\n  1. **Self-service ad-hoc analysis**: Drag-and-drop columns with **zero SQL required**.\n  2. **Access real-time data**: Queries **live Fusion transactional data** immediately (no ETL batch lag or external warehouse required).\n  3. **Value-added & cross-functional content**: Ships with pre-built subject areas, pre-seeded analyses/dashboards, and **cross-subject area** reporting across modules.\n  4. **Customizable**: Easily add formulas, filters, prompts, custom visualizations, and save custom copies safely in `/Shared Folders/Custom/`.\n- **OTBI vs. BI Publisher (BIP) vs. FRS (Exam Distinction)**:\n  | Tool | Data Engine | Best For |\n  | :--- | :--- | :--- |\n  | **OTBI** | Pre-built **Subject Areas** (ADF View Objects -> Logical SQL) | **Real-time ad-hoc operational analysis**, interactive dashboards, KPIs, drill-downs |\n  | **BI Publisher (BIP)** | Raw **SQL Queries** (`Data Models`) | **Pixel-perfect formatted documents** (invoices, checks, POs), EFT eText, high-volume bursting |\n  | **FRS / Smart View** | **GL Essbase Balances Cubes** | **Multi-dimensional financial statements** (Balance Sheet, P&L) & Excel ad-hoc cube slicing |\n\n## 2. OTBI Architecture & Security Layer\n- **4-Layer Request Flow**:\n  1. **Presentation Services (Web UI / Catalog)**: Browser interface (`/analytics`), renders Analyses, Prompts, Dashboards, Views, and holds the Web Catalog.\n  2. **Oracle BI Server (RPD Semantic Layer)**: Translates drag-and-drop Subject Area selections into **Logical SQL**, applies semantic joins/aggregations/hierarchies, then generates optimized physical queries.\n  3. **ADF Business Components / View Objects (VO Layer)**: Fusion's pre-built security-aware data access layer (`PVOs`).\n  4. **Fusion Transactional Database**: Live Oracle DB tables queried in real time.\n- **Native Fusion Security (RBAC)**:\n  - OTBI automatically enforces **Functional Security** (which Subject Areas you can see) and **Data Security** (row-level security via Fusion Roles & Data Access Sets — e.g., managers see only their BU/employees).\n  - **Catalog Security**: Object/folder access is controlled via **Permissions** (`Read`, `Write`, `Delete`, `Run`, `Full Control`).\n\n## 3. Subject Areas, Dimensions, Facts & Cross-Subject Area Joins\n- **Subject Area**: A pre-packaged, business-process-aligned logical star schema (e.g., *Payables Invoices - Transactions Real Time*, *Workforce Management - Worker Assignment Real Time*).\n- **Inside a Subject Area (3 Column Types)**:\n  1. **Attribute Columns** *(Descriptive text/dates/IDs, e.g. `Supplier Name`, `Department` — Blue/Folder items inside **Dimension** folders)*.\n  2. **Hierarchical Columns** *(Tree members with expand/collapse drill levels, e.g. `Time`, `Organization Tree`, `Account Hierarchy`)*.\n  3. **Measure / Fact Columns** *(Aggregatable numeric metrics, e.g. `Invoice Amount`, `Headcount` — Yellow/Ruler icon inside **Fact** folders)*.\n- **Cross-Subject Area Queries (Multiple Subject Areas in One Analysis)**:\n  - Add related Subject Areas in Criteria via **`Add/Remove Subject Areas`** (overlapping **Common / Conformed Dimensions** like `Time`, `Business Unit`, or `Worker` let you combine metrics from two modules).\n  - **The Unrelated-Dimension Null/Error Trap (`ENABLE_DIMENSIONALITY`)**: Combining facts with non-conformed dimensions can drop rows or error; fix it on the **Advanced** tab by checking **\"Show Total value for all measures on unrelated dimensions\"** (adds `SET VARIABLE ENABLE_DIMENSIONALITY = 1;` to Logical SQL).\n  - **Metric Rule**: At least **one Measure/Fact column** from each included Subject Area is required so BI Server binds the fact tables properly!\n\n## 4. Analysis Lifecycle, Catalog Window & Editor Tabs\n- **Catalog Window**: Found via **Tools -> Reports and Analytics -> Browse Catalog** (`/analytics`).\n  - **My Folders**: Private personal workspace.\n  - **Shared Folders**: Team/org workspace (`/Shared Folders/Custom/` for custom content; **never edit seeded Oracle folders directly**).\n  - **Archive / Unarchive**: Exports/imports portable `.catalog` archive files between pods (`DEV -> TEST -> PROD`).\n- **4 Tabs Inside the Analysis Editor**:\n  | Tab | What You Do Here |\n  | :--- | :--- |\n  | **Criteria** | Pick **Subject Area(s)**, add/reorder columns, set **Column Properties**, **Edit Formula**, sorting, and **Filters** (pre-aggregation) |\n  | **Results** | Preview output in **Compound Layout**, add/remove **Views** (Tables, Pivots, Charts), configure **Selection Steps**, and link **Master-Detail** views |\n  | **Prompts** | Build **Inline / Analysis Prompts** (Column, Variable, or Image Prompts) scoped specifically to that Analysis |\n  | **Advanced** | Inspect/edit **Logical SQL** & **XML**, inject **Prefix** variables (`SET VARIABLE ENABLE_DIMENSIONALITY=1;`), and **Bypass Oracle BI Presentation Services Cache** |\n- **BI Composer vs. Analysis Editor (Answers)**: **BI Composer** is a simplified step-by-step guided wizard for quick tables/graphs; the full **Analysis Editor** is required for complex formulas, Selection Steps, Master-Detail, Variables, and Advanced Logical SQL.\n",
+    "examples": {}
+  },
+  {
+    "id": "otbi_analysis_logic",
+    "title": "2. Analysis Logic, Filters & Interactivity",
+    "folder": "otbi_analysis_logic",
+    "track": "OTBI",
+    "content": "# OTBI Analysis Logic, Filtering, Variables & Interactivity - Notes\n\n## 1. Columns, Aggregation, Formulas & Column Properties\n- **Columns in Analysis (Criteria Tab)**:\n  - Drag columns from Subject Areas into **Selected Columns**. Duplicate columns can be added twice (e.g., once as raw `Salary` and once as `% of Total`).\n- **Sorting Values in Views**:\n  - Click column gear -> **Sort**: `Sort Ascending`, `Sort Descending`, `Add Ascending Sort` / `Add Descending Sort` (multi-column tie-breaker sorting!), or `Clear All Sorts`.\n  - Sorting in **Criteria** sets the default query sort; **View-level sorting** (in Table/Pivot/Graph) overrides Criteria sort only for that specific view.\n- **Edit Formula (`fx`) & Bins**:\n  - **Edit Formula**: Modify column heading/expression using SQL-style functions (`CASE WHEN`, `RANK()`, `SUM(...) BY ...`, `TIMESTAMPDIFF`, `RSUM` running sum, `RCOUNT`).\n  - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!\n  - **Aggregation Rule (Default vs Explicit)**: Measures use a default rule (`Sum`, `Count`, etc.) or custom rule (`Avg`, `Count Distinct`, `Report-Based Total` — forces server re-calculation for non-additive ratios!).\n- **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:\n  1. **Style**: Font, alignment, background/cell padding, text wrapping.\n  2. **Column Format**: Hide column (`Hide` checkbox — keeps column in query for filtering/sorting/master-detail without displaying it!), **Suppress** vs **Repeat** duplicate values across rows, custom Heading/Folder text.\n  3. **Data Format**: Treat text as HTML/plain, override numeric decimals, currency symbols, percentage, or custom Date masks.\n  4. **Conditional Format**: Highlight cells/rows dynamically (red/green font or background) when a condition is true (`Revenue < 10000`).\n  5. **Interaction**: Set default click behavior separately for **Column Heading** (`Default` / `None`) and **Value** (`Default (Drill)` / `Action Links` / `Send Master-Detail Events` / `None`).\n  6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).\n\n## 2. Calculated Item vs. Calculated Measure vs. New Group\n- **Exact Comparison (Exam Classic)**:\n  | Feature | Applies To | Purpose & Where Created | Key Rule / Trap |\n  | :--- | :--- | :--- | :--- |\n  | **New Group** | **Dimension Members** *(Attribute / Hierarchical rows)* | Bundles multiple existing dimension members into one custom label (`East + West -> 'Americas'`) in **Selection Steps / New Group** | Relies on underlying measure aggregation (avoids double-counting); reusable across analyses when saved to Catalog |\n  | **Calculated Item** | **Dimension Members** *(Attribute / Hierarchical rows)* | Computes math (`Sum`, `Avg`, custom expression like `$1 - $2`) **between specific members** of the same column in **Selection Steps / Calculated Item** | Computed **after aggregation**; **cannot be drilled down** into; `$1` / `$2` syntax references selected members |\n  | **Calculated Measure** | **Numeric Facts / Measures** *(Columns)* | Builds a new metric column from numeric facts (`\"Gross Amt\" - \"Discount Amt\"`) via **Edit Formula (`fx`)** or **New Calculated Measure** in Pivot/View | Evaluates across fact metrics, supports percentages/ratios |\n\n## 3. Filters vs. Selection Steps (Execution Order Trap!)\n- **Filters (Criteria Tab — SQL `WHERE` / Pre-Aggregation)**:\n  - Runs **before** aggregation (`SUM`, `AVG`, `COUNT`) and **before** any View renders, reducing the data fetched from the server.\n  - Works on both **attribute** columns and **measure** columns (`Sales > 10000`).\n  - **Filter Types**: Value (`is equal to / is in`, `is between`, `is like`, `is null`), **SQL Expression**, **Presentation/Session Variable**, **Saved Filter** (reusable catalog filter), and **Based on Results of Another Analysis**.\n  - **Protect Filter**: Check **Protect Filter** so Dashboard Prompts will NOT overwrite that mandatory filter (`AND`-ed instead).\n- **Selection Steps (Results Tab — Post-Aggregation Member Selection)**:\n  - Applies **after** initial query aggregation, step-by-step from top to bottom on **Attribute** and **Hierarchical** columns only (**cannot** be built on pure Measure columns directly!).\n  - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like Children/Descendants), **Groups & Calculated Items**, and **Override with Prompt**.\n- **CRITICAL Exam Difference**:\n  - Filtering `Department = 'Sales'` via a **Filter** drops all other departments *before* `Report Totals` / `% of Total` are calculated.\n  - Restricting via **Selection Steps** (`Keep Only 'Sales'`) keeps only `'Sales'` visible in that view while preserving underlying query context/calculated items & hierarchy navigation!\n  - **Important**: Selection Steps apply **only to the view/compound layout** where active (and can differ per Table/Pivot if not shared), whereas Criteria Filters filter the entire Analysis dataset.\n\n## 4. Oracle BI Variable Types & Syntax (High-Yield MCQ!)\n| Variable Type | Scope & Lifespan | Where Created | Syntax in Formulas / Filters | Syntax in Text / Titles / HTML |\n  | :--- | :--- | :--- | :--- | :--- |\n  | **Repository** *(Static / Dynamic)* | Global across **all users** on BI Server | Admin Tool (RPD) | `VALUEOF(\"VAR_NAME\")` | `@{biServer.variables['VAR_NAME']}` |\n  | **Session** *(System / Non-System)* | Per **user login session** (`USER`, `DISPLAYNAME`, roles) | RPD Init Blocks | `VALUEOF(NQ_SESSION.\"VAR\")` *(or `VALUEOF(NQ_SESSION.USER)`)* | `@{biServer.variables['NQ_SESSION.VAR']}` |\n  | **Presentation** | Dynamic value picked by user in a **Prompt** on page/dashboard | **Dashboard / Analysis Prompt** (*Set a Variable -> Presentation Variable*) | `@{pv_name}{default}` *(quotes `'@{pv}{X}'` for strings)* | `@{pv_name}{default}` |\n  | **Request** | Temporarily **overrides a Session Variable** for **1 request** | **Dashboard Prompt** (*Set a Variable -> Request Variable*) | Passed into `NQ_SESSION` during that query | Matches target Session Variable name |\n- **Presentation Variable Default Value Rule**: Always include a fallback `{default}` inside curly braces (`@{p_year}{2026}`) so the analysis doesn't break on initial load before the user clicks Apply!\n\n## 5. Prompts, Action Links & Master-Detail Linking\n- **Prompts Comparison**:\n  - **Inline / Analysis Prompt** (*Prompts* tab inside an Analysis): Applies **only** to that single Analysis when run standalone (overridden if placed on a Dashboard that already supplies a Dashboard Prompt!).\n  - **Dashboard Prompt** (Saved Catalog object `.prompt`): Shared across **all analyses** on the **Dashboard** or specific **Page** (*Scope = Dashboard vs Page*).\n  - **Prompt Types**:\n    1. **Column Prompt**: Filters a real column; supports **`is prompted`** filters inside analyses!\n    2. **Variable Prompt**: Sets a **Presentation** or **Request** variable directly without binding a column filter.\n    3. **Image Prompt**: Clickable HTML image map regions (`<AREA>`) filtering choices visually.\n    4. **Currency Prompt**: Lets users switch display currency when configured.\n  - **Cascading Prompts (`Limit values by`)**: Check **`Limit values by -> All Prompts`** (or specific parent prompt) so selecting `Country = India` narrows the `City` dropdown automatically!\n  - **`is prompted` Rule**: An analysis only responds to a Column Prompt if that column has a Filter set to **`is prompted`** (or isn't blocked by `Protect Filter`).\n- **Action Links & Action Link Menus**:\n  - **Action Types**:\n    1. **Navigate to BI Content** (drill to another OTBI Analysis or Dashboard Page, **passing prompted filter context**!).\n    2. **Navigate to a Web Page** (open external URL / Fusion Deep Link with dynamic parameters).\n    3. **Invoke a Web Service** / Java Method / Browser Script (rare in Fusion SaaS).\n  - **Action Link Menu**: Groups multiple related Action Links into a clean pop-up dropdown menu when clicking a value or dashboard link.\n  - **Conditional Action Links**: Show/enable an Action Link **only** when a condition is met (e.g., enable \"View Overdue Details\" only if `Days > 30`).\n- **Master-Detail View Linking in Compound Layout**:\n  - Connects a **Master View** (Table, Pivot, Graph, Gauge, Funnel, Map) to one or more **Detail Views** (Table, Pivot, Graph) on the **same Analysis / Dashboard page** — clicking a data point/row in the Master dynamically filters/re-slices the Detail view with **no full page reload**.\n  - **2-Step Exact Configuration (MCQ)**:\n    1. **Master Column (Criteria -> Column Properties -> Interaction)**: Set Primary Interaction = **`Send Master-Detail Events`** and enter a **`Specify channel`** string (e.g., `ch_dept` — **case-sensitive**!).\n    2. **Detail View (Edit View -> View Properties)**: Check **`Listen to Master-Detail Events`** and enter the **exact same channel name** (`ch_dept`)! *(Common Trap: Detail view does NOT respond if channel spelling/case differs, or if the master column is not placed in an edge/prompt/section of the Master view!)*\n",
+    "examples": {}
+  },
+  {
+    "id": "otbi_visualizations",
+    "title": "3. OTBI Views & Visualizations",
+    "folder": "otbi_visualizations",
+    "track": "OTBI",
+    "content": "# OTBI Views & Visualizations - Notes\n\n## 1. Compound Layout & Helper Views\n- **Compound Layout**: The canvas in the **Results** tab combining multiple Views (e.g., Title + Filters + Table + Graph) rendered together for a single Analysis.\n  - **Multiple Compound Layouts**: You can create multiple named Compound Layouts inside one Analysis (e.g., `Summary View` and `Detail View`), then pick which layout displays on a Dashboard!\n- **Essential Non-Chart Views**:\n  - **Title View**: Displays report title, logo, subtitle, timestamp, and Help URL.\n  - **Filters View**: Automatically renders active Criteria filter conditions so readers know what data scope is shown.\n  - **Narrative View**: Displays dynamic prose sentences embedding column values using `@1`, `@2` positional placeholders (e.g., `Top earner is @1 with salary @2`).\n  - **Performance Tile**: Large single-KPI card spotlighting one headline figure (e.g., `$4.2M Total Revenue`).\n  - **View Selector**: Dropdown allowing users to dynamically switch between views (e.g., swap between `Pivot Table` and `Bar Graph`) inside one container.\n  - **Column Selector**: Dropdown allowing users to dynamically swap which dimension/attribute column slices the view (e.g., switch rows between `Department`, `Location`, and `Manager`).\n  - **Static Text / Ticker**: Static formatted text/HTML or horizontally scrolling headline ticker.\n\n## 2. Table vs. Pivot Table (Layout Zones & Capabilities)\n- **Table View**: Displays flat, detail/transactional records in standard rows and columns.\n  - Supports **Table Prompts** (drop-down page slicer above the table), **Sections** (splits into separate mini-tables per member), **Total / Subtotal** rows, and column reordering.\n- **Pivot Table View**: Cross-tabulation matrix summarizing numeric measures across both **Row** and **Column** dimensions.\n  - **6 Drop Targets in Pivot Table Layout**:\n    1. **Pivot Table Prompts**: Interactive dropdown filter above the matrix.\n    2. **Sections**: Repeats separate pivot tables per member (with optional *Show as Slider*!).\n    3. **Columns**: Dimension headers running horizontally across the top.\n    4. **Rows**: Dimension headers running vertically down the left side.\n    5. **Measures**: Numeric metrics in the body cells *(includes `Measure Labels` element allowing multiple metrics across columns or rows)*.\n    6. **Excluded**: Columns kept in the query (e.g. for sorting/filtering) without displaying inside that Pivot Table.\n  - **Pivot Table Exam Classics**: Supports **Show Data As -> Percent of Row / Column / Parent**, **New Calculated Item**, and **Display Results -> Only** vs running totals.\n\n## 3. Comparison & Trend Graphs (Bar, Line, Area)\n- **Bar Graph**: Compares discrete categorical values or quantities across groups.\n  - Variants: **Vertical** (column bars) vs **Horizontal** (long category labels), **Clustered/Grouped** (side-by-side comparison), **Stacked** (total + sub-parts), **100% Stacked** (relative percentage share across categories).\n- **Line Graph**: Visualizes **continuous trends over time** (e.g., monthly revenue across 12 months, multi-year headcount trends).\n  - *Line-Bar Combo*: Pairs bars and lines on dual Y-axes (e.g., Revenue as Bars + Margin % as Line).\n- **Area Graph**: Same time-series continuity as Line Graph, **filled below the line** to emphasize **cumulative volume/magnitude** over time.\n  - **Stacked Area**: Shows how multiple parts contribute to a changing total over time (watch out: overlapping unstacked areas can hide behind each other).\n\n## 4. Proportion & Multi-Dimensional Charts (Pie, Treemap, Trellis)\n- **Pie Chart**: Displays **proportional % breakdown of one whole** (100% composition) at a single point in time.\n  - Best for **few categories** (ideally <= 5–7 slices); poor for negative values, time trends, or many tiny slices.\n- **Tree Map** *(Treemap)*: Displays **hierarchical data as nested proportional rectangles** in a single compact space.\n  - Encodes **two measures simultaneously**: rectangle **Size** = primary metric (e.g., Revenue), rectangle **Color** = secondary metric (e.g., Profit % or Growth).\n  - Ideal when you have **many leaf items across hierarchy levels** (where a Pie Chart would become unreadable).\n- **Trellis Chart / Trellis Map** *(Small Multiples)*: Displays a **grid matrix of many small, repeating sub-charts** across Rows and Columns—all sharing synchronized axes for instant side-by-side comparison (avoiding \"spaghetti\" cluttered charts).\n  - **Two Trellis Modes (Exam Classic)**:\n    - **Simple Trellis**: Every cell in the grid shows the exact same chart type (e.g., 12 mini Line Charts, one per Product x Region).\n    - **Advanced Trellis**: Embeds different micro-visualizations (e.g., sparklines, micro-bars, numbers) per metric column inside a pivot-style grid!\n\n## 5. Correlation & Pipeline Charts (Scatter & Funnel)\n- **Scatter Chart** *(Bubble / Scatter Plot)*: Plots **two (or three) numeric measures** along X and Y axes to uncover **correlations, clusters, and outliers** (e.g., Marketing Spend vs Revenue; adding a 3rd measure controls **Bubble Size**, and color/shape encodes Dimension category).\n- **Funnel Chart**: Visualizes **sequential, multi-stage process progression and drop-off / conversion** (e.g., Sales Opportunity Stages: `Lead -> Qualified -> Proposal -> Closed Won`, or Recruitment pipeline).\n  - **Key Funnel Properties**: Compares **Actual** value vs **Target** value across stages using **Stage Width** and **Stage Color** thresholds.\n\n## 6. Chart Selection Cheat Sheet (Fast MCQ Mapping)\n| Exam Question Scenario | Best Visualization |\n| :--- | :--- |\n| Flat row-by-row listing of transactions | **Table** |\n| Cross-tab summary across both Row & Column headers + % of Row/Col | **Pivot Table** |\n| Compare totals across discrete categories / stacked totals | **Bar Graph** |\n| Track metric trend continuously over dates/months | **Line Graph** |\n| Show trend AND cumulative volume/contribution over time | **Area Graph** |\n| Show simple part-of-whole shares across <= 6 slices | **Pie Chart** |\n| Compare many hierarchical items using BOTH Size & Color | **Tree Map** |\n| Compare clean small-multiple mini-charts per dimension pair | **Trellis Chart (Simple / Advanced)** |\n| Find correlation/outliers between 2–3 numeric measures | **Scatter Chart** |\n| Track sequential stage conversion / pipeline drop-off | **Funnel Chart** |\n",
+    "examples": {}
+  },
+  {
+    "id": "otbi_dashboards_sharing",
+    "title": "4. Dashboards, Custom Layouts & Sharing",
+    "folder": "otbi_dashboards_sharing",
+    "track": "OTBI",
+    "content": "# OTBI Dashboards, Custom Layouts & Sharing - Notes\n\n## 1. Dashboard Architecture, Pages & Subpages\n- **What Is a Dashboard?**: A multi-page container combining **Analyses**, **Dashboard Prompts**, **Action Links**, **Text/HTML**, **Images**, and **BI Publisher Reports** into one unified operational workspace.\n- **Two Dashboard Locations**:\n  - **My Dashboard**: Personal default workspace private to the logged-in user.\n  - **Shared Dashboards**: Organization-wide dashboards saved under `/Shared Folders/Custom/.../Dashboards` (or seeded module folders) governed by role Permissions.\n- **Pages & Subpages**:\n  - **Pages**: Top-level navigation tabs across the top of a Dashboard (e.g., `Executive Overview`, `Invoices Detail`, `Supplier Aging`).\n  - **Subpages**: Secondary nested sub-tabs organized cleanly underneath a parent Page tab when a section has multiple sub-views.\n  - **Page Properties**: Lets you rename/reorder pages, **Hide Page** from casual navigation (reachable via Action Link drill!), or configure **Dashboard Prompts Scope** (`Dashboard` across all pages vs `Page` only).\n\n## 2. Dashboard Builder: Columns, Sections & Conditions\n- **Dashboard Builder Grid Model**:\n  - **Columns**: Vertical containers placed **side-by-side** across a page (width adjustable via pixel or `%`, break options).\n  - **Sections**: Horizontal blocks stacked **vertically inside a Column**, holding analyses, prompts, and objects.\n- **Key Section Properties (Exam Classics)**:\n  - **Collapsible**: Lets users expand/collapse a section dynamically on the dashboard.\n  - **Condition**: Attaches an Analysis/Condition so the **entire Section is hidden** unless the condition evaluates to True (e.g., hide \"Overdue Escalations\" section completely if overdue row count = 0!).\n  - **Horizontal Layout**: Aligns items inside one section side-by-side horizontally instead of stacked vertically.\n  - **Drill in Place vs New Window**: Controls whether drilling on an analysis replaces content inside that dashboard frame or opens separately.\n- **Dashboard Objects Palette (Left Pane)**: Includes **Column**, **Section**, **Alert Section**, **Action Link**, **Action Link Menu**, **Link or Image**, **Embedded Content** (`iframe`/URL), **Text**, and **Folder**.\n\n## 3. Action Links, Action Link Menus & Custom Layouts\n- **Dashboard Action Links & Action Link Menus**:\n  - **Action Link**: A clickable standalone navigation/execution link placed directly on a dashboard page (navigate to BI content, external URL/Fusion Deep Link, or run action).\n  - **Action Link Menu**: Bundles **multiple Action Links under one single menu button** to save space cleanly (e.g., `\"Quick Actions v\"` containing 4 sub-links).\n- **Creating Custom Print & Export Layouts**:\n  - Standard OTBI web layouts can be paired with **Custom Print Layouts** (via BI Publisher integration — click **Create Custom Print Layout** / upload custom `.rtf`/`.xpt` print templates inside the Analysis/Dashboard Print Options) when users need formatted headers/footers, custom page orientation, or pixel-perfect PDF/Excel output instead of raw screen dumps.\n  - **Report Links** (*Dashboard Page / Analysis Print & Export Options*): Configure which footer links appear (`Analyze`, `Edit`, `Refresh`, `Print`, `Export`, `Add to Briefing Book`, `Copy`).\n\n## 4. Saved Customizations, Briefing Books & Agents\n- **Saved Customizations** *(Page Options Gear -> Saved Customizations)*:\n  - Saves the **exact state of a dashboard page**—selected Prompt values, applied Filters, column sorts, and expand/collapse states.\n  - **Personal vs. Shared Customization**:\n    - **Save Current Customization**: Private to you (can mark **\"Make this my default for this page\"** so your preferred BU/Year auto-loads every time!).\n    - **Save Customization for Others**: Administrators can publish a shared default customization for specific Roles/Users.\n- **Briefing Books**:\n  - A portable **package/bundle of Dashboard Pages and individual Analyses** compiled for executive distribution or offline reading.\n  - **Adding Content**: Users click **`Add to Briefing Book`** (enabled under *Page Options / Report Links*) to add a page or view.\n  - **Content Type Modes (CRITICAL MCQ)**:\n    - **Snapshot**: Captures a **static point-in-time freeze** of the data as of when added (never changes when underlying DB updates).\n    - **Updatable**: Re-executes/refreshes with **live data** every time the Briefing Book is downloaded or delivered by an Agent!\n  - **Download / Export Formats**: Downloads as **PDF** *(with auto-generated Table of Contents & timestamps)* or **MHTML** *(Web Archive)*.\n- **Agents (BI Delivers)** & **Exporting**:\n  - **Agents**: Schedule Analyses, Dashboard Pages, or Briefing Books on a recurring timer or **conditional alert** (deliver only when an Analysis returns rows!) to email/dashboard Alerts.\n  - **Export Options**: `PDF`, `Excel (2007+)`, `PowerPoint`, `CSV` *(data only)*, `Tab delimited`, `MHTML`, `XML`.\n",
+    "examples": {}
+  },
+  {
     "id": "erp_basics",
     "title": "ERP Basics (5-Min Cheat Sheet)",
     "folder": "erp_basics",
@@ -8358,5 +8390,1417 @@ window.STAGE_GATE_ERP_MCQS = [
     ],
     "answer": 1,
     "explanation": "ERP organizes and stores transactional business data in a central database, while BI mines that ERP data to present reports and visuals."
+  }
+];
+window.STAGE_GATE_OTBI_MCQS = [
+  {
+    "id": 1,
+    "conceptId": "3.2",
+    "topic": "3. Views & Visualizations",
+    "question": "When displaying two metrics (`Revenue` and `Cost`) inside a Pivot Table, what does dragging the `Measure Labels` element between Rows and Columns control?",
+    "code": "",
+    "options": [
+      "Whether numeric values format with currency symbols or percentages",
+      "Whether Master-Detail events fire on headings or values",
+      "Whether Grand Totals display at the top or bottom of the matrix",
+      "Whether metric headers run horizontally across columns or vertically down rows"
+    ],
+    "answer": 3,
+    "explanation": "`Measure Labels` controls whether multiple measure headings appear as Columns side-by-side or Rows stacked vertically."
+  },
+  {
+    "id": 2,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which two steps are required to wire a **Master-Detail** link between a Master Bar Graph (`Department`) and a Detail Table inside a Compound Layout?",
+    "code": "",
+    "options": [
+      "Master sends Master-Detail Event on channel; Detail listens on exact channel",
+      "Add an Action Link Menu on Master Graph; set target to `Briefing Book`",
+      "Create Column Prompt on Department; set Detail Table filter to `is prompted`",
+      "Put both views in a View Selector; enable `Protect Filter` on Department"
+    ],
+    "answer": 0,
+    "explanation": "Master-Detail linking requires setting the Master column's Interaction to `Send Master-Detail Events` on a Channel name, and enabling `Listen to Master-Detail Events` on the Detail view with the exact case-sensitive channel."
+  },
+  {
+    "id": 3,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Navigation",
+    "question": "How do you migrate an OTBI Analysis and its Dashboard safely from DEV to TEST using the Catalog Window?",
+    "code": "",
+    "options": [
+      "Archive to a `.catalog` file and Unarchive in the target `/Shared Folders/Custom/` path",
+      "Archive to a `.xdoz` file and upload via Manage ESS Definitions",
+      "Copy the Logical SQL text and paste it into a Data Model `.xdm`",
+      "Export as an MHTML Briefing Book and import in BI Composer"
+    ],
+    "answer": 0,
+    "explanation": "OTBI Catalog folders and analyses are exported via Archive into portable `.catalog` files and imported cleanly via Unarchive."
+  },
+  {
+    "id": 4,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "For an Analysis on a Dashboard page to receive selected values from a Dashboard `Column Prompt` on `Department`, what filter operator MUST be configured on `Department` in the Analysis Criteria tab?",
+    "code": "",
+    "options": [
+      "is equal to / is in `@{Department}`",
+      "`Protect Filter`",
+      "`is not null`",
+      "`is prompted`"
+    ],
+    "answer": 3,
+    "explanation": "A Column Prompt automatically injects user choices into any Analysis filter whose column operator is set to `is prompted` (unless blocked by `Protect Filter`)."
+  },
+  {
+    "id": 5,
+    "conceptId": "4.1",
+    "topic": "4. Dashboards & Sharing",
+    "question": "When you place a Dashboard Prompt on Page 1 of a 4-page Dashboard and set its Scope to `Dashboard`, what happens?",
+    "code": "",
+    "options": [
+      "It promotes the prompt into a global Repository Variable",
+      "It filters only Page 1 analyses and skips Pages 2–4",
+      "It automatically hides Subpages linked under Page 1",
+      "Selected values apply across every Page of the Dashboard"
+    ],
+    "answer": 3,
+    "explanation": "Scope = `Dashboard` shares prompt selections across every page of that Dashboard, whereas Scope = `Page` limits it to the current page."
+  },
+  {
+    "id": 6,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "On a Hierarchical column inside Selection Steps, which action lets you dynamically add all child nodes below a selected parent department?",
+    "code": "",
+    "options": [
+      "Apply Bins Bucketing",
+      "Select Family / Children",
+      "Enable Protect Filter",
+      "Set Format to Repeat"
+    ],
+    "answer": 1,
+    "explanation": "Selection Steps on Hierarchical columns provide hierarchy-family actions such as Keep Only, Add, or Remove Children, Siblings, Ancestors, and Descendants."
+  },
+  {
+    "id": 7,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Navigation",
+    "question": "In Fusion OTBI, what distinguishes Functional Security from Data Security?",
+    "code": "",
+    "options": [
+      "Functional Security controls which Subject Areas appear; Data Security filters rows returned",
+      "Functional Security applies to BI Publisher only; Data Security applies to OTBI only",
+      "Functional Security filters table rows; Data Security controls Chart vs Pivot rendering",
+      "Functional Security encrypts Excel exports; Data Security controls My Folders visibility"
+    ],
+    "answer": 0,
+    "explanation": "Functional Security determines access to Subject Areas and features, whereas Data Security restricts row-level records (such as BU or department data)."
+  },
+  {
+    "id": 8,
+    "conceptId": "2.2",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "What is the key difference between a `New Group` and a `Calculated Item` in OTBI?",
+    "code": "",
+    "options": [
+      "Calculated Item allows full drill-down; New Group disables drill-down always",
+      "New Group runs in Criteria SQL WHERE; Calculated Item runs in BI Publisher RTF",
+      "New Group applies to numeric facts; Calculated Item applies to prompts only",
+      "New Group bundles dimension members; Calculated Item computes `$1 - $2` math"
+    ],
+    "answer": 3,
+    "explanation": "New Group combines existing dimension members into one custom bucket using normal aggregation (no double-counting), while Calculated Item computes member-to-member math (`$1 - $2`)."
+  },
+  {
+    "id": 9,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "Which OTBI view automatically prints the active Criteria Filter conditions applied to the analysis so consumers know the exact data scope?",
+    "code": "",
+    "options": [
+      "Column Selector",
+      "Filters View",
+      "Static Text View",
+      "Title View"
+    ],
+    "answer": 1,
+    "explanation": "Filters View dynamically renders all active Criteria filter rules for transparency."
+  },
+  {
+    "id": 10,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Under Column Properties -> Interaction, which two click targets can be assigned separate interaction behaviors?",
+    "code": "",
+    "options": [
+      "Column Heading and Value",
+      "Pivot Rows and Pivot Measures",
+      "Master Channel and Briefing Link",
+      "Filter Bar and Prompt Label"
+    ],
+    "answer": 0,
+    "explanation": "The Interaction tab lets you set Primary Interaction separately for Column Heading (`Default`/`None`) and Value (`Drill`/`Action Links`/`Send Master-Detail Events`/`None`)."
+  },
+  {
+    "id": 11,
+    "conceptId": "4.3",
+    "topic": "4. Dashboards & Sharing",
+    "question": "When should you drag an `Action Link Menu` onto a Dashboard page instead of separate standalone `Action Link` objects?",
+    "code": "",
+    "options": [
+      "When grouping several related navigation links under one clean dropdown button",
+      "When connecting two Pivot Tables via Master-Detail channel events",
+      "When creating a new Presentation Variable from user text input",
+      "When exporting a Dashboard page into MHTML format"
+    ],
+    "answer": 0,
+    "explanation": "Action Link Menu groups multiple related Action Links under a single compact menu trigger on the dashboard."
+  },
+  {
+    "id": 12,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "For a calculated ratio metric such as `Margin % = SUM(Profit) / SUM(Revenue)`, which Aggregation Rule prevents OTBI from incorrectly summing row percentages at the Grand Total?",
+    "code": "",
+    "options": [
+      "Default",
+      "Running Sum",
+      "Sum",
+      "Report-Based Total"
+    ],
+    "answer": 3,
+    "explanation": "Enabling 'Report-Based Total' tells Oracle BI Server to re-evaluate the ratio formula at the aggregate total level rather than summing individual row percentages."
+  },
+  {
+    "id": 13,
+    "conceptId": "3.4",
+    "topic": "3. Views & Visualizations",
+    "question": "In an OTBI `Tree Map`, what do a rectangle's **Size** and **Color** represent?",
+    "code": "",
+    "options": [
+      "Both always represent the same single metric",
+      "Size encodes one numeric measure; Color encodes a second numeric measure or category",
+      "Size represents alphabetical sort order; Color represents Security permissions",
+      "Size shows prompt selection count; Color shows cache status"
+    ],
+    "answer": 1,
+    "explanation": "Tree Maps pack two quantitative/categorical dimensions together using rectangle Size for the primary metric and Color for a secondary metric or group."
+  },
+  {
+    "id": 14,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "In an OTBI Analysis, what is the difference between a standard `Action Link` and an `Action Link Menu`?",
+    "code": "",
+    "options": [
+      "Action Link Menu bypasses RBAC security while Action Link enforces it",
+      "Action Link triggers one target action; Action Link Menu groups multiple links in one dropdown",
+      "Action Link supports URLs only; Action Link Menu supports BI Content navigation only",
+      "Action Link works only on Dashboards; Action Link Menu works only in Pivot Tables"
+    ],
+    "answer": 1,
+    "explanation": "An Action Link Menu bundles multiple Action Links into a clean pop-up dropdown menu for users."
+  },
+  {
+    "id": 15,
+    "conceptId": "4.2",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Which Section property lets multiple items placed inside the *same* Section sit next to each other across the width rather than stacked top-to-bottom?",
+    "code": "",
+    "options": [
+      "Protect Filter",
+      "Drill in Place",
+      "Collapsible",
+      "Horizontal Layout"
+    ],
+    "answer": 3,
+    "explanation": "Horizontal Layout aligns objects inside one Section side-by-side instead of vertically."
+  },
+  {
+    "id": 16,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which OTBI Variable type is created dynamically by a Dashboard or Analysis Prompt and holds the user's selected value for display in titles, formulas, or filters?",
+    "code": "",
+    "options": [
+      "Session Variable",
+      "Static Repository Variable",
+      "Presentation Variable",
+      "Request Variable"
+    ],
+    "answer": 2,
+    "explanation": "Presentation Variables are populated by Prompts (`Set a Variable -> Presentation Variable`) and referenced with `@{var_name}{default}`."
+  },
+  {
+    "id": 17,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which Analysis Editor tab lets you view the generated Logical SQL, inspect the Analysis XML, or bypass the Presentation Services cache?",
+    "code": "",
+    "options": [
+      "Results",
+      "Advanced",
+      "Prompts",
+      "Criteria"
+    ],
+    "answer": 1,
+    "explanation": "The Advanced tab exposes Logical SQL, Analysis XML, variable Prefix commands, and the cache-bypass option."
+  },
+  {
+    "id": 18,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "How do you configure a secondary tie-breaker sort (e.g., sort by `Department` ascending, then by `Salary` descending within identical departments)?",
+    "code": "",
+    "options": [
+      "Use 'Add Descending Sort' on Salary after setting Department sort",
+      "Set Value Suppression to Repeat under Column Format",
+      "Click 'Sort Descending' on Salary (replaces Department sort)",
+      "Move Salary into the Selection Steps panel above Department"
+    ],
+    "answer": 0,
+    "explanation": "'Sort Ascending/Descending' replaces existing sorts, whereas 'Add Ascending/Descending Sort' adds multi-column tie-breaker levels."
+  },
+  {
+    "id": 19,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Which two file formats can an OTBI `Briefing Book` be downloaded or delivered in?",
+    "code": "",
+    "options": [
+      "SQL and `.catalog` only",
+      "CSV and XLSX only",
+      "RTF and eText `.txt`",
+      "PDF and MHTML"
+    ],
+    "answer": 3,
+    "explanation": "Briefing Books export and deliver as formatted PDF documents (complete with auto-generated TOC and timestamps) or MHTML web archives."
+  },
+  {
+    "id": 20,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Suppose an Analysis has both a Table view and a Pivot Table view, and you want `Keep Only 'North America'` applied exclusively to the Pivot Table without altering the Table view. Which feature supports this?",
+    "code": "",
+    "options": [
+      "Criteria Filter on Column",
+      "Dashboard Prompt Scope",
+      "Per-View Selection Steps",
+      "Session Variable Filter"
+    ],
+    "answer": 2,
+    "explanation": "Criteria Filters restrict the entire Analysis dataset globally across all views, whereas Selection Steps can filter members at the individual view level."
+  },
+  {
+    "id": 21,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Navigation",
+    "question": "Why should custom OTBI reports and copies of seeded analyses always be saved inside `/Shared Folders/Custom/`?",
+    "code": "",
+    "options": [
+      "Oracle patches and upgrades overwrite seeded folders and wipe direct edits",
+      "Only `/Shared Folders/Custom/` allows adding graphs to Compound Layouts",
+      "Because Presentation Variables fail to evaluate inside seeded folders",
+      "Analyses outside Custom cannot be linked using Action Links"
+    ],
+    "answer": 0,
+    "explanation": "Future Oracle Fusion upgrades overwrite standard seeded catalog folders; saving inside `/Shared Folders/Custom/` preserves customizations."
+  },
+  {
+    "id": 22,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which Criteria Filter option lets Analysis A dynamically restrict employees to only the IDs returned by a completely separate Analysis B?",
+    "code": "",
+    "options": [
+      "Master-Detail Channel Event Link",
+      "SQL Expression Filter on Column",
+      "Protected Saved Catalog Filter",
+      "Based on Results of Another Analysis"
+    ],
+    "answer": 3,
+    "explanation": "'Based on Results of Another Analysis' acts like a subquery IN-list filter driven by a second saved OTBI Analysis."
+  },
+  {
+    "id": 23,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "You want end-users to switch a single chart region between a `Bar Graph`, `Line Graph`, and `Pivot Table` on demand using a dropdown. Which view container provides this?",
+    "code": "",
+    "options": [
+      "Title View",
+      "Column Selector",
+      "Master-Detail Listener",
+      "View Selector"
+    ],
+    "answer": 3,
+    "explanation": "View Selector renders a dropdown allowing users to toggle between different views included in that selector."
+  },
+  {
+    "id": 24,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Suppose an Analysis sets a descending sort on `Hire Date` in Criteria, and a Pivot Table inside Results sets an ascending sort on `Department`. Which sort wins in that Pivot Table?",
+    "code": "",
+    "options": [
+      "Both sorts disable each other and revert to table order",
+      "BI Server raises an ambiguous sort conflict error",
+      "View-level sort overrides the Criteria sort for that specific view",
+      "Criteria sort always overrides view-level sorting"
+    ],
+    "answer": 2,
+    "explanation": "Criteria sorting sets the default query order, while View-level sorting overrides it specifically for that individual view."
+  },
+  {
+    "id": 25,
+    "conceptId": "1.1",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which statement lists the four core key features of OTBI in Oracle Fusion Cloud?",
+    "code": "",
+    "options": [
+      "Offline desktop editing, PL/SQL anonymous blocks, fixed layouts, and manual refresh",
+      "Self-service ad-hoc analysis, real-time data, cross-functional content, customizable",
+      "Static HTML pages, multi-sheet XDO_METADATA, ESS job chaining, and RPD coding",
+      "Batch ETL loads, raw SQL models, Essbase cubes, and eText bursting"
+    ],
+    "answer": 1,
+    "explanation": "OTBI's four defining features are self-service ad-hoc analysis, access to real-time data, value-added/cross-functional content, and full customizability."
+  },
+  {
+    "id": 26,
+    "conceptId": "2.2",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which statement is true about a `Calculated Item` created on a dimension column in OTBI?",
+    "code": "",
+    "options": [
+      "It is created via Edit Formula (`fx`) only on numeric Fact columns",
+      "It computes after aggregation and cannot be drilled down into",
+      "It evaluates before query aggregation inside the SQL WHERE clause",
+      "It always doubles the Grand Total of a Pivot Table"
+    ],
+    "answer": 1,
+    "explanation": "Calculated Items evaluate post-aggregation across selected dimension members and cannot be drilled down into."
+  },
+  {
+    "id": 27,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "What is the difference between a `Snapshot` and an `Updatable` entry inside an OTBI `Briefing Book`?",
+    "code": "",
+    "options": [
+      "Snapshot stores Prompts only; Updatable stores Chart views only",
+      "Snapshot exports only Excel; Updatable exports only PowerPoint",
+      "Snapshot keeps static frozen data; Updatable refreshes live data",
+      "Snapshot runs via Agents only; Updatable requires manual SQL runs"
+    ],
+    "answer": 2,
+    "explanation": "Snapshot Briefing Book items retain fixed point-in-time data, whereas Updatable items re-run queries to refresh with current data on download or Agent delivery."
+  },
+  {
+    "id": 28,
+    "conceptId": "2.2",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Inside a Calculated Item custom formula, how do you reference the first and second selected dimension members?",
+    "code": "",
+    "options": [
+      "`:1` and `:2`",
+      "`$1` and `$2`",
+      "`@1` and `@2`",
+      "`@{m1}` and `@{m2}`"
+    ],
+    "answer": 1,
+    "explanation": "Calculated Item custom expressions reference selected dimension members positionally using `$1`, `$2`, etc. (whereas `@1`, `@2` are Narrative view placeholders)."
+  },
+  {
+    "id": 29,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "Can a single OTBI Analysis store multiple distinct `Compound Layouts`, and how are they used on Dashboards?",
+    "code": "",
+    "options": [
+      "Yes, and the Dashboard builder lets you select which Compound Layout displays",
+      "Yes, but only in BI Composer wizard mode",
+      "No, multiple layouts require copying the Analysis into two catalog files",
+      "No, each Analysis allows strictly 1 Compound Layout"
+    ],
+    "answer": 0,
+    "explanation": "An Analysis can contain multiple named Compound Layouts (e.g., Summary vs Detail), and you can pick which layout to render per Dashboard placement."
+  },
+  {
+    "id": 30,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Navigation",
+    "question": "You combine columns from two different Subject Areas in one OTBI Analysis. What type of dimension allows BI Server to link facts from both modules cleanly?",
+    "code": "",
+    "options": [
+      "Common Conformed Dimension",
+      "Calculated Dimension",
+      "Hierarchical Fact Folder",
+      "Unrelated Dimension"
+    ],
+    "answer": 0,
+    "explanation": "Cross-Subject Area queries join metrics cleanly across Subject Areas through shared Common (Conformed) Dimensions such as Time, Business Unit, or Worker."
+  },
+  {
+    "id": 31,
+    "conceptId": "4.3",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Which Report Link should you disable if executive users should consume a Dashboard cleanly without modifying its Criteria or opening Analysis Builder?",
+    "code": "",
+    "options": [
+      "Print",
+      "Add to Briefing Book",
+      "Refresh",
+      "Edit / Analyze"
+    ],
+    "answer": 3,
+    "explanation": "Unchecking `Edit` and `Analyze` under Report Links hides builder/ad-hoc links while keeping `Print`, `Export`, and `Refresh` available."
+  },
+  {
+    "id": 32,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "How do you display the BI Server Session Variable `User.displayName` inside a Dashboard Text object or Title View?",
+    "code": "",
+    "options": [
+      "`<?xdoxslt:User.displayName?>`",
+      "`@{Request.variables['User.displayName']}`",
+      "`VALUEOF(NQ_SESSION.\"User.displayName\")`",
+      "`@{biServer.variables['NQ_SESSION.User.displayName']}`"
+    ],
+    "answer": 3,
+    "explanation": "Inside Presentation Services UI (Titles, Dashboard Text, HTML), Repository and Session variables use `@{biServer.variables['...']}`."
+  },
+  {
+    "id": 33,
+    "conceptId": "3.3",
+    "topic": "3. Views & Visualizations",
+    "question": "You need to plot two metrics with completely different units on one chart: `Monthly Revenue ($ Millions)` and `Profit Margin (%)`. Which graph solves this?",
+    "code": "",
+    "options": [
+      "100% Stacked Bar",
+      "Funnel Chart",
+      "Line-Bar Combo Graph",
+      "Pie Chart"
+    ],
+    "answer": 2,
+    "explanation": "A Line-Bar Combo graph pairs bars and lines on dual Y-axes so metrics of completely different scales ($ vs %) share one time axis cleanly."
+  },
+  {
+    "id": 34,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which syntax references a Presentation Variable named `p_dept` with a fallback default of `'IT'` inside an Analysis text formula or Title?",
+    "code": "",
+    "options": [
+      "`@{p_dept}{IT}`",
+      "`:p_dept DEFAULT 'IT'`",
+      "`VALUEOF(NQ_SESSION.p_dept)`",
+      "`$1{p_dept:IT}`"
+    ],
+    "answer": 0,
+    "explanation": "Presentation Variables use `@{var_name}{default}` syntax so an initial fallback applies before the user clicks Apply."
+  },
+  {
+    "id": 35,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "Which OTBI View embeds live column values inside custom dynamic sentences using positional placeholders such as `@1` and `@2`?",
+    "code": "",
+    "options": [
+      "Static Text View",
+      "Narrative View",
+      "Ticker View",
+      "Filters View"
+    ],
+    "answer": 1,
+    "explanation": "Narrative View dynamically interpolates row/column values into prose using positional `@1`, `@2` tokens."
+  },
+  {
+    "id": 36,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "A finance manager selects her exact `Business Unit`, `Ledger`, and `Fiscal Year` prompts every Monday morning. Which Dashboard feature saves this state as her personal default view?",
+    "code": "",
+    "options": [
+      "Saved Customizations",
+      "Protect Filter",
+      "View Selector",
+      "Briefing Book Snapshot"
+    ],
+    "answer": 0,
+    "explanation": "Saved Customizations stores selected prompt values, filters, and sort states and can be set as the user's personal (or shared) default."
+  },
+  {
+    "id": 37,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Navigation",
+    "question": "Inside an OTBI Subject Area, what are the three column types available to drag into an Analysis?",
+    "code": "",
+    "options": [
+      "Primary Keys, Foreign Keys, and Surrogate Columns",
+      "Attribute Columns, Hierarchical Columns, and Measure/Fact Columns",
+      "Static Columns, Dynamic SQL Columns, and Lexicals",
+      "Dimension Prompts, Selection Steps, and Narrative Columns"
+    ],
+    "answer": 1,
+    "explanation": "OTBI Subject Areas organize columns into descriptive Attribute columns, tree-structured Hierarchical columns, and aggregatable Measure/Fact columns."
+  },
+  {
+    "id": 38,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which Prompt type relies on HTML `<AREA>` coordinates on a graphic (like clicking regions on a map image) to apply dashboard filters?",
+    "code": "",
+    "options": [
+      "Image Prompt",
+      "Action Link Menu",
+      "Variable Prompt",
+      "Trellis Prompt"
+    ],
+    "answer": 0,
+    "explanation": "Image Prompts map clickable geometric coordinates (`<AREA>` image map) on an uploaded image to filter values."
+  },
+  {
+    "id": 39,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Navigation",
+    "question": "What is the main limitation of BI Composer compared to the full OTBI Analysis Editor?",
+    "code": "",
+    "options": [
+      "BI Composer requires typing Logical SQL manually on every step",
+      "BI Composer cannot save analyses inside Shared Folders",
+      "BI Composer lacks Selection Steps, Master-Detail, and Variables",
+      "BI Composer queries batch tables instead of live Fusion data"
+    ],
+    "answer": 2,
+    "explanation": "BI Composer is a lightweight guided wizard for quick tables/graphs; complex formulas, Selection Steps, Variables, Master-Detail, and Logical SQL require the full Analysis Editor."
+  },
+  {
+    "id": 40,
+    "conceptId": "3.3",
+    "topic": "3. Views & Visualizations",
+    "question": "Which Bar Graph variant compares relative percentage composition (`0%` to `100%`) across different departments so every bar has equal total height?",
+    "code": "",
+    "options": [
+      "Horizontal Bar",
+      "Standard Stacked Bar",
+      "100% Stacked Bar",
+      "Clustered Vertical Bar"
+    ],
+    "answer": 2,
+    "explanation": "A 100% Stacked Bar normalizes every bar to 100% so you can compare relative sub-category proportions across groups."
+  },
+  {
+    "id": 41,
+    "conceptId": "4.2",
+    "topic": "4. Dashboards & Sharing",
+    "question": "You want an `'Overdue Escalations'` section on an Executive Dashboard to disappear completely when there are 0 overdue invoices. Which Section setting achieves this?",
+    "code": "",
+    "options": [
+      "Check Hide in Dashboard Text Object",
+      "Attach a Section Condition Analysis",
+      "Set Horizontal Layout on the Column",
+      "Enable Collapsible Section property"
+    ],
+    "answer": 1,
+    "explanation": "Attaching a Condition to a Dashboard Section hides the entire section automatically whenever the condition evaluates to False."
+  },
+  {
+    "id": 42,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "How do you reference a Session Variable such as `USER` inside an Analysis Column Formula (`fx`)?",
+    "code": "",
+    "options": [
+      "`SESSION_VAR('USER')`",
+      "`VALUEOF(NQ_SESSION.USER)`",
+      "`SYS_CONTEXT('NQ_SESSION', 'USER')`",
+      "`@{USER}`"
+    ],
+    "answer": 1,
+    "explanation": "Session Variables live under the `NQ_SESSION` namespace and are read inside formulas/filters via `VALUEOF(NQ_SESSION.VAR_NAME)`."
+  },
+  {
+    "id": 43,
+    "conceptId": "3.5",
+    "topic": "3. Views & Visualizations",
+    "question": "How can a `Scatter Chart` display a third numeric measure alongside its X-axis and Y-axis metrics?",
+    "code": "",
+    "options": [
+      "By rendering vertical stacked percentage bars",
+      "By splitting into sequential Funnel stages",
+      "By turning points into variable-sized Bubbles",
+      "By inserting Narrative `@3` text tags over dots"
+    ],
+    "answer": 2,
+    "explanation": "Adding a 3rd numeric measure in a Scatter Chart adjusts Bubble Size alongside X and Y values (and color/shape for dimensions)."
+  },
+  {
+    "id": 44,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "If a user tries to add a Dashboard page to a Briefing Book and cannot find `Add to Briefing Book`, what was likely omitted in Dashboard Properties?",
+    "code": "",
+    "options": [
+      "Enabling `Add to Briefing Book` under Report Links",
+      "Setting `Value Suppression` to Repeat",
+      "Checking `Collapsible` on the top Section",
+      "Enabling `ENABLE_DIMENSIONALITY=1` on the Advanced tab"
+    ],
+    "answer": 0,
+    "explanation": "The `Add to Briefing Book` link must be enabled under Report Links (Page/Dashboard Properties) for users to add content to a Briefing Book."
+  },
+  {
+    "id": 45,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which layer in the OTBI architecture enforces Fusion security-aware data access directly on top of the Fusion transactional database tables?",
+    "code": "",
+    "options": [
+      "Web Catalog Archive (.catalog)",
+      "Oracle BI Presentation Services",
+      "ADF View Objects (PVOs)",
+      "Compound Layout Manager"
+    ],
+    "answer": 2,
+    "explanation": "ADF Business Components / View Objects (PVOs) sit over Fusion database tables and expose security-aware transactional data to BI Server."
+  },
+  {
+    "id": 46,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "How do `Agents` (Oracle BI Delivers) help automate executive reporting in OTBI?",
+    "code": "",
+    "options": [
+      "They bypass RBAC Data Security for guest accounts",
+      "They schedule BI content and fire conditional alerts",
+      "They compile PL/SQL database triggers inside Fusion SaaS",
+      "They convert OTBI Subject Areas into BIP `.xdm` models"
+    ],
+    "answer": 1,
+    "explanation": "Agents schedule delivery of Analyses, Dashboards, or Briefing Books and can conditionally send emails/alerts only when a condition (like row count > 0) triggers."
+  },
+  {
+    "id": 47,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Navigation",
+    "question": "In the OTBI architecture flow, which component sits directly below Presentation Services and translates Subject Area picks into Logical SQL?",
+    "code": "",
+    "options": [
+      "Oracle BI Server (RPD Semantic Layer)",
+      "Oracle BI Publisher Bursting Engine",
+      "Enterprise Scheduler Service (ESS)",
+      "ADF Business Components (View Objects)"
+    ],
+    "answer": 0,
+    "explanation": "Oracle BI Server hosts the RPD semantic layer that translates user Subject Area selections into Logical SQL and generates physical queries against View Objects."
+  },
+  {
+    "id": 48,
+    "conceptId": "3.5",
+    "topic": "3. Views & Visualizations",
+    "question": "You want to visualize Recruitment stages (`Applied -> Screened -> Interviewed -> Offered -> Hired`) showing drop-off conversion against stage targets. Which view fits best?",
+    "code": "",
+    "options": [
+      "Funnel Chart",
+      "Area Graph",
+      "Tree Map",
+      "Scatter Chart"
+    ],
+    "answer": 0,
+    "explanation": "Funnel Charts represent sequential process stages, drop-off conversion, and Actual vs Target stage width/color."
+  },
+  {
+    "id": 49,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "You want to filter or sort an Analysis by `Employee ID` without displaying `Employee ID` as a visible column in the Table output. What Column Properties option handles this?",
+    "code": "",
+    "options": [
+      "Data Format -> Plain Text",
+      "Column Format -> Suppress",
+      "Style -> Font Transparent",
+      "Column Format -> Hide"
+    ],
+    "answer": 3,
+    "explanation": "Checking 'Hide' under Column Properties -> Column Format keeps the column active in the query (for sorting/filtering/master-detail) while hiding it from display."
+  },
+  {
+    "id": 50,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which Prefix command is injected into an Analysis's Advanced tab when 'Show Total value for all measures on unrelated dimensions' is checked?",
+    "code": "",
+    "options": [
+      "SET VARIABLE ENABLE_DIMENSIONALITY = 1;",
+      "SET VARIABLE CROSS_SA_JOIN = 1;",
+      "SET VARIABLE LOGICAL_BYPASS_CACHE = 1;",
+      "SET VARIABLE IGNORE_CONFORMED_DIMS = TRUE;"
+    ],
+    "answer": 0,
+    "explanation": "Enabling 'Show Total value for all measures on unrelated dimensions' adds `SET VARIABLE ENABLE_DIMENSIONALITY = 1;` to the Logical SQL Prefix."
+  },
+  {
+    "id": 51,
+    "conceptId": "3.4",
+    "topic": "3. Views & Visualizations",
+    "question": "When should you prefer a `Tree Map` over a `Pie Chart`?",
+    "code": "",
+    "options": [
+      "When listing raw transaction invoices with custom text columns",
+      "When tracking sequential pipeline drop-off across sales stages",
+      "When plotting continuous daily revenue trends over 365 days",
+      "When showing many hierarchy items using both Size and Color"
+    ],
+    "answer": 3,
+    "explanation": "Tree Maps render nested rectangles encoding two measures simultaneously (Size + Color) across many hierarchical members, where Pie Charts fail past ~6 slices."
+  },
+  {
+    "id": 52,
+    "conceptId": "4.2",
+    "topic": "4. Dashboards & Sharing",
+    "question": "When configuring Dashboard Page Section drill behavior, what does `Drill in Place` control?",
+    "code": "",
+    "options": [
+      "Locks section collapse/expand toggles for non-admin consumers",
+      "Drills inside the current section frame instead of a new window",
+      "Restricts all Dashboard Prompts on that section to Page scope",
+      "Embeds external application web pages inside an HTML iframe"
+    ],
+    "answer": 1,
+    "explanation": "Drill in Place renders drilled detail views directly inside the existing dashboard container rather than opening a new browser window/tab."
+  },
+  {
+    "id": 53,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "In Column Properties -> Column Format, what does toggling 'Value Suppression' between `Suppress` and `Repeat` control?",
+    "code": "",
+    "options": [
+      "Whether totals appear at the top or bottom of a Pivot Table",
+      "Whether NULL metric cells display as 0 or blank in Table rows",
+      "Whether duplicate dimension labels merge across consecutive rows or print on every row",
+      "Whether columns collapse automatically inside Dashboard Sections"
+    ],
+    "answer": 2,
+    "explanation": "Value Suppression (`Suppress` vs `Repeat`) controls whether repeated attribute values (e.g., Department Name) show once per group or repeat on every row."
+  },
+  {
+    "id": 54,
+    "conceptId": "1.4",
+    "topic": "1. Architecture & Navigation",
+    "question": "Between the Criteria tab and the Results tab in the Analysis Editor, where do you configure Filters vs. Selection Steps?",
+    "code": "",
+    "options": [
+      "Both Filters and Selection Steps live exclusively on the Criteria tab",
+      "Filters on Advanced tab; Selection Steps on Criteria tab",
+      "Filters on Criteria tab; Selection Steps on Results tab",
+      "Filters on Prompts tab; Selection Steps on Criteria tab"
+    ],
+    "answer": 2,
+    "explanation": "Pre-aggregation Filters are defined on the Criteria tab, whereas post-aggregation Selection Steps are configured in the Results tab."
+  },
+  {
+    "id": 55,
+    "conceptId": "4.1",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Where should an organization save reusable multi-user OTBI Dashboards vs. private personal test dashboards?",
+    "code": "",
+    "options": [
+      "Shared in `/Shared Folders/Custom/`; personal in `My Dashboard`",
+      "Both stored directly in `/My Folders` with Read grants",
+      "Shared Dashboards saved inside seeded `/Shared Folders/Financials`",
+      "Personal dashboards saved inside `/Setup and Maintenance`"
+    ],
+    "answer": 0,
+    "explanation": "Personal workspaces use `My Dashboard`, whereas team/org dashboards live under `/Shared Folders/Custom/...` governed by role permissions."
+  },
+  {
+    "id": 56,
+    "conceptId": "3.2",
+    "topic": "3. Views & Visualizations",
+    "question": "Which Pivot Table Layout drop zone splits the matrix into multiple stacked tables per dimension member and supports a `Show as Slider` UI control?",
+    "code": "",
+    "options": [
+      "Measure Labels",
+      "Sections",
+      "Rows",
+      "Columns"
+    ],
+    "answer": 1,
+    "explanation": "The Sections drop zone repeats a separate Pivot Table per member and optionally displays an interactive `Show as Slider` selector."
+  },
+  {
+    "id": 57,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which column type CANNOT have Selection Steps applied to it directly in OTBI?",
+    "code": "",
+    "options": [
+      "Hierarchical columns",
+      "Measure / Fact columns",
+      "Date attribute columns",
+      "Attribute columns"
+    ],
+    "answer": 1,
+    "explanation": "Selection Steps operate on Attribute and Hierarchical columns (member selection); Measure thresholds belong in Criteria Filters."
+  },
+  {
+    "id": 58,
+    "conceptId": "4.3",
+    "topic": "4. Dashboards & Sharing",
+    "question": "In Dashboard Page / Analysis Print & Export Properties, which setting controls whether users see footer buttons like `Analyze`, `Edit`, `Export`, `Print`, and `Add to Briefing Book`?",
+    "code": "",
+    "options": [
+      "Column Format",
+      "Action Link Menu",
+      "Saved Customizations",
+      "Report Links"
+    ],
+    "answer": 3,
+    "explanation": "Report Links configures which footer actions (`Analyze`, `Edit`, `Refresh`, `Print`, `Export`, `Add to Briefing Book`, `Copy`) are visible to users."
+  },
+  {
+    "id": 59,
+    "conceptId": "3.5",
+    "topic": "3. Views & Visualizations",
+    "question": "In an OTBI `Funnel Chart`, how are `Actual` and `Target` values typically compared across each stage?",
+    "code": "",
+    "options": [
+      "Nested rectangles grouped by X/Y coordinates",
+      "Two separate Y-axes on left and right",
+      "Stage Width and Stage Color thresholds",
+      "Small multiple sparkline grids"
+    ],
+    "answer": 2,
+    "explanation": "Funnel Charts use Stage Width and Stage Color thresholds to compare Actual progression against Target thresholds."
+  },
+  {
+    "id": 60,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which Prompt type lets users pick values directly into a Presentation Variable without binding the prompt to an underlying Subject Area column filter?",
+    "code": "",
+    "options": [
+      "Column Prompt",
+      "Inline Prompt",
+      "Currency Prompt",
+      "Variable Prompt"
+    ],
+    "answer": 3,
+    "explanation": "A Variable Prompt collects user input directly into a Presentation or Request variable without creating an implicit `is prompted` column filter."
+  },
+  {
+    "id": 61,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Navigation",
+    "question": "When combining metrics from two Subject Areas that also include non-conformed dimensions, some rows drop or error out. What fixes this on the Advanced tab?",
+    "code": "",
+    "options": [
+      "Enabling 'Protect Filter' on every column in Criteria",
+      "Checking 'Bypass Oracle BI Presentation Services Cache'",
+      "Checking 'Show Total value for all measures on unrelated dimensions'",
+      "Adding `PRAGMA AUTONOMOUS_TRANSACTION` to Logical SQL"
+    ],
+    "answer": 2,
+    "explanation": "Checking 'Show Total value for all measures on unrelated dimensions' injects `SET VARIABLE ENABLE_DIMENSIONALITY = 1;` so measures evaluate cleanly across unrelated dimensions."
+  },
+  {
+    "id": 62,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "How does an OTBI Criteria `Filter` differ from a `Selection Step` in query execution order?",
+    "code": "",
+    "options": [
+      "Filters apply only to Pivot Tables; Selection Steps apply to the entire Catalog",
+      "Filters run post-aggregation on views; Selection Steps run pre-aggregation in SQL WHERE",
+      "Filters run pre-aggregation before totals; Selection Steps run post-aggregation on members",
+      "Both execute strictly after Grand Totals are calculated"
+    ],
+    "answer": 2,
+    "explanation": "Criteria Filters act like SQL WHERE (pre-aggregation), reducing fetched rows before totals calculate; Selection Steps filter/manipulate members post-aggregation."
+  },
+  {
+    "id": 63,
+    "conceptId": "3.5",
+    "topic": "3. Views & Visualizations",
+    "question": "Which chart plots pairs of numeric metrics (`X` vs `Y`, plus optional `Bubble Size`) to expose correlations, clusters, and statistical outliers?",
+    "code": "",
+    "options": [
+      "Funnel Chart",
+      "Scatter Chart",
+      "Stacked Area Graph",
+      "Pie Chart"
+    ],
+    "answer": 1,
+    "explanation": "Scatter Charts plot 2–3 numeric measures along X/Y axes (and bubble size) to reveal correlations and outliers."
+  },
+  {
+    "id": 64,
+    "conceptId": "4.1",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Why would a designer configure a `Subpage` inside an OTBI Dashboard?",
+    "code": "",
+    "options": [
+      "To convert an OTBI analysis automatically into a BIP RTF template",
+      "To restrict Data Security rows per logged-in user",
+      "To organize secondary nested sub-tabs cleanly underneath a top-level Page tab",
+      "To bypass BI Presentation Services cache across all queries"
+    ],
+    "answer": 2,
+    "explanation": "Pages form top-level Dashboard tabs, while Subpages create secondary nested sub-tabs underneath a parent Page."
+  },
+  {
+    "id": 65,
+    "conceptId": "1.2",
+    "topic": "1. Architecture & Navigation",
+    "question": "A line manager opens the exact same Shared OTBI Analysis as the VP of Finance, yet only sees employees in her own department. Which mechanism causes this?",
+    "code": "",
+    "options": [
+      "A mandatory Protected Filter hardcoded on the Analysis Criteria tab",
+      "Selection Steps removing other departments after aggregation",
+      "A Personal Saved Customization set inside the Catalog Window",
+      "Native Fusion RBAC Data Security inherited automatically by OTBI"
+    ],
+    "answer": 3,
+    "explanation": "OTBI natively inherits Fusion Roles and Data Security Profiles so row-level data access filters automatically per logged-in user."
+  },
+  {
+    "id": 66,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "What is the specific purpose of a `Request Variable` set inside a Dashboard Prompt?",
+    "code": "",
+    "options": [
+      "Temporarily overrides an existing Session Variable for that single query request",
+      "Stores saved user filter selections inside My Dashboard permanently",
+      "Creates a permanent global Repository Variable across all users",
+      "Displays selected prompt strings inside Narrative View `@1` tags"
+    ],
+    "answer": 0,
+    "explanation": "A Request Variable temporarily overrides a matching RPD Session Variable (`NQ_SESSION.VAR`) strictly for the duration of that query execution."
+  },
+  {
+    "id": 67,
+    "conceptId": "1.3",
+    "topic": "1. Architecture & Navigation",
+    "question": "When building a cross-subject area OTBI Analysis with two Subject Areas, what is strictly required for BI Server to join both fact folders properly?",
+    "code": "",
+    "options": [
+      "At least one Measure/Fact column must be included from each Subject Area",
+      "Both Subject Areas must belong to the same Financials module",
+      "A Request Variable must bind the two Subject Area names together",
+      "All columns must use Column Selector views instead of Table views"
+    ],
+    "answer": 0,
+    "explanation": "Including at least one Measure/Fact column from every participating Subject Area is required so BI Server binds each fact source cleanly."
+  },
+  {
+    "id": 68,
+    "conceptId": "4.2",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Inside the Dashboard Builder grid, how do `Columns` and `Sections` arrange content on a page?",
+    "code": "",
+    "options": [
+      "Columns hold Charts only; Sections hold Dashboard Prompts only",
+      "Columns sit side-by-side; Sections stack vertically inside a Column",
+      "Both arrange items in a single horizontal scrolling container",
+      "Sections sit side-by-side; Columns stack vertically inside a Section"
+    ],
+    "answer": 1,
+    "explanation": "Dashboard Columns sit side-by-side across the page, and Sections stack vertically inside each Column."
+  },
+  {
+    "id": 69,
+    "conceptId": "3.4",
+    "topic": "3. Views & Visualizations",
+    "question": "What problem does a `Trellis Chart` (Trellis Map / Small Multiples) solve compared to putting 20 lines on a single Line Graph?",
+    "code": "",
+    "options": [
+      "It exports directly into fixed-width eText bank payment files",
+      "It converts hierarchical cubes into flat unaggregated SQL rows",
+      "It replaces SQL WHERE filters with automatic dynamic ranking",
+      "It renders a grid matrix of repeating mini-charts per dimension with synchronized scales"
+    ],
+    "answer": 3,
+    "explanation": "A Trellis Chart splits cluttered multi-series data into a clean grid matrix of small multiple charts sharing identical axes for easy side-by-side comparison."
+  },
+  {
+    "id": 70,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "When an Analysis containing its own Inline `Prompts` tab filter is placed onto a Dashboard Page that already has a `Dashboard Prompt` for the same column, what happens?",
+    "code": "",
+    "options": [
+      "The Inline Prompt takes precedence and disables the Dashboard Prompt",
+      "Both prompt bars merge vertically into duplicate dropdowns",
+      "The Dashboard Prompt overrides the Analysis's Inline Prompt",
+      "OTBI crashes with an overlapping prompt error"
+    ],
+    "answer": 2,
+    "explanation": "Inline Analysis Prompts run only when the analysis executes standalone; Dashboard Prompts take precedence on Dashboard pages."
+  },
+  {
+    "id": 71,
+    "conceptId": "4.2",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Which Dashboard Object from the left palette embeds an external URL/web page inside a frame right on a Dashboard page?",
+    "code": "",
+    "options": [
+      "Folder",
+      "Action Link Menu",
+      "Alert Section",
+      "Embedded Content"
+    ],
+    "answer": 3,
+    "explanation": "`Embedded Content` displays external URLs/content inline within an iframe on the Dashboard page."
+  },
+  {
+    "id": 72,
+    "conceptId": "3.2",
+    "topic": "3. Views & Visualizations",
+    "question": "Which drop zones are available inside the OTBI `Pivot Table` Layout Editor?",
+    "code": "",
+    "options": [
+      "Criteria, Filters, Selection Steps, and Advanced",
+      "Header, Body, Footer, and Summary Only",
+      "Prompts, Sections, Columns, Rows, Measures, Excluded",
+      "Pages, Subpages, Action Links, and Briefing Book"
+    ],
+    "answer": 2,
+    "explanation": "Pivot Table Layout organizes fields across 6 drop zones: Pivot Table Prompts, Sections, Columns, Rows, Measures, and Excluded."
+  },
+  {
+    "id": 73,
+    "conceptId": "1.1",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which Oracle Fusion reporting tool should you choose to generate multi-page formatted supplier checks, purchase orders, or EFT flat files?",
+    "code": "",
+    "options": [
+      "OTBI Analysis",
+      "Smart View Ad-Hoc",
+      "Financial Reporting Studio (FRS)",
+      "BI Publisher (BIP)"
+    ],
+    "answer": 3,
+    "explanation": "BI Publisher handles pixel-perfect documents (checks, POs, invoices), eText bank payment files, and bursting; OTBI handles real-time ad-hoc operational analytics."
+  },
+  {
+    "id": 74,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "Which OTBI export format outputs raw unformatted data rows only (stripping chart visuals, colors, and formatting)?",
+    "code": "",
+    "options": [
+      "PowerPoint",
+      "MHTML",
+      "CSV",
+      "PDF"
+    ],
+    "answer": 2,
+    "explanation": "CSV exports pure tabular data without visual styling, charts, or layout formatting."
+  },
+  {
+    "id": 75,
+    "conceptId": "2.2",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "You combine 'Flip Phones' and 'Smart Phones' into a single row called `'Mobile Devices'` without double-counting totals. Which feature does this?",
+    "code": "",
+    "options": [
+      "Bins",
+      "Request Variable",
+      "New Group",
+      "Calculated Measure"
+    ],
+    "answer": 2,
+    "explanation": "New Group bundles existing dimension members into a custom member label relying on underlying measure aggregation so values are not double-counted."
+  },
+  {
+    "id": 76,
+    "conceptId": "1.1",
+    "topic": "1. Architecture & Navigation",
+    "question": "Which capability differentiates Oracle Transactional Business Intelligence (OTBI) from traditional data warehouse BI tools?",
+    "code": "",
+    "options": [
+      "It requires writing raw SQL queries inside Data Models before rendering charts",
+      "It extracts data nightly via ODI schedules into a separate star-schema warehouse",
+      "It queries live Fusion transactional data in real time without ETL batch lag",
+      "It generates fixed-width bank payment flat files via eText word templates"
+    ],
+    "answer": 2,
+    "explanation": "OTBI queries live Fusion Cloud operational data directly in real time via View Objects without requiring an external ETL warehouse."
+  },
+  {
+    "id": 77,
+    "conceptId": "3.4",
+    "topic": "3. Views & Visualizations",
+    "question": "What distinguishes a `Simple Trellis` from an `Advanced Trellis` in OTBI?",
+    "code": "",
+    "options": [
+      "Simple works only with Tables; Advanced works only with Geo Maps",
+      "Simple uses one uniform chart type; Advanced embeds micro-charts/sparklines",
+      "Simple caps output to 5 rows; Advanced displays unlimited detail rows",
+      "Simple disables dashboard prompts; Advanced enables cascading prompts"
+    ],
+    "answer": 1,
+    "explanation": "Simple Trellis repeats one uniform chart type across all dimension cells, while Advanced Trellis embeds distinct micro-visualizations (sparklines, micro-bars, numbers) per metric inside a pivot grid."
+  },
+  {
+    "id": 78,
+    "conceptId": "4.3",
+    "topic": "4. Dashboards & Sharing",
+    "question": "What is the purpose of creating a `Custom Print Layout` on an OTBI Analysis or Dashboard?",
+    "code": "",
+    "options": [
+      "Switches the browser view into an Advanced Trellis grid",
+      "Converts Criteria Filters into SQL Selection Steps",
+      "Turns an OTBI Dashboard into an ESS Job Set definition",
+      "Applies a BI Publisher print template for formatted output"
+    ],
+    "answer": 3,
+    "explanation": "Custom Print Layouts integrate BI Publisher templates with OTBI so printed PDF/Excel outputs have formatted page headers, footers, and styling."
+  },
+  {
+    "id": 79,
+    "conceptId": "3.2",
+    "topic": "3. Views & Visualizations",
+    "question": "In a Pivot Table, you want each cell to display its percentage share relative to the parent total (`Show Data As -> Percent of Parent`). Which view supports this natively?",
+    "code": "",
+    "options": [
+      "Filters View",
+      "Static Text View",
+      "Pivot Table View",
+      "Flat Table View only"
+    ],
+    "answer": 2,
+    "explanation": "Pivot Tables natively support `Show Data As` options including Percent of Row, Percent of Column, and Percent of Parent."
+  },
+  {
+    "id": 80,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Which Column Properties tab changes cell or row font color/background dynamically whenever a threshold like `Overdue Days > 30` is met?",
+    "code": "",
+    "options": [
+      "Conditional Format",
+      "Style",
+      "Data Format",
+      "Interaction"
+    ],
+    "answer": 0,
+    "explanation": "Conditional Format highlights cells or rows dynamically based on boolean threshold conditions on columns."
+  },
+  {
+    "id": 81,
+    "conceptId": "4.1",
+    "topic": "4. Dashboards & Sharing",
+    "question": "How is a Dashboard `Hidden Page` typically reached by an end user if its tab is hidden from top navigation?",
+    "code": "",
+    "options": [
+      "By exporting the parent page as a Snapshot Briefing Book",
+      "It stays inaccessible until unhidden by an Administrator",
+      "Only by opening the Catalog Window and clicking Preview",
+      "Via an Action Link navigating from another visible page"
+    ],
+    "answer": 3,
+    "explanation": "Hiding a detail page keeps top tabs clean while still allowing targeted drill navigation via Action Links (`Navigate to BI Content`)."
+  },
+  {
+    "id": 82,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "You have two Dashboard Prompts: `Country` and `City`. Which Prompt setting makes selecting `'India'` in Country automatically narrow `City` to Indian cities only?",
+    "code": "",
+    "options": [
+      "Enable Variable Prompt",
+      "Protect Filter",
+      "Scope = Page Only",
+      "Limit values by -> All Prompts"
+    ],
+    "answer": 3,
+    "explanation": "Checking 'Limit values by' (to All Prompts or specific parent prompts) creates cascading dependent prompt lists."
+  },
+  {
+    "id": 83,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "Which view adds a dropdown letting users dynamically swap which grouping attribute (`Department`, `Location`, or `Manager`) slices the report?",
+    "code": "",
+    "options": [
+      "Column Selector",
+      "View Selector",
+      "Table Prompt",
+      "Performance Tile"
+    ],
+    "answer": 0,
+    "explanation": "Column Selector lets users dynamically swap which Subject Area attribute column populates a specific slot in views."
+  },
+  {
+    "id": 84,
+    "conceptId": "2.3",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "You set a mandatory security filter `Business Unit = 'US1'` on an Analysis, and want to ensure Dashboard Prompts on that page do NOT override it. Which option do you enable?",
+    "code": "",
+    "options": [
+      "Override with Prompt",
+      "Hide Column",
+      "Bypass Presentation Cache",
+      "Protect Filter"
+    ],
+    "answer": 3,
+    "explanation": "Enabling 'Protect Filter' stops Dashboard Prompts from replacing that filter's value (`AND`-ing them instead)."
+  },
+  {
+    "id": 85,
+    "conceptId": "3.2",
+    "topic": "3. Views & Visualizations",
+    "question": "In a Pivot Table Layout, where should you place a column that must stay in the query (e.g., for sorting or Master-Detail) without showing it inside that Pivot Table?",
+    "code": "",
+    "options": [
+      "Sections",
+      "Pivot Table Prompts",
+      "Excluded",
+      "Measures"
+    ],
+    "answer": 2,
+    "explanation": "Moving a column to the Excluded drop zone hides it from that specific Pivot Table while keeping it in the Analysis dataset."
+  },
+  {
+    "id": 86,
+    "conceptId": "4.4",
+    "topic": "4. Dashboards & Sharing",
+    "question": "How can an Administrator roll out one standard pre-filtered Dashboard view automatically for all Finance Analyst users?",
+    "code": "",
+    "options": [
+      "Check Bypass Presentation Services Cache on Advanced",
+      "Use Save Customization for Others assigned to Roles",
+      "Export the Dashboard page as an MHTML Briefing Book",
+      "Create an Action Link Menu pointing to My Dashboard"
+    ],
+    "answer": 1,
+    "explanation": "Administrators can save a Shared Customization for specific roles/users so everyone starts with consistent default prompt selections."
+  },
+  {
+    "id": 87,
+    "conceptId": "3.1",
+    "topic": "3. Views & Visualizations",
+    "question": "Which view highlights one single headline KPI value (like `$4.2M Total Revenue`) prominently in a compact dashboard card?",
+    "code": "",
+    "options": [
+      "Narrative View",
+      "Performance Tile",
+      "Filters View",
+      "Ticker View"
+    ],
+    "answer": 1,
+    "explanation": "Performance Tile focuses attention on one key summary metric/KPI figure in a high-contrast card."
+  },
+  {
+    "id": 88,
+    "conceptId": "2.5",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Your Master-Detail link fails to update the Detail Table when clicking the Master Chart (`Channel1` configured on Master, `channel1` configured on Detail). Why?",
+    "code": "",
+    "options": [
+      "Detail views must be saved separately in Catalog",
+      "Table views cannot listen to Master-Detail events",
+      "Master-Detail channels are strictly case-sensitive",
+      "Graphs cannot serve as Master views in Layouts"
+    ],
+    "answer": 2,
+    "explanation": "The Master channel name and Detail listen channel name must match identically, including exact letter case."
+  },
+  {
+    "id": 89,
+    "conceptId": "3.3",
+    "topic": "3. Views & Visualizations",
+    "question": "Which graph type is specifically recommended when category names on the axis are very long text labels (like long supplier or cost-center names)?",
+    "code": "",
+    "options": [
+      "Horizontal Bar Graph",
+      "Pie Chart",
+      "Area Graph",
+      "Funnel Chart"
+    ],
+    "answer": 0,
+    "explanation": "Horizontal Bar Graphs place category labels along the vertical axis horizontally, keeping long names readable."
+  },
+  {
+    "id": 90,
+    "conceptId": "2.1",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "What does the `Bins` tab inside the Edit Formula dialog generate behind the scenes in an OTBI column?",
+    "code": "",
+    "options": [
+      "A `CASE WHEN` conditional formula expression",
+      "A New Group saved inside the Web Catalog",
+      "A Selection Step applied after measure aggregation",
+      "A Dynamic Repository Variable in BI Server"
+    ],
+    "answer": 0,
+    "explanation": "The Bins tab provides a no-code UI for grouping ranges/values into bucket labels, generating a `CASE WHEN` expression under the column formula."
+  },
+  {
+    "id": 91,
+    "conceptId": "3.3",
+    "topic": "3. Views & Visualizations",
+    "question": "How does an `Area Graph` differ visually from a standard `Line Graph` when plotting time-series trends?",
+    "code": "",
+    "options": [
+      "Area Graph shades below the line to show total volume",
+      "Area Graph renders nested rectangles instead of lines",
+      "Area Graph plots only one series without stacking",
+      "Area Graph omits the horizontal time axis completely"
+    ],
+    "answer": 0,
+    "explanation": "Area Graphs share the continuous time trend of Line Graphs while shading the area below the line to highlight total volume and stacked contributions."
+  },
+  {
+    "id": 92,
+    "conceptId": "2.4",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "Inside an Analysis Column Formula, how do you reference a global Repository Variable named `CURRENT_FISCAL_YEAR`?",
+    "code": "",
+    "options": [
+      "`VALUEOF(NQ_SESSION.\"CURRENT_FISCAL_YEAR\")`",
+      "`VALUEOF(\"CURRENT_FISCAL_YEAR\")`",
+      "`@{CURRENT_FISCAL_YEAR}`",
+      "`GET_REP_VAR('CURRENT_FISCAL_YEAR')`"
+    ],
+    "answer": 1,
+    "explanation": "Repository Variables are global (not under `NQ_SESSION`) and are referenced in formulas via `VALUEOF(\"VAR_NAME\")`."
+  },
+  {
+    "id": 93,
+    "conceptId": "3.4",
+    "topic": "3. Views & Visualizations",
+    "question": "Which limitation makes a `Pie Chart` unsuitable for certain OTBI metrics?",
+    "code": "",
+    "options": [
+      "Pie Charts require at least three numeric measure columns",
+      "Pie Charts struggle with many categories or negative values",
+      "Pie Charts cannot display percentage share labels on slices",
+      "Pie Charts do not support Master-Detail view interactions"
+    ],
+    "answer": 1,
+    "explanation": "Pie Charts represent parts of one positive whole and become unreadable when given many slices (>5–7) or negative values."
+  },
+  {
+    "id": 94,
+    "conceptId": "2.2",
+    "topic": "2. Analysis Logic & Interactivity",
+    "question": "If you need a new metric column calculating `Unit Price * Quantity Shipped`, which OTBI feature should you use?",
+    "code": "",
+    "options": [
+      "Selection Step Keep Only",
+      "Calculated Measure Formula",
+      "New Group on Dimension",
+      "Calculated Item Member"
+    ],
+    "answer": 1,
+    "explanation": "Calculated Measures create arithmetic expressions across numeric Fact/Measure columns, whereas New Group and Calculated Item operate on Dimension members."
   }
 ];

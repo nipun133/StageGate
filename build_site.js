@@ -44,6 +44,13 @@ const BIP_TOPIC_ORDER = [
   { id: 'bip_scheduling_and_ess_jobs', title: '6. Scheduling Reports & ESS Jobs', folder: 'bip_scheduling_and_ess_jobs' }
 ];
 
+const OTBI_TOPIC_ORDER = [
+  { id: 'otbi_architecture_navigation', title: '1. OTBI Architecture & Navigation', folder: 'otbi_architecture_navigation' },
+  { id: 'otbi_analysis_logic', title: '2. Analysis Logic, Filters & Interactivity', folder: 'otbi_analysis_logic' },
+  { id: 'otbi_visualizations', title: '3. OTBI Views & Visualizations', folder: 'otbi_visualizations' },
+  { id: 'otbi_dashboards_sharing', title: '4. Dashboards, Custom Layouts & Sharing', folder: 'otbi_dashboards_sharing' }
+];
+
 const topicsData = [];
 
 for (const t of TOPIC_ORDER) {
@@ -89,6 +96,23 @@ for (const t of BIP_TOPIC_ORDER) {
       title: t.title,
       folder: t.folder,
       track: 'BIP',
+      content: rawContent,
+      examples: allConceptExamples[t.folder] || {}
+    });
+  } else {
+    console.warn(`Warning: ${notePath} not found!`);
+  }
+}
+
+for (const t of OTBI_TOPIC_ORDER) {
+  const notePath = path.join(__dirname, 'OTBI', t.folder, 'NOTES.md');
+  if (fs.existsSync(notePath)) {
+    const rawContent = fs.readFileSync(notePath, 'utf8');
+    topicsData.push({
+      id: t.id,
+      title: t.title,
+      folder: t.folder,
+      track: 'OTBI',
       content: rawContent,
       examples: allConceptExamples[t.folder] || {}
     });
@@ -144,10 +168,16 @@ if (fs.existsSync(erpMcqsPath)) {
   erpMcqsData = JSON.parse(fs.readFileSync(erpMcqsPath, 'utf8'));
 }
 
+const otbiMcqsPath = path.join(__dirname, 'OTBI', 'otbi_mcqs.json');
+let otbiMcqsData = [];
+if (fs.existsSync(otbiMcqsPath)) {
+  otbiMcqsData = JSON.parse(fs.readFileSync(otbiMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};\nwindow.STAGE_GATE_OTBI_MCQS = ${JSON.stringify(otbiMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');

@@ -1,0 +1,74 @@
+# OTBI Analysis Logic, Filtering, Variables & Interactivity - Notes
+
+## 1. Columns, Aggregation, Formulas & Column Properties
+- **Columns in Analysis (Criteria Tab)**:
+  - Drag columns from Subject Areas into **Selected Columns**. Duplicate columns can be added twice (e.g., once as raw `Salary` and once as `% of Total`).
+- **Sorting Values in Views**:
+  - Click column gear -> **Sort**: `Sort Ascending`, `Sort Descending`, `Add Ascending Sort` / `Add Descending Sort` (multi-column tie-breaker sorting!), or `Clear All Sorts`.
+  - Sorting in **Criteria** sets the default query sort; **View-level sorting** (in Table/Pivot/Graph) overrides Criteria sort only for that specific view.
+- **Edit Formula (`fx`) & Bins**:
+  - **Edit Formula**: Modify column heading/expression using SQL-style functions (`CASE WHEN`, `RANK()`, `SUM(...) BY ...`, `TIMESTAMPDIFF`, `RSUM` running sum, `RCOUNT`).
+  - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!
+  - **Aggregation Rule (Default vs Explicit)**: Measures use a default rule (`Sum`, `Count`, etc.) or custom rule (`Avg`, `Count Distinct`, `Report-Based Total` — forces server re-calculation for non-additive ratios!).
+- **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:
+  1. **Style**: Font, alignment, background/cell padding, text wrapping.
+  2. **Column Format**: Hide column (`Hide` checkbox — keeps column in query for filtering/sorting/master-detail without displaying it!), **Suppress** vs **Repeat** duplicate values across rows, custom Heading/Folder text.
+  3. **Data Format**: Treat text as HTML/plain, override numeric decimals, currency symbols, percentage, or custom Date masks.
+  4. **Conditional Format**: Highlight cells/rows dynamically (red/green font or background) when a condition is true (`Revenue < 10000`).
+  5. **Interaction**: Set default click behavior separately for **Column Heading** (`Default` / `None`) and **Value** (`Default (Drill)` / `Action Links` / `Send Master-Detail Events` / `None`).
+  6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
+
+## 2. Calculated Item vs. Calculated Measure vs. New Group
+- **Exact Comparison (Exam Classic)**:
+  | Feature | Applies To | Purpose & Where Created | Key Rule / Trap |
+  | :--- | :--- | :--- | :--- |
+  | **New Group** | **Dimension Members** *(Attribute / Hierarchical rows)* | Bundles multiple existing dimension members into one custom label (`East + West -> 'Americas'`) in **Selection Steps / New Group** | Relies on underlying measure aggregation (avoids double-counting); reusable across analyses when saved to Catalog |
+  | **Calculated Item** | **Dimension Members** *(Attribute / Hierarchical rows)* | Computes math (`Sum`, `Avg`, custom expression like `$1 - $2`) **between specific members** of the same column in **Selection Steps / Calculated Item** | Computed **after aggregation**; **cannot be drilled down** into; `$1` / `$2` syntax references selected members |
+  | **Calculated Measure** | **Numeric Facts / Measures** *(Columns)* | Builds a new metric column from numeric facts (`"Gross Amt" - "Discount Amt"`) via **Edit Formula (`fx`)** or **New Calculated Measure** in Pivot/View | Evaluates across fact metrics, supports percentages/ratios |
+
+## 3. Filters vs. Selection Steps (Execution Order Trap!)
+- **Filters (Criteria Tab — SQL `WHERE` / Pre-Aggregation)**:
+  - Runs **before** aggregation (`SUM`, `AVG`, `COUNT`) and **before** any View renders, reducing the data fetched from the server.
+  - Works on both **attribute** columns and **measure** columns (`Sales > 10000`).
+  - **Filter Types**: Value (`is equal to / is in`, `is between`, `is like`, `is null`), **SQL Expression**, **Presentation/Session Variable**, **Saved Filter** (reusable catalog filter), and **Based on Results of Another Analysis**.
+  - **Protect Filter**: Check **Protect Filter** so Dashboard Prompts will NOT overwrite that mandatory filter (`AND`-ed instead).
+- **Selection Steps (Results Tab — Post-Aggregation Member Selection)**:
+  - Applies **after** initial query aggregation, step-by-step from top to bottom on **Attribute** and **Hierarchical** columns only (**cannot** be built on pure Measure columns directly!).
+  - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like Children/Descendants), **Groups & Calculated Items**, and **Override with Prompt**.
+- **CRITICAL Exam Difference**:
+  - Filtering `Department = 'Sales'` via a **Filter** drops all other departments *before* `Report Totals` / `% of Total` are calculated.
+  - Restricting via **Selection Steps** (`Keep Only 'Sales'`) keeps only `'Sales'` visible in that view while preserving underlying query context/calculated items & hierarchy navigation!
+  - **Important**: Selection Steps apply **only to the view/compound layout** where active (and can differ per Table/Pivot if not shared), whereas Criteria Filters filter the entire Analysis dataset.
+
+## 4. Oracle BI Variable Types & Syntax (High-Yield MCQ!)
+| Variable Type | Scope & Lifespan | Where Created | Syntax in Formulas / Filters | Syntax in Text / Titles / HTML |
+  | :--- | :--- | :--- | :--- | :--- |
+  | **Repository** *(Static / Dynamic)* | Global across **all users** on BI Server | Admin Tool (RPD) | `VALUEOF("VAR_NAME")` | `@{biServer.variables['VAR_NAME']}` |
+  | **Session** *(System / Non-System)* | Per **user login session** (`USER`, `DISPLAYNAME`, roles) | RPD Init Blocks | `VALUEOF(NQ_SESSION."VAR")` *(or `VALUEOF(NQ_SESSION.USER)`)* | `@{biServer.variables['NQ_SESSION.VAR']}` |
+  | **Presentation** | Dynamic value picked by user in a **Prompt** on page/dashboard | **Dashboard / Analysis Prompt** (*Set a Variable -> Presentation Variable*) | `@{pv_name}{default}` *(quotes `'@{pv}{X}'` for strings)* | `@{pv_name}{default}` |
+  | **Request** | Temporarily **overrides a Session Variable** for **1 request** | **Dashboard Prompt** (*Set a Variable -> Request Variable*) | Passed into `NQ_SESSION` during that query | Matches target Session Variable name |
+- **Presentation Variable Default Value Rule**: Always include a fallback `{default}` inside curly braces (`@{p_year}{2026}`) so the analysis doesn't break on initial load before the user clicks Apply!
+
+## 5. Prompts, Action Links & Master-Detail Linking
+- **Prompts Comparison**:
+  - **Inline / Analysis Prompt** (*Prompts* tab inside an Analysis): Applies **only** to that single Analysis when run standalone (overridden if placed on a Dashboard that already supplies a Dashboard Prompt!).
+  - **Dashboard Prompt** (Saved Catalog object `.prompt`): Shared across **all analyses** on the **Dashboard** or specific **Page** (*Scope = Dashboard vs Page*).
+  - **Prompt Types**:
+    1. **Column Prompt**: Filters a real column; supports **`is prompted`** filters inside analyses!
+    2. **Variable Prompt**: Sets a **Presentation** or **Request** variable directly without binding a column filter.
+    3. **Image Prompt**: Clickable HTML image map regions (`<AREA>`) filtering choices visually.
+    4. **Currency Prompt**: Lets users switch display currency when configured.
+  - **Cascading Prompts (`Limit values by`)**: Check **`Limit values by -> All Prompts`** (or specific parent prompt) so selecting `Country = India` narrows the `City` dropdown automatically!
+  - **`is prompted` Rule**: An analysis only responds to a Column Prompt if that column has a Filter set to **`is prompted`** (or isn't blocked by `Protect Filter`).
+- **Action Links & Action Link Menus**:
+  - **Action Types**:
+    1. **Navigate to BI Content** (drill to another OTBI Analysis or Dashboard Page, **passing prompted filter context**!).
+    2. **Navigate to a Web Page** (open external URL / Fusion Deep Link with dynamic parameters).
+    3. **Invoke a Web Service** / Java Method / Browser Script (rare in Fusion SaaS).
+  - **Action Link Menu**: Groups multiple related Action Links into a clean pop-up dropdown menu when clicking a value or dashboard link.
+  - **Conditional Action Links**: Show/enable an Action Link **only** when a condition is met (e.g., enable "View Overdue Details" only if `Days > 30`).
+- **Master-Detail View Linking in Compound Layout**:
+  - Connects a **Master View** (Table, Pivot, Graph, Gauge, Funnel, Map) to one or more **Detail Views** (Table, Pivot, Graph) on the **same Analysis / Dashboard page** — clicking a data point/row in the Master dynamically filters/re-slices the Detail view with **no full page reload**.
+  - **2-Step Exact Configuration (MCQ)**:
+    1. **Master Column (Criteria -> Column Properties -> Interaction)**: Set Primary Interaction = **`Send Master-Detail Events`** and enter a **`Specify channel`** string (e.g., `ch_dept` — **case-sensitive**!).
+    2. **Detail View (Edit View -> View Properties)**: Check **`Listen to Master-Detail Events`** and enter the **exact same channel name** (`ch_dept`)! *(Common Trap: Detail view does NOT respond if channel spelling/case differs, or if the master column is not placed in an edge/prompt/section of the Master view!)*

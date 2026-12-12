@@ -551,6 +551,14 @@
           <span id="headerBipRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1 sm:px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
         </button>
 
+        <button id="headerOtbiRevisionBtn" type="button" title="Open OTBI Revision" class="flex items-center gap-1 sm:gap-1.5 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white text-xs font-semibold transition cursor-pointer shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          <span class="font-mono sm:font-sans text-[10px] sm:text-xs tracking-tight"><span class="lg:hidden">OTBI</span><span class="hidden lg:inline">OTBI Revision</span></span>
+          <span id="headerOtbiRevisionCount" class="font-mono text-[10px] font-semibold bg-zinc-800 text-zinc-400 px-1 sm:px-1.5 py-0.2 rounded-full border border-zinc-700">0</span>
+        </button>
+
         <div class="relative hidden sm:block w-36 md:w-48">
           <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
           <input 
@@ -660,6 +668,23 @@
           <span id="sidebarBipRevisionCount" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">0</span>
         </button>
 
+        <button id="sidebarOtbiRevisionBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarOtbiRevisionIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarOtbiRevisionTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>OTBI Revision</span>
+                <span id="sidebarOtbiRevisionDot" class="hidden w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarOtbiRevisionCount" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">0</span>
+        </button>
+
         <button id="sidebarPracticalsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarPracticalsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
@@ -733,6 +758,25 @@
           <span id="sidebarBipMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">60 Qs</span>
         </button>
 
+        <button id="sidebarOtbiMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarOtbiMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarOtbiMcqsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>OTBI Practice MCQs</span>
+                <span id="sidebarOtbiMcqsDot" class="hidden w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarOtbiMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">94 Qs</span>
+        </button>
+
         <button id="sidebarMockExamBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
           <div class="flex items-center gap-2.5 min-w-0">
             <div id="sidebarMockExamIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
@@ -769,12 +813,13 @@
         </button>
       </div>
 
-      <!-- Track Switcher: SQL vs PL/SQL vs BIP -->
+      <!-- Track Switcher: SQL vs PL/SQL vs BIP vs OTBI -->
       <div class="px-3 pt-2.5 pb-1">
-        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900/90 border border-zinc-800">
-          <button id="trackSqlBtn" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SQL (16)</button>
-          <button id="trackPlsqlBtn" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">PL/SQL (11)</button>
-          <button id="trackBipBtn" type="button" class="px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">BIP (6)</button>
+        <div class="flex items-center gap-0.5 p-1 rounded-xl bg-zinc-900/90 border border-zinc-800">
+          <button id="trackSqlBtn" type="button" class="flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">SQL (16)</button>
+          <button id="trackPlsqlBtn" type="button" class="flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">PL/SQL (11)</button>
+          <button id="trackBipBtn" type="button" class="flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">BIP (6)</button>
+          <button id="trackOtbiBtn" type="button" class="flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent">OTBI (4)</button>
         </div>
       </div>
 
@@ -1441,7 +1486,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1796551911983"></script>
+  <script src="topics-data.js?v=1797059262800"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1486,24 +1531,32 @@
       const sqlTotal = topics.filter(t => (t.track || 'SQL') === 'SQL').length;
       const plsqlTotal = topics.filter(t => t.track === 'PLSQL').length;
       const bipTotal = topics.filter(t => t.track === 'BIP').length;
+      const otbiTotal = topics.filter(t => t.track === 'OTBI').length;
 
       const trackSqlBtn = document.getElementById('trackSqlBtn');
       const trackPlsqlBtn = document.getElementById('trackPlsqlBtn');
       const trackBipBtn = document.getElementById('trackBipBtn');
+      const trackOtbiBtn = document.getElementById('trackOtbiBtn');
       if (trackSqlBtn && trackPlsqlBtn && trackBipBtn) {
         trackSqlBtn.textContent = `SQL (${sqlTotal})`;
         trackPlsqlBtn.textContent = `PL/SQL (${plsqlTotal})`;
         trackBipBtn.textContent = `BIP (${bipTotal})`;
-        const inactiveTrackCls = "px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent";
+        if (trackOtbiBtn) trackOtbiBtn.textContent = `OTBI (${otbiTotal})`;
+        const inactiveTrackCls = "flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer text-zinc-400 hover:text-white border border-transparent";
         trackSqlBtn.className = window.activeTrack === 'SQL'
-          ? "px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+          ? "flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
           : inactiveTrackCls;
         trackPlsqlBtn.className = window.activeTrack === 'PLSQL'
-          ? "px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-sky-500/15 text-sky-400 border border-sky-500/30"
+          ? "flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer bg-sky-500/15 text-sky-400 border border-sky-500/30"
           : inactiveTrackCls;
         trackBipBtn.className = window.activeTrack === 'BIP'
-          ? "px-1.5 py-1.5 rounded-lg text-[11px] font-semibold transition cursor-pointer bg-violet-500/15 text-violet-400 border border-violet-500/30"
+          ? "flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer bg-violet-500/15 text-violet-400 border border-violet-500/30"
           : inactiveTrackCls;
+        if (trackOtbiBtn) {
+          trackOtbiBtn.className = window.activeTrack === 'OTBI'
+            ? "flex-1 min-w-0 text-center whitespace-nowrap px-1 py-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer bg-rose-500/15 text-rose-400 border border-rose-500/30"
+            : inactiveTrackCls;
+        }
       }
 
       const footCountEl = document.getElementById('sidebarTopicCountBadge');
@@ -1587,6 +1640,20 @@
         isPlsqlMcqsActive, 'sky'
       );
 
+      const isOtbiMcqsActive = Boolean(window.isOtbiMcqsActive);
+      const sOtbiMcqsBadge = document.getElementById('sidebarOtbiMcqsBadge');
+      if (sOtbiMcqsBadge) {
+        sOtbiMcqsBadge.textContent = `${(window.STAGE_GATE_OTBI_MCQS || []).length || 94} Qs`;
+      }
+      applySidebarBtnState(
+        document.getElementById('sidebarOtbiMcqsBtn'),
+        document.getElementById('sidebarOtbiMcqsIconBox'),
+        document.getElementById('sidebarOtbiMcqsTitle'),
+        document.getElementById('sidebarOtbiMcqsDot'),
+        sOtbiMcqsBadge,
+        isOtbiMcqsActive, 'rose'
+      );
+
       const isMockExamActive = Boolean(window.isMockExamActive);
       applySidebarBtnState(
         document.getElementById('sidebarMockExamBtn'),
@@ -1597,7 +1664,7 @@
         isMockExamActive, 'amber'
       );
 
-      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
       applySidebarBtnState(
         document.getElementById('sidebarErpBtn'),
         document.getElementById('sidebarErpIconBox'),
@@ -1622,6 +1689,7 @@
       const isSqlRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'SQL');
       const isPlsqlRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'PLSQL');
       const isBipRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'BIP');
+      const isOtbiRevActive = Boolean(window.isHardRevisionActive && window.activeRevisionView === 'OTBI');
 
       function applySidebarBtnState(btn, iconBox, titleEl, dotEl, badgeEl, active, color) {
         if (!btn) return;
@@ -1631,21 +1699,24 @@
             violet: "from-violet-950/60 border-violet-500/60 shadow-violet-950/40",
             teal: "from-teal-950/60 border-teal-500/60 shadow-teal-950/40",
             emerald: "from-emerald-950/60 border-emerald-500/60 shadow-emerald-950/40",
-            amber: "from-amber-950/60 border-amber-500/60 shadow-amber-950/40"
+            amber: "from-amber-950/60 border-amber-500/60 shadow-amber-950/40",
+            rose: "from-rose-950/60 border-rose-500/60 shadow-rose-950/40"
           };
           const iconMap = {
             sky: "bg-sky-500/20 text-sky-400 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-400 border-violet-500/40",
             teal: "bg-teal-500/20 text-teal-400 border-teal-500/40",
             emerald: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
-            amber: "bg-amber-500/20 text-amber-400 border-amber-500/40"
+            amber: "bg-amber-500/20 text-amber-400 border-amber-500/40",
+            rose: "bg-rose-500/20 text-rose-400 border-rose-500/40"
           };
           const badgeMap = {
             sky: "bg-sky-500/20 text-sky-300 border-sky-500/40",
             violet: "bg-violet-500/20 text-violet-300 border-violet-500/40",
             teal: "bg-teal-500/20 text-teal-300 border-teal-500/40",
             emerald: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-            amber: "bg-amber-500/20 text-amber-300 border-amber-500/40"
+            amber: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+            rose: "bg-rose-500/20 text-rose-300 border-rose-500/40"
           };
           btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-gradient-to-r via-zinc-900 to-zinc-900 border text-white shadow-lg cursor-pointer ${btnMap[color] || btnMap.emerald}`;
           if (iconBox) iconBox.className = `w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border ${iconMap[color] || iconMap.emerald}`;
@@ -1685,18 +1756,28 @@
         document.getElementById('sidebarBipRevisionCount'),
         isBipRevActive, 'violet'
       );
+      applySidebarBtnState(
+        document.getElementById('sidebarOtbiRevisionBtn'),
+        document.getElementById('sidebarOtbiRevisionIconBox'),
+        document.getElementById('sidebarOtbiRevisionTitle'),
+        document.getElementById('sidebarOtbiRevisionDot'),
+        document.getElementById('sidebarOtbiRevisionCount'),
+        isOtbiRevActive, 'rose'
+      );
 
       function applyHeaderRevBtnState(btn, badge, active, color) {
         if (!btn) return;
         const activeBtnMap = {
           sky: "bg-sky-500/20 hover:bg-sky-500/30 border-sky-400 text-sky-300",
           violet: "bg-violet-500/20 hover:bg-violet-500/30 border-violet-400 text-violet-300",
-          emerald: "bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400 text-emerald-300"
+          emerald: "bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400 text-emerald-300",
+          rose: "bg-rose-500/20 hover:bg-rose-500/30 border-rose-400 text-rose-300"
         };
         const activeBadgeMap = {
           sky: "bg-sky-500/30 text-sky-200 border-sky-500/40",
           violet: "bg-violet-500/30 text-violet-200 border-violet-500/40",
-          emerald: "bg-emerald-500/30 text-emerald-200 border-emerald-500/40"
+          emerald: "bg-emerald-500/30 text-emerald-200 border-emerald-500/40",
+          rose: "bg-rose-500/30 text-rose-200 border-rose-500/40"
         };
         btn.className = active
           ? `flex items-center gap-1 sm:gap-1.5 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer shrink-0 shadow-sm ${activeBtnMap[color] || activeBtnMap.emerald}`
@@ -1711,6 +1792,7 @@
       applyHeaderRevBtnState(document.getElementById('headerSqlRevisionBtn'), document.getElementById('headerSqlRevisionCount'), isSqlRevActive, 'emerald');
       applyHeaderRevBtnState(document.getElementById('headerPlsqlRevisionBtn'), document.getElementById('headerPlsqlRevisionCount'), isPlsqlRevActive, 'sky');
       applyHeaderRevBtnState(document.getElementById('headerBipRevisionBtn'), document.getElementById('headerBipRevisionCount'), isBipRevActive, 'violet');
+      applyHeaderRevBtnState(document.getElementById('headerOtbiRevisionBtn'), document.getElementById('headerOtbiRevisionCount'), isOtbiRevActive, 'rose');
 
       topics.forEach((topic, idx) => {
         const topicTrack = topic.track || 'SQL';
@@ -1723,12 +1805,13 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isMockExamActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isMockExamActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
-        const activeBorder = isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400');
-        const activeText = isBip ? 'text-violet-400' : (isPlsql ? 'text-sky-400' : 'text-emerald-400');
-        const activeDot = isBip ? 'bg-violet-400' : (isPlsql ? 'bg-sky-400' : 'bg-emerald-400');
+        const isOtbi = topicTrack === 'OTBI';
+        const activeBorder = isOtbi ? 'border-rose-400' : (isBip ? 'border-violet-400' : (isPlsql ? 'border-sky-400' : 'border-emerald-400'));
+        const activeText = isOtbi ? 'text-rose-400' : (isBip ? 'text-violet-400' : (isPlsql ? 'text-sky-400' : 'text-emerald-400'));
+        const activeDot = isOtbi ? 'bg-rose-400' : (isBip ? 'bg-violet-400' : (isPlsql ? 'bg-sky-400' : 'bg-emerald-400'));
         btn.className = `w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition flex items-center justify-between gap-2 ${
           isActive 
             ? `bg-zinc-900 text-white font-semibold border-l-2 ${activeBorder} pl-3` 
@@ -1849,6 +1932,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
@@ -1878,6 +1962,11 @@
         const bipPos = bipList.indexOf(topic) + 1;
         topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400';
         topicBadge.textContent = `BIP • TOPIC ${bipPos} OF ${bipList.length}`;
+      } else if (topic.track === 'OTBI') {
+        const otbiList = topics.filter(t => t.track === 'OTBI');
+        const otbiPos = otbiList.indexOf(topic) + 1;
+        topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400';
+        topicBadge.textContent = `OTBI • TOPIC ${otbiPos} OF ${otbiList.length}`;
       } else if (topic.track === 'PLSQL') {
         const plsqlList = topics.filter(t => t.track === 'PLSQL');
         const plsqlPos = plsqlList.indexOf(topic) + 1;
@@ -1992,6 +2081,7 @@
     const trackSqlBtnEl = document.getElementById('trackSqlBtn');
     const trackPlsqlBtnEl = document.getElementById('trackPlsqlBtn');
     const trackBipBtnEl = document.getElementById('trackBipBtn');
+    const trackOtbiBtnEl = document.getElementById('trackOtbiBtn');
     if (trackSqlBtnEl) {
       trackSqlBtnEl.onclick = () => {
         window.activeTrack = 'SQL';
@@ -2007,6 +2097,12 @@
     if (trackBipBtnEl) {
       trackBipBtnEl.onclick = () => {
         window.activeTrack = 'BIP';
+        renderNav(searchInput.value || mobileSearchInput.value);
+      };
+    }
+    if (trackOtbiBtnEl) {
+      trackOtbiBtnEl.onclick = () => {
+        window.activeTrack = 'OTBI';
         renderNav(searchInput.value || mobileSearchInput.value);
       };
     }
@@ -2071,9 +2167,17 @@
           text += `**Answer:** ${letters[q.answer]} — ${q.explanation}\n\n`;
         });
         navigator.clipboard.writeText(text);
-      } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive) {
-        const activeMcqs = window.isSqlMcqsActive ? (window.STAGE_GATE_SQL_MCQS || []) : (window.isPlsqlMcqsActive ? (window.STAGE_GATE_PLSQL_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || []));
-        const bankTitle = window.isSqlMcqsActive ? 'SQL Practice MCQs' : (window.isPlsqlMcqsActive ? 'PL/SQL Practice MCQs' : 'BIP Practice MCQs');
+      } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive) {
+        const activeMcqs = window.isSqlMcqsActive
+          ? (window.STAGE_GATE_SQL_MCQS || [])
+          : (window.isPlsqlMcqsActive
+            ? (window.STAGE_GATE_PLSQL_MCQS || [])
+            : (window.isOtbiMcqsActive ? (window.STAGE_GATE_OTBI_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || [])));
+        const bankTitle = window.isSqlMcqsActive
+          ? 'SQL Practice MCQs'
+          : (window.isPlsqlMcqsActive
+            ? 'PL/SQL Practice MCQs'
+            : (window.isOtbiMcqsActive ? 'OTBI Practice MCQs' : 'BIP Practice MCQs'));
         const letters = ['A', 'B', 'C', 'D'];
         let text = `# Stage Gate - ${bankTitle}\n\n`;
         activeMcqs.forEach(q => {
@@ -2090,7 +2194,7 @@
       copyAllBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400 hidden sm:inline">Copied!</span>';
       lucide.createIcons();
       setTimeout(() => {
-        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isMockExamActive) ? 'Copy MCQs' : 'Copy Notes'));
+        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive || window.isMockExamActive) ? 'Copy MCQs' : 'Copy Notes'));
         copyAllBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">' + copyLabel + '</span>';
         lucide.createIcons();
       }, 2000);
@@ -3478,7 +3582,8 @@
       const sqlCount = result.filter(t => t.track === 'SQL').reduce((sum, t) => sum + t.concepts.length, 0);
       const plsqlCount = result.filter(t => t.track === 'PLSQL').reduce((sum, t) => sum + t.concepts.length, 0);
       const bipCount = result.filter(t => t.track === 'BIP').reduce((sum, t) => sum + t.concepts.length, 0);
-      return { topics: result, totalCount: totalCount, sqlCount: sqlCount, plsqlCount: plsqlCount, bipCount: bipCount };
+      const otbiCount = result.filter(t => t.track === 'OTBI').reduce((sum, t) => sum + t.concepts.length, 0);
+      return { topics: result, totalCount: totalCount, sqlCount: sqlCount, plsqlCount: plsqlCount, bipCount: bipCount, otbiCount: otbiCount };
     }
 
     window.updateHardRevisionBadges = function() {
@@ -3489,12 +3594,16 @@
       const sPlsql = document.getElementById('sidebarPlsqlRevisionCount');
       const hBip = document.getElementById('headerBipRevisionCount');
       const sBip = document.getElementById('sidebarBipRevisionCount');
+      const hOtbi = document.getElementById('headerOtbiRevisionCount');
+      const sOtbi = document.getElementById('sidebarOtbiRevisionCount');
       if (hSql) hSql.textContent = data.sqlCount;
       if (sSql) sSql.textContent = data.sqlCount;
       if (hPlsql) hPlsql.textContent = data.plsqlCount;
       if (sPlsql) sPlsql.textContent = data.plsqlCount;
       if (hBip) hBip.textContent = data.bipCount;
       if (sBip) sBip.textContent = data.bipCount;
+      if (hOtbi) hOtbi.textContent = data.otbiCount;
+      if (sOtbi) sOtbi.textContent = data.otbiCount;
       return data;
     };
 
@@ -3553,6 +3662,7 @@
         if (jump.mcqType === 'SQL') loadSqlMcqsView(false);
         else if (jump.mcqType === 'PLSQL') loadPlsqlMcqsView(false);
         else if (jump.mcqType === 'BIP') loadBipMcqsView(false);
+        else if (jump.mcqType === 'OTBI') loadOtbiMcqsView(false);
         else if (jump.mcqType === 'MOCK') loadMockExamView(false);
         window.lastRevisionJump = null;
         setTimeout(() => {
@@ -3948,17 +4058,18 @@
     };
 
     window.loadHardRevision = function(shouldScroll = true, targetCardId = null, fallbackScrollY = null) {
-      const revTrack = (window.activeRevisionView === 'BIP') ? 'BIP' : ((window.activeRevisionView === 'PLSQL') ? 'PLSQL' : 'SQL');
+      const revTrack = (window.activeRevisionView === 'OTBI') ? 'OTBI' : ((window.activeRevisionView === 'BIP') ? 'BIP' : ((window.activeRevisionView === 'PLSQL') ? 'PLSQL' : 'SQL'));
       window.activeRevisionView = revTrack;
       window.isHardRevisionActive = true;
       window.isPracticalsActive = false;
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
-      const hashName = revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision');
+      const hashName = revTrack === 'OTBI' ? 'otbi-revision' : (revTrack === 'BIP' ? 'bip-revision' : (revTrack === 'PLSQL' ? 'plsql-revision' : 'sql-revision'));
       try {
         localStorage.setItem('stage_gate_active_view', hashName);
         if (history.replaceState) {
@@ -3970,18 +4081,22 @@
       const data = getAllHighlightsData();
       const firstPlsqlIdx = topics.findIndex(t => t.track === 'PLSQL');
       const firstBipIdx = topics.findIndex(t => t.track === 'BIP');
+      const firstOtbiIdx = topics.findIndex(t => t.track === 'OTBI');
       const isPlsqlView = revTrack === 'PLSQL';
       const isBipView = revTrack === 'BIP';
+      const isOtbiView = revTrack === 'OTBI';
       const filteredRevTopics = data.topics.filter(t => t.track === revTrack);
 
       topicBadge.classList.remove('hidden');
-      topicBadge.className = isBipView
-        ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400'
-        : (isPlsqlView
-            ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-400'
-            : 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400');
-      topicBadge.textContent = isBipView ? 'BIP BOOKMARKS' : (isPlsqlView ? 'PL/SQL BOOKMARKS' : 'SQL BOOKMARKS');
-      currentTopicTitle.textContent = isBipView ? 'BIP Revision' : (isPlsqlView ? 'PL/SQL Revision' : 'SQL Revision');
+      topicBadge.className = isOtbiView
+        ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400'
+        : (isBipView
+          ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-violet-500/10 border border-violet-500/20 text-violet-400'
+          : (isPlsqlView
+              ? 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-400'
+              : 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'));
+      topicBadge.textContent = isOtbiView ? 'OTBI BOOKMARKS' : (isBipView ? 'BIP BOOKMARKS' : (isPlsqlView ? 'PL/SQL BOOKMARKS' : 'SQL BOOKMARKS'));
+      currentTopicTitle.textContent = isOtbiView ? 'OTBI Revision' : (isBipView ? 'BIP Revision' : (isPlsqlView ? 'PL/SQL Revision' : 'SQL Revision'));
       if (downloadRevisionBtn) {
         downloadRevisionBtn.classList.remove('hidden');
         downloadRevisionBtn.classList.add('flex');
@@ -3992,12 +4107,12 @@
       renderNav(); // Updates active styles in sidebar
 
       if (filteredRevTopics.length === 0) {
-        const emptyStartIdx = (isBipView && firstBipIdx !== -1) ? firstBipIdx : ((isPlsqlView && firstPlsqlIdx !== -1) ? firstPlsqlIdx : 0);
-        const trackNiceName = isBipView ? 'BIP' : (isPlsqlView ? 'PL/SQL' : 'SQL');
+        const emptyStartIdx = (isOtbiView && firstOtbiIdx !== -1) ? firstOtbiIdx : ((isBipView && firstBipIdx !== -1) ? firstBipIdx : ((isPlsqlView && firstPlsqlIdx !== -1) ? firstPlsqlIdx : 0));
+        const trackNiceName = isOtbiView ? 'OTBI' : (isBipView ? 'BIP' : (isPlsqlView ? 'PL/SQL' : 'SQL'));
         const emptyBtnLabel = `Browse ${trackNiceName} Topics →`;
         const emptyTitle = `Your ${trackNiceName} Revision Sheet is Empty`;
-        const iconAccent = isBipView ? 'bg-violet-500/10 border-violet-500/20 text-violet-400' : (isPlsqlView ? 'bg-sky-500/10 border-sky-500/20 text-sky-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400');
-        const btnAccent = isBipView ? 'bg-violet-500 hover:bg-violet-400 text-black' : (isPlsqlView ? 'bg-sky-500 hover:bg-sky-400 text-black' : 'bg-emerald-500 hover:bg-emerald-400 text-black');
+        const iconAccent = isOtbiView ? 'bg-rose-500/10 border-rose-500/20 text-rose-400' : (isBipView ? 'bg-violet-500/10 border-violet-500/20 text-violet-400' : (isPlsqlView ? 'bg-sky-500/10 border-sky-500/20 text-sky-400' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'));
+        const btnAccent = isOtbiView ? 'bg-rose-500 hover:bg-rose-400 text-black' : (isBipView ? 'bg-violet-500 hover:bg-violet-400 text-black' : (isPlsqlView ? 'bg-sky-500 hover:bg-sky-400 text-black' : 'bg-emerald-500 hover:bg-emerald-400 text-black'));
         contentContainer.innerHTML = `
           <div class="py-12 px-4 text-center rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col items-center justify-center my-6">
             <div class="w-14 h-14 rounded-2xl border flex items-center justify-center mb-4 ${iconAccent}">
@@ -4199,9 +4314,11 @@
     const headerSqlRevBtn = document.getElementById('headerSqlRevisionBtn');
     const headerPlsqlRevBtn = document.getElementById('headerPlsqlRevisionBtn');
     const headerBipRevBtn = document.getElementById('headerBipRevisionBtn');
+    const headerOtbiRevBtn = document.getElementById('headerOtbiRevisionBtn');
     const sidebarSqlRevBtn = document.getElementById('sidebarSqlRevisionBtn');
     const sidebarPlsqlRevBtn = document.getElementById('sidebarPlsqlRevisionBtn');
     const sidebarBipRevBtn = document.getElementById('sidebarBipRevisionBtn');
+    const sidebarOtbiRevBtn = document.getElementById('sidebarOtbiRevisionBtn');
 
     function openRevisionTrack(track) {
       if (window.lastRevisionJump && window.lastRevisionJump.revTrack === track) {
@@ -4215,9 +4332,11 @@
     if (headerSqlRevBtn) headerSqlRevBtn.addEventListener('click', () => openRevisionTrack('SQL'));
     if (headerPlsqlRevBtn) headerPlsqlRevBtn.addEventListener('click', () => openRevisionTrack('PLSQL'));
     if (headerBipRevBtn) headerBipRevBtn.addEventListener('click', () => openRevisionTrack('BIP'));
+    if (headerOtbiRevBtn) headerOtbiRevBtn.addEventListener('click', () => openRevisionTrack('OTBI'));
     if (sidebarSqlRevBtn) sidebarSqlRevBtn.addEventListener('click', () => { openRevisionTrack('SQL'); closeSidebar(); });
     if (sidebarPlsqlRevBtn) sidebarPlsqlRevBtn.addEventListener('click', () => { openRevisionTrack('PLSQL'); closeSidebar(); });
     if (sidebarBipRevBtn) sidebarBipRevBtn.addEventListener('click', () => { openRevisionTrack('BIP'); closeSidebar(); });
+    if (sidebarOtbiRevBtn) sidebarOtbiRevBtn.addEventListener('click', () => { openRevisionTrack('OTBI'); closeSidebar(); });
 
     // Restore active view (Topic, SQL/PLSQL/BIP Revision, or Practicals) across page reloads
     function restoreInitialView() {
@@ -4236,11 +4355,17 @@
       } else if (hash === 'bip-revision') {
         loadRevisionSheet('BIP', true);
         restored = true;
+      } else if (hash === 'otbi-revision') {
+        loadRevisionSheet('OTBI', true);
+        restored = true;
       } else if (hash === 'practicals') {
         loadPracticalsView();
         restored = true;
       } else if (hash === 'bip-mcqs') {
         loadBipMcqsView();
+        restored = true;
+      } else if (hash === 'otbi-mcqs') {
+        loadOtbiMcqsView();
         restored = true;
       } else if (hash === 'sql-mcqs') {
         loadSqlMcqsView();
@@ -4270,11 +4395,17 @@
         } else if (savedView === 'bip-revision') {
           loadRevisionSheet('BIP', true);
           restored = true;
+        } else if (savedView === 'otbi-revision') {
+          loadRevisionSheet('OTBI', true);
+          restored = true;
         } else if (savedView === 'practicals') {
           loadPracticalsView();
           restored = true;
         } else if (savedView === 'bip-mcqs') {
           loadBipMcqsView();
+          restored = true;
+        } else if (savedView === 'otbi-mcqs') {
+          loadOtbiMcqsView();
           restored = true;
         } else if (savedView === 'sql-mcqs') {
           loadSqlMcqsView();
@@ -4418,6 +4549,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
 
@@ -4525,6 +4657,7 @@
     const sidebarSqlMcqsBtn = document.getElementById('sidebarSqlMcqsBtn');
     const sidebarPlsqlMcqsBtn = document.getElementById('sidebarPlsqlMcqsBtn');
     const sidebarBipMcqsBtn = document.getElementById('sidebarBipMcqsBtn');
+    const sidebarOtbiMcqsBtn = document.getElementById('sidebarOtbiMcqsBtn');
     const sidebarMockExamBtn = document.getElementById('sidebarMockExamBtn');
     const sidebarErpBtn = document.getElementById('sidebarErpBtn');
 
@@ -4554,6 +4687,12 @@
     if (sidebarBipMcqsBtn) {
       sidebarBipMcqsBtn.addEventListener('click', () => {
         loadBipMcqsView();
+        closeSidebar();
+      });
+    }
+    if (sidebarOtbiMcqsBtn) {
+      sidebarOtbiMcqsBtn.addEventListener('click', () => {
+        loadOtbiMcqsView();
         closeSidebar();
       });
     }
@@ -4617,17 +4756,23 @@
         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400'
         : (cfg.accent === 'sky'
           ? 'bg-sky-500/20 text-sky-300 border border-sky-400'
-          : 'bg-violet-500/20 text-violet-300 border border-violet-400');
+          : (cfg.accent === 'rose'
+            ? 'bg-rose-500/20 text-rose-300 border border-rose-400'
+            : 'bg-violet-500/20 text-violet-300 border border-violet-400'));
       const topicPill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
         : (cfg.accent === 'sky'
           ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
-          : 'bg-violet-500/10 text-violet-400 border border-violet-500/20');
+          : (cfg.accent === 'rose'
+            ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+            : 'bg-violet-500/10 text-violet-400 border border-violet-500/20'));
       const scorePill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
         : (cfg.accent === 'sky'
           ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
-          : 'bg-violet-500/15 border-violet-500/30 text-violet-300');
+          : (cfg.accent === 'rose'
+            ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+            : 'bg-violet-500/15 border-violet-500/30 text-violet-300'));
 
       const filterBtnsHtml = topicsList.map(tp => {
         const isSel = curFilter === tp;
@@ -4779,6 +4924,7 @@
       window.isBipMcqsActive = true;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -4811,6 +4957,81 @@
         onRevealFn: 'toggleBipMcqsReveal',
         onResetFn: 'resetBipMcqs',
         onContextFn: 'openBipMcqContext'
+      }, scrollToTop);
+    }
+
+    window.otbiMcqTopicFilter = 'ALL';
+    window.otbiMcqRevealAll = false;
+    window.selectOtbiMcqOption = function(qId, optIdx) {
+      const answers = getMcqAnswersMap('stage_gate_otbi_mcq_answers');
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_otbi_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderOtbiMcqsContent(false);
+    };
+    window.filterOtbiMcqs = function(topicLabel) { window.otbiMcqTopicFilter = topicLabel; renderOtbiMcqsContent(true); };
+    window.toggleOtbiMcqsReveal = function() { window.otbiMcqRevealAll = !window.otbiMcqRevealAll; renderOtbiMcqsContent(false); };
+    window.resetOtbiMcqs = function() {
+      if (!confirm('Reset all your selected OTBI MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_otbi_mcq_answers'); } catch (e) {}
+      window.otbiMcqRevealAll = false;
+      renderOtbiMcqsContent(true);
+    };
+    window.openOtbiMcqContext = function(topicLabel, qId, conceptId) {
+      const m = (topicLabel || '').match(/^(\d+)\./);
+      const num = m ? parseInt(m[1], 10) : 1;
+      const otbiTopics = topics.map((t, i) => ({ t, i })).filter(x => x.t.track === 'OTBI');
+      const target = otbiTopics[num - 1] || otbiTopics[0];
+      const cm = (conceptId || '').match(/\.(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      if (target) {
+        jumpToConcept(target.i, conceptNum, {
+          mcqType: 'OTBI',
+          returnLabel: 'Return to OTBI MCQs',
+          cardId: qId ? `otbi-mcq-${qId}` : null,
+          scrollY: window.scrollY
+        });
+      }
+    };
+
+    function loadOtbiMcqsView(scrollToTop = true) {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = true;
+      window.isMockExamActive = false;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'otbi-mcqs');
+        if (history.replaceState) history.replaceState(null, '', '#otbi-mcqs');
+        else location.hash = 'otbi-mcqs';
+      } catch (e) {}
+      const mcqs = window.STAGE_GATE_OTBI_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-400';
+      topicBadge.textContent = `FUSION OTBI • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'OTBI Practice MCQs';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderOtbiMcqsContent(scrollToTop);
+    }
+
+    function renderOtbiMcqsContent(scrollToTop = false) {
+      renderInteractiveMcqBank({
+        mcqs: window.STAGE_GATE_OTBI_MCQS || [],
+        storageKey: 'stage_gate_otbi_mcq_answers',
+        filterKey: 'otbiMcqTopicFilter',
+        revealKey: 'otbiMcqRevealAll',
+        accent: 'rose',
+        idPrefix: 'otbi-mcq',
+        onSelectFn: 'selectOtbiMcqOption',
+        onFilterFn: 'filterOtbiMcqs',
+        onRevealFn: 'toggleOtbiMcqsReveal',
+        onResetFn: 'resetOtbiMcqs',
+        onContextFn: 'openOtbiMcqContext'
       }, scrollToTop);
     }
 
@@ -4853,6 +5074,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = true;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -4927,6 +5149,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = true;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -5092,6 +5315,7 @@
       window.isBipMcqsActive = false;
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
       window.isMockExamActive = true;
       hideRevisionReturnButton();
       try {
@@ -5302,10 +5526,14 @@
         if (!window.isHardRevisionActive || window.activeRevisionView !== 'PLSQL') loadRevisionSheet('PLSQL', true);
       } else if (hash === 'bip-revision') {
         if (!window.isHardRevisionActive || window.activeRevisionView !== 'BIP') loadRevisionSheet('BIP', true);
+      } else if (hash === 'otbi-revision') {
+        if (!window.isHardRevisionActive || window.activeRevisionView !== 'OTBI') loadRevisionSheet('OTBI', true);
       } else if (hash === 'practicals') {
         if (!window.isPracticalsActive) loadPracticalsView();
       } else if (hash === 'bip-mcqs') {
         if (!window.isBipMcqsActive) loadBipMcqsView();
+      } else if (hash === 'otbi-mcqs') {
+        if (!window.isOtbiMcqsActive) loadOtbiMcqsView();
       } else if (hash === 'sql-mcqs') {
         if (!window.isSqlMcqsActive) loadSqlMcqsView();
       } else if (hash === 'plsql-mcqs') {
@@ -5314,7 +5542,7 @@
         if (!window.isMockExamActive) loadMockExamView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isMockExamActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isOtbiMcqsActive || window.isMockExamActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }
