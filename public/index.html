@@ -1489,7 +1489,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1797060802064"></script>
+  <script src="topics-data.js?v=1797070680994"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1856,6 +1856,18 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
+    }
+
+    function formatMcqInline(str) {
+      return escapeHtml(str).replace(
+        /`([^`\n]+)`|(?<!\*)\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*(?!\*)/g,
+        (match, codeText, boldText) => {
+          if (codeText !== undefined) {
+            return `<code class="px-1 py-0.5 rounded bg-zinc-800/80 border border-zinc-700/60 text-amber-300 font-mono text-[0.88em]">${codeText}</code>`;
+          }
+          return `<strong class="text-white font-semibold">${boldText}</strong>`;
+        }
+      );
     }
 
     function injectConceptExamples(examples) {
@@ -4807,7 +4819,7 @@
           return `
             <button type="button" onclick="${cfg.onSelectFn}(${q.id}, ${idx})" class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${cls}">
               <span class="w-5 h-5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
-              <span class="leading-relaxed">${escapeHtml(opt)}</span>
+              <span class="leading-relaxed">${formatMcqInline(opt)}</span>
             </button>
           `;
         }).join('');
@@ -4823,7 +4835,7 @@
             <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-sky-400'}">
               ${hasPicked ? (picked === q.answer ? 'Correct! ' : `Incorrect (Answer: ${letters[q.answer]}). `) : `Answer: ${letters[q.answer]} — `}
             </span>
-            ${escapeHtml(q.explanation)}
+            ${formatMcqInline(q.explanation)}
           </div>
         ` : '';
 
@@ -4845,7 +4857,7 @@
                 </button>
               </div>
             </div>
-            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${escapeHtml(q.question)}</div>
+            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${formatMcqInline(q.question)}</div>
             ${codeHtml}
             <div class="space-y-2 pt-1">${optionsHtml}</div>
             ${explainHtml}
@@ -5392,7 +5404,7 @@
           return `
             <button type="button" ${submitted ? 'disabled' : `onclick="selectMockOption(${q.slot}, ${idx})"`} class="w-full text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${submitted ? 'cursor-default' : 'cursor-pointer'} ${cls}">
               <span class="w-5 h-5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeCls}">${letters[idx]}</span>
-              <span class="leading-relaxed">${escapeHtml(opt)}</span>
+              <span class="leading-relaxed">${formatMcqInline(opt)}</span>
             </button>
           `;
         }).join('');
@@ -5418,7 +5430,7 @@
             <span class="font-bold ${hasPicked ? (picked === q.answer ? 'text-emerald-400' : 'text-rose-400') : 'text-sky-400'}">
               ${hasPicked ? (picked === q.answer ? 'Correct! ' : `Incorrect (Answer: ${letters[q.answer]}). `) : `Skipped (Answer: ${letters[q.answer]}). `}
             </span>
-            ${escapeHtml(q.explanation)}
+            ${formatMcqInline(q.explanation)}
           </div>
         ` : '';
 
@@ -5428,7 +5440,7 @@
               <span class="font-bold text-sm text-white">Question ${q.slot}</span>
               ${headerRightHtml}
             </div>
-            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${escapeHtml(q.question)}</div>
+            <div class="text-sm text-zinc-100 font-medium leading-relaxed">${formatMcqInline(q.question)}</div>
             ${codeHtml}
             <div class="space-y-2 pt-1">${optionsHtml}</div>
             ${explainHtml}
