@@ -603,9 +603,9 @@
     <!-- Sidebar Navigation -->
     <aside 
       id="sidebar" 
-      class="fixed inset-y-0 left-0 z-50 w-72 lg:w-76 bg-black border-r border-zinc-800 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-in-out flex flex-col pt-2 lg:pt-0"
+      class="fixed inset-y-0 left-0 z-50 w-72 lg:w-76 bg-black border-r border-zinc-800 transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-[53px] lg:h-[calc(100vh-53px)] transition-transform duration-200 ease-in-out flex flex-col pt-2 lg:pt-0"
     >
-      <div class="lg:hidden flex justify-between items-center px-4 py-3 border-b border-zinc-800">
+      <div class="lg:hidden shrink-0 flex justify-between items-center px-4 py-3 border-b border-zinc-800">
         <div class="flex items-center gap-2">
           <span class="text-sm font-bold text-white tracking-tight">Stage Gate</span>
           <span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono">Menu</span>
@@ -615,6 +615,8 @@
         </button>
       </div>
 
+      <!-- Unified Scrollable Sidebar Area: Revision/MCQ views + Track Switcher + Topics -->
+      <div class="flex-1 overflow-y-auto min-h-0">
       <!-- Pinned Views: SQL Revision, PL/SQL Revision & Practical Questions (All uniform neutral until active) -->
       <div class="px-3 pt-3 pb-2.5 border-b border-zinc-800 space-y-1.5">
         <button id="sidebarSqlRevisionBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
@@ -823,12 +825,13 @@
         </div>
       </div>
 
-      <div class="p-3 flex-1 overflow-y-auto space-y-1" id="topicsNav">
+      <div class="p-3 space-y-1" id="topicsNav">
         <!-- Injected via JS -->
       </div>
+      </div>
 
-      <div class="p-3 border-t border-zinc-800 text-[11px] text-zinc-500 flex items-center justify-between gap-2">
-        <span class="truncate">Oracle 19c · Fusion BIP</span>
+      <div class="shrink-0 p-3 border-t border-zinc-800 text-[11px] text-zinc-500 flex items-center justify-between gap-2">
+        <span class="truncate">Oracle 19c · Fusion BIP · OTBI</span>
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="mobileDrawerAuthBtn" type="button" class="sm:hidden px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white text-[10px] font-medium cursor-pointer">Login</button>
           <span id="sidebarTopicCountBadge" class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 font-mono">33 Topics</span>
@@ -1486,7 +1489,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1797059262800"></script>
+  <script src="topics-data.js?v=1797060802064"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
