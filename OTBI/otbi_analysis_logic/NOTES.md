@@ -15,7 +15,11 @@
   2. **Column Format**: Hide column (`Hide` checkbox — keeps column in query for filtering/sorting/master-detail without displaying it!), **Suppress** vs **Repeat** duplicate values across rows, custom Heading/Folder text.
   3. **Data Format**: Treat text as HTML/plain, override numeric decimals, currency symbols, percentage, or custom Date masks.
   4. **Conditional Format**: Highlight cells/rows dynamically (red/green font or background) when a condition is true (`Revenue < 10000`).
-  5. **Interaction**: Set default click behavior separately for **Column Heading** (`Default` / `None`) and **Value** (`Default (Drill)` / `Action Links` / `Send Master-Detail Events` / `None`).
+  5. **Interaction**: Set click behavior separately for **Column Heading** (`Default` = standard heading behavior / `None` = disable heading clicks) and **Value**:
+     - `Default (Drill)`: Clicking a hierarchical/dimension value drills down to the next level in the hierarchy (e.g. `Year -> Quarter -> Month`).
+     - `None`: Disables all click interaction on the values (no drill, no popup).
+     - `Action Links`: Clicking opens the configured link/menu (*Navigate to BI Content*, *Web Page*, etc.).
+     - `Send Master-Detail Events`: Clicking broadcasts the value on a named **Channel** to update linked Detail views.
   6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
 
 ## 2. Calculated Item vs. Calculated Measure vs. New Group
