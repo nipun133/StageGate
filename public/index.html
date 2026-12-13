@@ -1489,7 +1489,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1797070680994"></script>
+  <script src="topics-data.js?v=1797154132934"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4741,19 +4741,19 @@
       const curFilter = window[cfg.filterKey] || 'ALL';
       const revealAll = Boolean(window[cfg.revealKey]);
 
+      const baseFiltered = curFilter === 'ALL'
+        ? mcqs
+        : mcqs.filter(q => q.topic === curFilter);
+
       let answeredCount = 0;
       let correctCount = 0;
-      mcqs.forEach(q => {
+      baseFiltered.forEach(q => {
         const picked = answers[String(q.id)];
         if (picked !== undefined && picked !== null) {
           answeredCount++;
           if (picked === q.answer) correctCount++;
         }
       });
-
-      const baseFiltered = curFilter === 'ALL'
-        ? mcqs
-        : mcqs.filter(q => q.topic === curFilter);
 
       function getMcqSortRank(q) {
         const picked = answers[String(q.id)];
@@ -4797,7 +4797,7 @@
       }).join('');
 
       const letters = ['A', 'B', 'C', 'D'];
-      const cardsHtml = filtered.map(q => {
+      const cardsHtml = filtered.map((q, qPos) => {
         const picked = answers[String(q.id)];
         const hasPicked = picked !== undefined && picked !== null;
         const showAnswer = hasPicked || revealAll;
@@ -4847,7 +4847,7 @@
           <div class="rounded-xl bg-zinc-950 border border-zinc-800/80 p-4 sm:p-5 shadow space-y-3" id="${cfg.idPrefix}-${q.id}">
             <div class="flex items-center justify-between gap-2 border-b border-zinc-800/70 pb-2">
               <div class="flex items-center gap-2">
-                <span class="font-bold text-sm text-white">Question ${q.id}</span>
+                <span class="font-bold text-sm text-white whitespace-nowrap">Question ${qPos + 1}/${filtered.length}</span>
               </div>
               <div class="flex items-center gap-1.5 flex-wrap justify-end">
                 ${topicBadgeHtml}
@@ -4871,7 +4871,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 text-xs font-mono">
                 <span class="px-2.5 py-1 rounded-lg border font-bold ${scorePill}">Score: ${correctCount}/${answeredCount}</span>
-                <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Progress: ${answeredCount}/${mcqs.length}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-400">Progress: ${answeredCount}/${baseFiltered.length}</span>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="${cfg.onRevealFn}()" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${revealAll ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-700'}">
