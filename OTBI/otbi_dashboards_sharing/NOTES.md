@@ -19,7 +19,7 @@
   - **Condition**: Attaches an Analysis/Condition so the **entire Section is hidden** unless the condition evaluates to True (e.g., hide "Overdue Escalations" section completely if overdue row count = 0!).
   - **Horizontal Layout**: Aligns items inside one section side-by-side horizontally instead of stacked vertically.
   - **Drill in Place vs New Window**: Controls whether drilling on an analysis replaces content inside that dashboard frame or opens separately.
-- **Dashboard Objects Palette (Left Pane)**: Includes **Column**, **Section**, **Alert Section**, **Action Link**, **Action Link Menu**, **Link or Image**, **Embedded Content** (`iframe`/URL), **Text**, and **Folder**.
+- **Dashboard Objects Palette (Left Pane)**: Includes **Column**, **Section**, **Alert Section** *(displays active BI Agent alerts)*, **Action Link**, **Action Link Menu**, **Link or Image**, **Embedded Content** (`iframe`/URL), **Text**, and **Folder** *(embeds a browsable Catalog folder list on the page)*.
 
 ## 3. Action Links, Action Link Menus & Custom Layouts
 - **Dashboard Action Links & Action Link Menus**:

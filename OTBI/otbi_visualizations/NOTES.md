@@ -18,12 +18,12 @@
 - **Pivot Table View**: Cross-tabulation matrix summarizing numeric measures across both **Row** and **Column** dimensions.
   - **6 Drop Targets in Pivot Table Layout**:
     1. **Pivot Table Prompts**: Interactive dropdown filter above the matrix.
-    2. **Sections**: Repeats separate pivot tables per member (with optional *Show as Slider*!).
+    2. **Sections**: Repeats separate pivot tables per member (with optional *Show as Slider* — turns section values into an interactive slider bar instead of stacked tables!).
     3. **Columns**: Dimension headers running horizontally across the top.
     4. **Rows**: Dimension headers running vertically down the left side.
     5. **Measures**: Numeric metrics in the body cells *(includes `Measure Labels` element allowing multiple metrics across columns or rows)*.
     6. **Excluded**: Columns kept in the query (e.g. for sorting/filtering) without displaying inside that Pivot Table.
-  - **Pivot Table Exam Classics**: Supports **Show Data As -> Percent of Row / Column / Parent**, **New Calculated Item**, and **Display Results -> Only** vs running totals.
+  - **Pivot Table Exam Classics**: Supports **Show Data As -> Percent of Row / Column / Parent**, **New Calculated Item**, and **Totals** placement (`Before` / `After` / `None`).
 
 ## 3. Comparison & Trend Graphs (Bar, Line, Area)
 - **Bar Graph**: Compares discrete categorical values or quantities across groups.

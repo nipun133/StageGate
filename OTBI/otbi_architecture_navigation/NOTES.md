@@ -22,7 +22,7 @@
   4. **Fusion Transactional Database**: Live Oracle DB tables queried in real time.
 - **Native Fusion Security (RBAC)**:
   - OTBI automatically enforces **Functional Security** (which Subject Areas you can see) and **Data Security** (row-level security via Fusion Roles & Data Access Sets — e.g., managers see only their BU/employees).
-  - **Catalog Security**: Object/folder access is controlled via **Permissions** (`Read`, `Write`, `Delete`, `Run`, `Full Control`).
+  - **Catalog Security**: Object/folder access is controlled via **Permissions** (`Read` = view, `Run` = execute without editing definition, `Write` = edit, `Delete`, `Full Control` = full edit + delete + manage permissions).
 
 ## 3. Subject Areas, Dimensions, Facts & Cross-Subject Area Joins
 - **Subject Area**: A pre-packaged, business-process-aligned logical star schema (e.g., *Payables Invoices - Transactions Real Time*, *Workforce Management - Worker Assignment Real Time*).

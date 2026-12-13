@@ -4,7 +4,7 @@
 - **Columns in Analysis (Criteria Tab)**:
   - Drag columns from Subject Areas into **Selected Columns**. Duplicate columns can be added twice (e.g., once as raw `Salary` and once as `% of Total`).
 - **Sorting Values in Views**:
-  - Click column gear -> **Sort**: `Sort Ascending`, `Sort Descending`, `Add Ascending Sort` / `Add Descending Sort` (multi-column tie-breaker sorting!), or `Clear All Sorts`.
+  - Click column gear -> **Sort**: `Sort Ascending` / `Sort Descending` (**replaces** existing sorts), `Add Ascending Sort` / `Add Descending Sort` (**appends** multi-column tie-breaker sorts), or `Clear All Sorts`.
   - Sorting in **Criteria** sets the default query sort; **View-level sorting** (in Table/Pivot/Graph) overrides Criteria sort only for that specific view.
 - **Edit Formula (`fx`) & Bins**:
   - **Edit Formula**: Modify column heading/expression using SQL-style functions (`CASE WHEN`, `RANK()`, `SUM(...) BY ...`, `TIMESTAMPDIFF`, `RSUM` running sum, `RCOUNT`).
@@ -38,7 +38,7 @@
   - **Protect Filter**: Check **Protect Filter** so Dashboard Prompts will NOT overwrite that mandatory filter (`AND`-ed instead).
 - **Selection Steps (Results Tab — Post-Aggregation Member Selection)**:
   - Applies **after** initial query aggregation, step-by-step from top to bottom on **Attribute** and **Hierarchical** columns only (**cannot** be built on pure Measure columns directly!).
-  - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like Children/Descendants), **Groups & Calculated Items**, and **Override with Prompt**.
+  - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like `Children`, `Siblings`, `Ancestors`, `Descendants`), **Groups & Calculated Items**, and **Override with Prompt**.
 - **CRITICAL Exam Difference**:
   - Filtering `Department = 'Sales'` via a **Filter** drops all other departments *before* `Report Totals` / `% of Total` are calculated.
   - Restricting via **Selection Steps** (`Keep Only 'Sales'`) keeps only `'Sales'` visible in that view while preserving underlying query context/calculated items & hierarchy navigation!
