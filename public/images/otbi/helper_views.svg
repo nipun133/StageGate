@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="OTBI Compound Layout and Helper Views" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="760" height="320" rx="12" fill="#09090b"/>
+  
+  <rect x="16" y="16" width="728" height="288" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="32" y="42" fill="#f43f5e" font-size="13" font-weight="700">COMPOUND LAYOUT (Results Tab)</text>
+  <text x="275" y="42" fill="#a1a1aa" font-size="11">Multiple views combined on one canvas (you can create multiple named Compound Layouts)</text>
+
+  <!-- Title + Filters -->
+  <rect x="32" y="58" width="335" height="62" rx="8" fill="#09090b" stroke="#3f3f46"/>
+  <text x="46" y="80" fill="#ffffff" font-size="13" font-weight="700">Title View</text>
+  <text x="46" y="100" fill="#a1a1aa" font-size="11">Q4 Sales Performance  |  Subtitle · Logo · Timestamp</text>
+
+  <rect x="383" y="58" width="345" height="62" rx="8" fill="#09090b" stroke="#3f3f46"/>
+  <text x="397" y="80" fill="#38bdf8" font-size="13" font-weight="700">Filters View</text>
+  <text x="397" y="100" fill="#a1a1aa" font-size="11">Active Scope: Year = 2026 AND Region is in (North, West)</text>
+
+  <!-- Performance Tile + Narrative -->
+  <rect x="32" y="134" width="210" height="84" rx="8" fill="#09090b" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="46" y="156" fill="#34d399" font-size="12" font-weight="700">Performance Tile</text>
+  <text x="46" y="186" fill="#ffffff" font-size="24" font-weight="800">$4.2M</text>
+  <text x="46" y="205" fill="#a1a1aa" font-size="11">Single headline KPI card</text>
+
+  <rect x="256" y="134" width="472" height="84" rx="8" fill="#09090b" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="272" y="156" fill="#fbbf24" font-size="12" font-weight="700">Narrative View (@1, @2 positional placeholders)</text>
+  <text x="272" y="180" fill="#e4e4e7" font-size="12">"Top earner is <tspan fill="#34d399" font-weight="700">@1</tspan> (Anita) with salary <tspan fill="#34d399" font-weight="700">@2</tspan> ($145K)."</text>
+  <text x="272" y="202" fill="#a1a1aa" font-size="11">Embeds live column values dynamically inside custom text/HTML</text>
+
+  <!-- View Selector + Column Selector -->
+  <rect x="32" y="232" width="335" height="56" rx="8" fill="#09090b" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <text x="46" y="253" fill="#c4b5fd" font-size="12" font-weight="700">View Selector</text>
+  <rect x="150" y="239" width="135" height="22" rx="5" fill="#27272a" stroke="#52525b"/>
+  <text x="160" y="254" fill="#fff" font-size="11">Pivot Table  ▾</text>
+  <text x="46" y="275" fill="#a1a1aa" font-size="11">Swap between Pivot, Bar, Line in one spot</text>
+
+  <rect x="383" y="232" width="345" height="56" rx="8" fill="#09090b" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="397" y="253" fill="#fda4af" font-size="12" font-weight="700">Column Selector</text>
+  <rect x="520" y="239" width="145" height="22" rx="5" fill="#27272a" stroke="#52525b"/>
+  <text x="530" y="254" fill="#fff" font-size="11">Department  ▾</text>
+  <text x="397" y="275" fill="#a1a1aa" font-size="11">Swap grouping column (Dept / Location / Mgr)</text>
+
+</svg>

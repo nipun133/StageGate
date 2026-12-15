@@ -12,6 +12,8 @@
   - **Column Selector**: Dropdown allowing users to dynamically swap which dimension/attribute column slices the view (e.g., switch rows between `Department`, `Location`, and `Manager`).
   - **Static Text / Ticker**: Static formatted text/HTML or horizontally scrolling headline ticker.
 
+![Compound Layout and Helper Views](/images/otbi/helper_views.svg)
+
 ## 2. Table vs. Pivot Table (Layout Zones & Capabilities)
 - **Table View**: Displays flat, detail/transactional records in standard rows and columns.
   - Supports **Table Prompts** (drop-down page slicer above the table), **Sections** (splits into separate mini-tables per member), **Total / Subtotal** rows, and column reordering.
@@ -25,6 +27,8 @@
     6. **Excluded**: Columns kept in the query (e.g. for sorting/filtering) without displaying inside that Pivot Table.
   - **Pivot Table Exam Classics**: Supports **Show Data As -> Percent of Row / Column / Parent**, **New Calculated Item**, and **Totals** placement (`Before` / `After` / `None`).
 
+![Table vs Pivot Table and 6 Drop Zones](/images/otbi/table_vs_pivot.svg)
+
 ## 3. Comparison & Trend Graphs (Bar, Line, Area)
 - **Bar Graph**: Compares discrete categorical values or quantities across groups.
   - Variants: **Vertical** (column bars) vs **Horizontal** (long category labels), **Clustered/Grouped** (side-by-side comparison), **Stacked** (total + sub-parts), **100% Stacked** (relative percentage share across categories).
@@ -33,21 +37,29 @@
 - **Area Graph**: Same time-series continuity as Line Graph, **filled below the line** to emphasize **cumulative volume/magnitude** over time.
   - **Stacked Area**: Shows how multiple parts contribute to a changing total over time (watch out: overlapping unstacked areas can hide behind each other).
 
+![Bar, Line, Line-Bar Combo and Area Graphs](/images/otbi/bar_line_area_combo.svg)
+
 ## 4. Proportion & Multi-Dimensional Charts (Pie, Treemap, Trellis)
 - **Pie Chart**: Displays **proportional % breakdown of one whole** (100% composition) at a single point in time.
   - Best for **few categories** (ideally <= 5–7 slices); poor for negative values, time trends, or many tiny slices.
 - **Tree Map** *(Treemap)*: Displays **hierarchical data as nested proportional rectangles** in a single compact space.
   - Encodes **two measures simultaneously**: rectangle **Size** = primary metric (e.g., Revenue), rectangle **Color** = secondary metric (e.g., Profit % or Growth).
   - Ideal when you have **many leaf items across hierarchy levels** (where a Pie Chart would become unreadable).
+
+![Pie Chart vs Tree Map](/images/otbi/pie_vs_treemap.svg)
 - **Trellis Chart / Trellis Map** *(Small Multiples)*: Displays a **grid matrix of many small, repeating sub-charts** across Rows and Columns—all sharing synchronized axes for instant side-by-side comparison (avoiding "spaghetti" cluttered charts).
   - **Two Trellis Modes (Exam Classic)**:
     - **Simple Trellis**: Every cell in the grid shows the exact same chart type (e.g., 12 mini Line Charts, one per Product x Region).
     - **Advanced Trellis**: Embeds different micro-visualizations (e.g., sparklines, micro-bars, numbers) per metric column inside a pivot-style grid!
 
+![Simple Trellis vs Advanced Trellis](/images/otbi/trellis_modes.svg)
+
 ## 5. Correlation & Pipeline Charts (Scatter & Funnel)
 - **Scatter Chart** *(Bubble / Scatter Plot)*: Plots **two (or three) numeric measures** along X and Y axes to uncover **correlations, clusters, and outliers** (e.g., Marketing Spend vs Revenue; adding a 3rd measure controls **Bubble Size**, and color/shape encodes Dimension category).
 - **Funnel Chart**: Visualizes **sequential, multi-stage process progression and drop-off / conversion** (e.g., Sales Opportunity Stages: `Lead -> Qualified -> Proposal -> Closed Won`, or Recruitment pipeline).
   - **Key Funnel Properties**: Compares **Actual** value vs **Target** value across stages using **Stage Width** and **Stage Color** thresholds.
+
+![Scatter Chart vs Funnel Chart](/images/otbi/scatter_vs_funnel.svg)
 
 ## 6. Chart Selection Cheat Sheet (Fast MCQ Mapping)
 | Exam Question Scenario | Best Visualization |
