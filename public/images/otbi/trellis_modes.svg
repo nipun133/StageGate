@@ -1,46 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="OTBI Trellis Chart: Simple vs Advanced" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
-  <rect width="760" height="270" rx="12" fill="#09090b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="OTBI Simple Trellis vs Advanced Trellis" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="640" height="420" rx="12" fill="#09090b"/>
   
-  <!-- Simple Trellis -->
-  <rect x="16" y="16" width="356" height="238" rx="10" fill="#18181b" stroke="#27272a"/>
-  <text x="32" y="42" fill="#38bdf8" font-size="14" font-weight="700">Simple Trellis (Small Multiples)</text>
-  <text x="32" y="59" fill="#a1a1aa" font-size="11">Same uniform chart type repeated across synchronized grid axes</text>
-  <!-- 2x2 mini charts -->
-  <rect x="32" y="76" width="154" height="74" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <text x="42" y="92" fill="#a1a1aa" font-size="10">North · Hardware</text>
-  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="44,134 80,120 116,126 170,104"/>
-  <rect x="198" y="76" width="154" height="74" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <text x="208" y="92" fill="#a1a1aa" font-size="10">West · Hardware</text>
-  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="210,136 246,128 282,114 336,98"/>
-  <rect x="32" y="160" width="154" height="74" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <text x="42" y="176" fill="#a1a1aa" font-size="10">North · Cloud</text>
-  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="44,218 80,206 116,198 170,188"/>
-  <rect x="198" y="160" width="154" height="74" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <text x="208" y="176" fill="#a1a1aa" font-size="10">West · Cloud</text>
-  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="210,220 246,214 282,202 336,192"/>
+  <!-- Top: Simple Trellis (Row x Column Matrix of same chart type) -->
+  <rect x="12" y="12" width="616" height="206" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="36" fill="#38bdf8" font-size="13" font-weight="700">1. Simple Trellis (Same Chart Type Across Row × Column Grid)</text>
+  <text x="28" y="54" fill="#a1a1aa" font-size="11">Shared synchronized Y-axis across all mini-charts so trends compare fairly</text>
 
-  <!-- Advanced Trellis -->
-  <rect x="388" y="16" width="356" height="238" rx="10" fill="#18181b" stroke="#27272a"/>
-  <text x="404" y="42" fill="#f43f5e" font-size="14" font-weight="700">Advanced Trellis</text>
-  <text x="404" y="59" fill="#a1a1aa" font-size="11">Pivot grid mixing sparklines, micro-bars &amp; numbers per metric</text>
-  <rect x="404" y="76" width="324" height="158" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <rect x="404" y="76" width="324" height="28" rx="4" fill="#27272a"/>
-  <text x="416" y="94" fill="#fff" font-size="11" font-weight="700">Region</text>
-  <text x="492" y="94" fill="#fff" font-size="11" font-weight="700">Trend (Spark)</text>
-  <text x="600" y="94" fill="#fff" font-size="11" font-weight="700">Target (Bar)</text>
-  <text x="688" y="94" fill="#fff" font-size="11" font-weight="700">Rev</text>
-  <!-- Row 1 -->
-  <text x="416" y="132" fill="#d4d4d8" font-size="11">North</text>
-  <polyline fill="none" stroke="#10b981" stroke-width="2" points="496,136 520,126 544,132 568,118"/>
-  <rect x="600" y="122" width="58" height="10" rx="2" fill="#38bdf8"/>
-  <text x="684" y="132" fill="#34d399" font-size="11" font-weight="700">$4.2M</text>
-  <line x1="404" y1="154" x2="728" y2="154" stroke="#27272a"/>
-  <!-- Row 2 -->
-  <text x="416" y="184" fill="#d4d4d8" font-size="11">West</text>
-  <polyline fill="none" stroke="#fbbf24" stroke-width="2" points="496,192 520,180 544,184 568,174"/>
-  <rect x="600" y="174" width="42" height="10" rx="2" fill="#38bdf8"/>
-  <text x="684" y="184" fill="#fbbf24" font-size="11" font-weight="700">$3.1M</text>
-  <line x1="404" y1="204" x2="728" y2="204" stroke="#27272a"/>
-  <text x="416" y="224" fill="#71717a" font-size="10">Different micro-visualization per measure column inside grid</text>
+  <!-- Column headers -->
+  <text x="195" y="76" fill="#fbbf24" font-size="11" font-weight="700">Hardware</text>
+  <text x="430" y="76" fill="#fbbf24" font-size="11" font-weight="700">Cloud</text>
+
+  <!-- Row 1: North -->
+  <text x="28" y="116" fill="#d4d4d8" font-size="11" font-weight="700">North</text>
+  <rect x="104" y="84" width="242" height="58" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <text x="112" y="100" fill="#71717a" font-size="9">100K</text><text x="116" y="134" fill="#71717a" font-size="9">0K</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="146,130 198,116 250,122 328,96"/>
+
+  <rect x="360" y="84" width="242" height="58" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <text x="368" y="100" fill="#71717a" font-size="9">100K</text><text x="372" y="134" fill="#71717a" font-size="9">0K</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="402,134 454,124 506,108 584,92"/>
+
+  <!-- Row 2: South -->
+  <text x="28" y="182" fill="#d4d4d8" font-size="11" font-weight="700">South</text>
+  <rect x="104" y="150" width="242" height="58" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <text x="112" y="166" fill="#71717a" font-size="9">100K</text><text x="116" y="200" fill="#71717a" font-size="9">0K</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="146,192 198,184 250,176 328,168"/>
+
+  <rect x="360" y="150" width="242" height="58" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <text x="368" y="166" fill="#71717a" font-size="9">100K</text><text x="372" y="200" fill="#71717a" font-size="9">0K</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="402,196 454,190 506,178 584,162"/>
+
+  <!-- Bottom: Advanced Trellis -->
+  <rect x="12" y="232" width="616" height="176" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="256" fill="#f43f5e" font-size="13" font-weight="700">2. Advanced Trellis (Mixed Micro-Visualizations per Metric)</text>
+  <text x="28" y="274" fill="#a1a1aa" font-size="11">Pivot-style grid embedding Sparklines + Micro-Bars + Numbers side-by-side</text>
+
+  <rect x="28" y="286" width="584" height="108" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <rect x="28" y="286" width="584" height="28" rx="4" fill="#27272a"/>
+  <text x="44" y="304" fill="#fff" font-size="11" font-weight="700">Region</text>
+  <text x="164" y="304" fill="#fff" font-size="11" font-weight="700">Monthly Trend (Sparkline)</text>
+  <text x="358" y="304" fill="#fff" font-size="11" font-weight="700">Target % (Micro-Bar)</text>
+  <text x="530" y="304" fill="#fff" font-size="11" font-weight="700">Revenue</text>
+
+  <text x="44" y="338" fill="#e4e4e7" font-size="11">North</text>
+  <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="184,344 214,332 244,338 274,322"/>
+  <rect x="372" y="328" width="110" height="12" rx="3" fill="#38bdf8"/>
+  <text x="530" y="338" fill="#34d399" font-size="11" font-weight="700">$4.2M</text>
+  <line x1="28" y1="354" x2="612" y2="354" stroke="#27272a"/>
+
+  <text x="44" y="378" fill="#e4e4e7" font-size="11">South</text>
+  <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" points="184,384 214,372 244,376 274,364"/>
+  <rect x="372" y="368" width="76" height="12" rx="3" fill="#38bdf8"/>
+  <text x="530" y="378" fill="#fbbf24" font-size="11" font-weight="700">$3.1M</text>
 
 </svg>

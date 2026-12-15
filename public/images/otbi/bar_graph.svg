@@ -1,23 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170" width="640" height="170" role="img" aria-label="OTBI Bar Graph Variants" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
-  <rect width="640" height="170" rx="12" fill="#09090b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img" aria-label="All 5 OTBI Bar Graph Variants" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="640" height="290" rx="12" fill="#09090b"/>
   
-  <rect x="12" y="12" width="616" height="146" rx="10" fill="#18181b" stroke="#27272a"/>
-  <text x="28" y="34" fill="#34d399" font-size="13" font-weight="700">Bar Graph: Clustered · 100% Stacked · Horizontal</text>
-  <!-- Clustered -->
-  <line x1="36" y1="126" x2="176" y2="126" stroke="#52525b"/>
-  <rect x="46" y="70" width="18" height="56" fill="#10b981"/><rect x="66" y="88" width="18" height="38" fill="#38bdf8"/>
-  <rect x="108" y="58" width="18" height="68" fill="#10b981"/><rect x="128" y="80" width="18" height="46" fill="#38bdf8"/>
-  <text x="66" y="142" fill="#a1a1aa" font-size="10">Clustered</text>
-  <!-- 100% Stacked -->
-  <line x1="216" y1="126" x2="356" y2="126" stroke="#52525b"/>
-  <rect x="234" y="58" width="26" height="28" fill="#f43f5e"/><rect x="234" y="86" width="26" height="40" fill="#fbbf24"/>
-  <rect x="286" y="58" width="26" height="44" fill="#f43f5e"/><rect x="286" y="102" width="26" height="24" fill="#fbbf24"/>
-  <text x="238" y="142" fill="#a1a1aa" font-size="10">100% Stacked</text>
-  <!-- Horizontal -->
-  <line x1="440" y1="54" x2="440" y2="128" stroke="#52525b"/>
-  <text x="378" y="70" fill="#d4d4d8" font-size="9">Long Name A</text><rect x="440" y="60" width="150" height="14" rx="2" fill="#10b981"/>
-  <text x="378" y="94" fill="#d4d4d8" font-size="9">Long Name B</text><rect x="440" y="84" width="108" height="14" rx="2" fill="#38bdf8"/>
-  <text x="378" y="118" fill="#d4d4d8" font-size="9">Long Name C</text><rect x="440" y="108" width="76" height="14" rx="2" fill="#a78bfa"/>
-  <text x="470" y="142" fill="#a1a1aa" font-size="10">Horizontal (long labels)</text>
+  <rect x="12" y="12" width="616" height="266" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="36" fill="#34d399" font-size="13" font-weight="700">Bar Graph Variants (All 5 Types)</text>
+
+  <!-- 1. Vertical (Single Series) -->
+  <line x1="34" y1="126" x2="152" y2="126" stroke="#52525b"/>
+  <rect x="44" y="76" width="22" height="50" fill="#10b981"/>
+  <rect x="80" y="56" width="22" height="70" fill="#10b981"/>
+  <rect x="116" y="92" width="22" height="34" fill="#10b981"/>
+  <text x="54" y="144" fill="#d4d4d8" font-size="11" font-weight="600">1. Vertical</text>
+
+  <!-- 2. Clustered / Grouped -->
+  <line x1="184" y1="126" x2="314" y2="126" stroke="#52525b"/>
+  <rect x="194" y="72" width="16" height="54" fill="#10b981"/>
+  <rect x="212" y="90" width="16" height="36" fill="#38bdf8"/>
+  <rect x="256" y="58" width="16" height="68" fill="#10b981"/>
+  <rect x="274" y="80" width="16" height="46" fill="#38bdf8"/>
+  <text x="198" y="144" fill="#d4d4d8" font-size="11" font-weight="600">2. Clustered</text>
+
+  <!-- 3. Standard Stacked -->
+  <line x1="346" y1="126" x2="466" y2="126" stroke="#52525b"/>
+  <rect x="364" y="94" width="24" height="32" fill="#fbbf24"/>
+  <rect x="364" y="70" width="24" height="24" fill="#f43f5e"/>
+  <rect x="416" y="84" width="24" height="42" fill="#fbbf24"/>
+  <rect x="416" y="52" width="24" height="32" fill="#f43f5e"/>
+  <text x="348" y="144" fill="#d4d4d8" font-size="11" font-weight="600">3. Stacked (Total)</text>
+
+  <!-- 4. 100% Stacked -->
+  <line x1="498" y1="126" x2="606" y2="126" stroke="#52525b"/>
+  <rect x="514" y="86" width="24" height="40" fill="#fbbf24"/>
+  <rect x="514" y="56" width="24" height="30" fill="#f43f5e"/>
+  <rect x="562" y="100" width="24" height="26" fill="#fbbf24"/>
+  <rect x="562" y="56" width="24" height="44" fill="#f43f5e"/>
+  <text x="498" y="144" fill="#d4d4d8" font-size="11" font-weight="600">4. 100% Stacked</text>
+
+  <!-- 5. Horizontal (Bottom full-width for clear long labels) -->
+  <line x1="28" y1="162" x2="612" y2="162" stroke="#27272a"/>
+  <text x="28" y="184" fill="#38bdf8" font-size="12" font-weight="700">5. Horizontal Bar (Best for Long Category Labels)</text>
+  <line x1="210" y1="194" x2="210" y2="264" stroke="#52525b"/>
+  <text x="32" y="209" fill="#d4d4d8" font-size="11">North America Operations</text>
+  <rect x="210" y="197" width="370" height="14" rx="2" fill="#10b981"/>
+  <text x="32" y="233" fill="#d4d4d8" font-size="11">EMEA Enterprise Support</text>
+  <rect x="210" y="221" width="265" height="14" rx="2" fill="#38bdf8"/>
+  <text x="32" y="257" fill="#d4d4d8" font-size="11">APAC Cloud Services</text>
+  <rect x="210" y="245" width="180" height="14" rx="2" fill="#a78bfa"/>
 
 </svg>
