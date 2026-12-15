@@ -12,8 +12,6 @@
 
 ![View-Level Sort Column Context Menu in Results](/images/otbi/real/views02.gif)
 
-![Criteria Column Gear Menu: Sort, Edit Formula, Column Properties, Filter](/images/otbi/real/analysis17.gif)
-
 - **Edit Formula (`fx`) & Bins**:
   - **Edit Formula**: Modify column heading/expression using SQL-style functions (`CASE WHEN`, `RANK()`, `SUM(...) BY ...`, `TIMESTAMPDIFF`, `RSUM` running sum, `RCOUNT`).
 
@@ -21,9 +19,21 @@
   - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!
   - **Aggregation Rule (Default vs Explicit)**: Measures use a default rule (`Sum`, `Count`, etc.) or custom rule (`Avg`, `Count Distinct`, `Report-Based Total` — forces server re-calculation for non-additive ratios!).
 - **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:
+
+![Criteria Column Gear Menu Highlighting Column Properties](/images/otbi/real/analysis17.gif)
+
   1. **Style**: Font, alignment, background/cell padding, text wrapping.
+
+![Column Properties Style Tab](/images/otbi/real/obe/t_style_1113.gif)
+
   2. **Column Format**: Hide column (`Hide` checkbox — keeps column in query for filtering/sorting/master-detail without displaying it!), **Suppress** vs **Repeat** duplicate values across rows, custom Heading/Folder text.
+
+![Column Properties Column Format Tab: Hide, Custom Headings, Value Suppression Suppress vs Repeat](/images/otbi/real/obe/t_fmt_1113.gif)
+
   3. **Data Format**: Treat text as HTML/plain, override numeric decimals, currency symbols, percentage, or custom Date masks.
+
+![Column Properties Data Format Tab: Override Default Data Format and Currency](/images/otbi/real/obe/col_data_format.gif)
+
   4. **Conditional Format**: Highlight cells/rows dynamically (red/green font or background) when a condition is true (`Revenue < 10000`).
   5. **Interaction**: Set click behavior separately for **Column Heading** (`Default` = standard heading behavior / `None` = disable heading clicks) and **Value**:
      - `Default (Drill)`: Clicking a hierarchical/dimension value drills down to the next level in the hierarchy (e.g. `Year -> Quarter -> Month`).
@@ -31,7 +41,9 @@
      - `Action Links`: Clicking opens the configured link/menu (*Navigate to BI Content*, *Web Page*, etc.).
      - `Send Master-Detail Events`: Clicking broadcasts the value on a named **Channel** to update linked Detail views.
 
-![Column Properties Interaction Tab: Style, Column Format, Data Format, Conditional Format, Interaction and Send Master-Detail Events](/images/otbi/real/analysis68.gif)
+![Column Properties Interaction Tab Dropdown: Default (Drill), None, Drill, Action Links, Send Master-Detail Events](/images/otbi/real/obe/t_md_send.gif)
+
+![Column Properties Interaction Tab: Send Master-Detail Events and Specify Channel](/images/otbi/real/analysis68.gif)
 
   6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
 
@@ -46,6 +58,10 @@
   | **Calculated Measure** | **Numeric Facts / Measures** *(Columns)* | Builds a new metric column from numeric facts (`"Gross Amt" - "Discount Amt"`) via **Edit Formula (`fx`)** or **New Calculated Measure** in Pivot/View | Evaluates across fact metrics, supports percentages/ratios |
 
 ![Right-Click Context Menu: Drill, Keep Only, Remove, Create Group, Create Calculated Item](/images/otbi/real/analysis76.gif)
+
+![New Group Dialog: Display Label and Available to Selected Members](/images/otbi/real/obe/t_calc_1116.gif)
+
+![Selection Steps Showing Added Custom Group](/images/otbi/real/obe/new_group.gif)
 
 ## 3. Filters vs. Selection Steps (Execution Order Trap!)
 - **Filters (Criteria Tab — SQL `WHERE` / Pre-Aggregation)**:
@@ -67,6 +83,8 @@
   - Applies **after** initial query aggregation, step-by-step from top to bottom on **Attribute** and **Hierarchical** columns only (**cannot** be built on pure Measure columns directly!).
   - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like `Children`, `Siblings`, `Ancestors`, `Descendants`), **Groups & Calculated Items**, and **Override with Prompt**.
 
+![Results Tab Showing Compound Layout and Selection Steps Pane](/images/otbi/real/obe/sel_steps1.gif)
+
 ![Selection Steps New Member Step Dialog with Override with Prompt](/images/otbi/real/filtering28.gif)
 - **CRITICAL Exam Difference**:
   - Filtering `Department = 'Sales'` via a **Filter** drops all other departments *before* `Report Totals` / `% of Total` are calculated.
@@ -82,10 +100,14 @@
   | **Request** | Temporarily **overrides a Session Variable** for **1 request** | **Dashboard Prompt** (*Set a Variable -> Request Variable*) | Passed into `NQ_SESSION` during that query | Matches target Session Variable name |
 - **Presentation Variable Default Value Rule**: Always include a fallback `{default}` inside curly braces (`@{p_year}{2026}`) so the analysis doesn't break on initial load before the user clicks Apply!
 
+![Static Text View Referencing a Presentation Variable](/images/otbi/real/obe/req_var.gif)
+
 ## 5. Prompts, Action Links & Master-Detail Linking
 - **Prompts Comparison**:
   - **Inline / Analysis Prompt** (*Prompts* tab inside an Analysis): Applies **only** to that single Analysis when run standalone (overridden if placed on a Dashboard that already supplies a Dashboard Prompt!).
   - **Dashboard Prompt** (Saved Catalog object `.prompt`): Shared across **all analyses** on the **Dashboard** or specific **Page** (*Scope = Dashboard vs Page*).
+
+![Global New Menu Highlighting Dashboard Prompt](/images/otbi/real/obe/pres_var.gif)
   - **Prompt Types**:
     1. **Column Prompt**: Filters a real column; supports **`is prompted`** filters inside analyses!
     2. **Variable Prompt**: Sets a **Presentation** or **Request** variable directly without binding a column filter.
@@ -106,7 +128,7 @@
   - **Action Link Menu**: Groups multiple related Action Links into a clean pop-up dropdown menu when clicking a value or dashboard link.
   - **Conditional Action Links**: Show/enable an Action Link **only** when a condition is met (e.g., enable "View Overdue Details" only if `Days > 30`).
 
-![Action Links Configuration Table](/images/otbi/real/actions08.gif)
+![Column Properties Interaction Tab Configured for Action Links Menu](/images/otbi/real/obe/t_md_listen.gif)
 
 ![Edit Action Dialog: Navigate to BI Content from Catalog](/images/otbi/real/actions27.gif)
 

@@ -21,6 +21,8 @@
   - **Drill in Place vs New Window**: Controls whether drilling on an analysis replaces content inside that dashboard frame or opens separately.
 - **Dashboard Objects Palette (Left Pane)**: Includes **Column**, **Section**, **Alert Section** *(displays active BI Agent alerts)*, **Action Link**, **Action Link Menu**, **Link or Image**, **Embedded Content** (`iframe`/URL), **Text**, and **Folder** *(embeds a browsable Catalog folder list on the page)*.
 
+![Dashboard Builder Objects Palette: Column, Section, Alert Section, Action Link, Action Link Menu, Embedded Content](/images/otbi/real/obe/action_menu.gif)
+
 ## 3. Action Links, Action Link Menus & Custom Layouts
 - **Dashboard Action Links & Action Link Menus**:
   - **Action Link**: A clickable standalone navigation/execution link placed directly on a dashboard page (navigate to BI content, external URL/Fusion Deep Link, or run action).
