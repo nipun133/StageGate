@@ -5,7 +5,12 @@
   - Drag columns from Subject Areas into **Selected Columns**. Duplicate columns can be added twice (e.g., once as raw `Salary` and once as `% of Total`).
 - **Sorting Values in Views**:
   - Click column gear -> **Sort**: `Sort Ascending` / `Sort Descending` (**replaces** existing sorts), `Add Ascending Sort` / `Add Descending Sort` (**appends** multi-column tie-breaker sorts), or `Clear All Sorts`.
+
+![Criteria Column Sort Menu: Sort Ascending, Add Ascending Sort, Clear All Sorts](/images/otbi/real/views01.gif)
+
   - Sorting in **Criteria** sets the default query sort; **View-level sorting** (in Table/Pivot/Graph) overrides Criteria sort only for that specific view.
+
+![View-Level Sort Column Context Menu in Results](/images/otbi/real/views02.gif)
 
 ![Criteria Column Gear Menu: Sort, Edit Formula, Column Properties, Filter](/images/otbi/real/analysis17.gif)
 
@@ -25,6 +30,9 @@
      - `None`: Disables all click interaction on the values (no drill, no popup).
      - `Action Links`: Clicking opens the configured link/menu (*Navigate to BI Content*, *Web Page*, etc.).
      - `Send Master-Detail Events`: Clicking broadcasts the value on a named **Channel** to update linked Detail views.
+
+![Column Properties Interaction Tab: Style, Column Format, Data Format, Conditional Format, Interaction and Send Master-Detail Events](/images/otbi/real/analysis68.gif)
+
   6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
 
 ![Analysis Properties Interactions Runtime Options](/images/otbi/real/analysis23.gif)
@@ -44,7 +52,14 @@
   - Runs **before** aggregation (`SUM`, `AVG`, `COUNT`) and **before** any View renders, reducing the data fetched from the server.
   - Works on both **attribute** columns and **measure** columns (`Sales > 10000`).
   - **Filter Types**: Value (`is equal to / is in`, `is between`, `is like`, `is null`), **SQL Expression**, **Presentation/Session Variable**, **Saved Filter** (reusable catalog filter), and **Based on Results of Another Analysis**.
+
+![Criteria Filters Pane](/images/otbi/real/filtering17.gif)
+
+![Catalog Saved Filters Reuse](/images/otbi/real/filtering21.gif)
+
   - **Protect Filter**: Check **Protect Filter** so Dashboard Prompts will NOT overwrite that mandatory filter (`AND`-ed instead).
+
+![Edit Filter Dialog with Protect Filter and Convert to SQL Checkboxes](/images/otbi/real/filtering18.gif)
 
 ![New Condition Criteria Filter Dialog](/images/otbi/real/analysis39.gif)
 
@@ -92,8 +107,13 @@
   - **Conditional Action Links**: Show/enable an Action Link **only** when a condition is met (e.g., enable "View Overdue Details" only if `Days > 30`).
 
 ![Action Links Configuration Table](/images/otbi/real/actions08.gif)
+
+![Edit Action Dialog: Navigate to BI Content from Catalog](/images/otbi/real/actions27.gif)
+
 - **Master-Detail View Linking in Compound Layout**:
   - Connects a **Master View** (Table, Pivot, Graph, Gauge, Funnel, Map) to one or more **Detail Views** (Table, Pivot, Graph) on the **same Analysis / Dashboard page** — clicking a data point/row in the Master dynamically filters/re-slices the Detail view with **no full page reload**.
   - **2-Step Exact Configuration (MCQ)**:
     1. **Master Column (Criteria -> Column Properties -> Interaction)**: Set Primary Interaction = **`Send Master-Detail Events`** and enter a **`Specify channel`** string (e.g., `ch_dept` — **case-sensitive**!).
     2. **Detail View (Edit View -> View Properties)**: Check **`Listen to Master-Detail Events`** and enter the **exact same channel name** (`ch_dept`)! *(Common Trap: Detail view does NOT respond if channel spelling/case differs, or if the master column is not placed in an edge/prompt/section of the Master view!)*
+
+![Master-Detail Linked Detail View Responding to Master Selection](/images/otbi/real/views62.gif)
