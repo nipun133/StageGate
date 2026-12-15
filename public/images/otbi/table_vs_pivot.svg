@@ -1,61 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="OTBI Table vs Pivot Table and 6 Drop Zones" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
-  <rect width="760" height="340" rx="12" fill="#09090b"/>
-  
-  <!-- Left: Table -->
-  <rect x="16" y="16" width="300" height="308" rx="10" fill="#18181b" stroke="#27272a"/>
-  <text x="32" y="42" fill="#38bdf8" font-size="14" font-weight="700">Flat Table View</text>
-  <text x="32" y="60" fill="#a1a1aa" font-size="11">Detail row-by-row transactional records</text>
-  <rect x="32" y="72" width="140" height="22" rx="5" fill="#09090b" stroke="#3f3f46"/>
-  <text x="40" y="87" fill="#d4d4d8" font-size="10">Table Prompt: Region ▾</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="760" height="510" role="img" aria-label="OTBI Table vs Pivot Table Layout and Rendered Visual" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="760" height="510" rx="12" fill="#09090b"/>
 
-  <rect x="32" y="106" width="268" height="196" rx="6" fill="#09090b" stroke="#3f3f46"/>
-  <rect x="32" y="106" width="268" height="28" rx="4" fill="#27272a"/>
-  <text x="44" y="124" fill="#fff" font-size="11" font-weight="700">Dept</text>
-  <text x="120" y="124" fill="#fff" font-size="11" font-weight="700">Emp</text>
-  <text x="225" y="124" fill="#fff" font-size="11" font-weight="700">Salary</text>
-  <text x="44" y="152" fill="#d4d4d8" font-size="11">Sales</text><text x="120" y="152" fill="#d4d4d8" font-size="11">Asha</text><text x="225" y="152" fill="#34d399" font-size="11">$92,000</text>
-  <line x1="32" y1="162" x2="300" y2="162" stroke="#27272a"/>
-  <text x="44" y="180" fill="#d4d4d8" font-size="11">Sales</text><text x="120" y="180" fill="#d4d4d8" font-size="11">Rohan</text><text x="225" y="180" fill="#34d399" font-size="11">$88,000</text>
+  <!-- Top-Left: Flat Table Rendered Output -->
+  <rect x="16" y="16" width="300" height="252" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="32" y="40" fill="#38bdf8" font-size="13" font-weight="700">Flat Table View (Rendered)</text>
+  <text x="32" y="56" fill="#a1a1aa" font-size="10">Detail row-by-row transactional records</text>
+  <rect x="32" y="66" width="142" height="20" rx="4" fill="#09090b" stroke="#3f3f46"/>
+  <text x="40" y="80" fill="#d4d4d8" font-size="10">Table Prompt: Region ▾</text>
+
+  <rect x="32" y="94" width="268" height="160" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <rect x="32" y="94" width="268" height="24" rx="4" fill="#27272a"/>
+  <text x="44" y="110" fill="#fff" font-size="10" font-weight="700">Dept</text>
+  <text x="120" y="110" fill="#fff" font-size="10" font-weight="700">Emp</text>
+  <text x="225" y="110" fill="#fff" font-size="10" font-weight="700">Salary</text>
+  <text x="44" y="134" fill="#d4d4d8" font-size="10">Sales</text><text x="120" y="134" fill="#d4d4d8" font-size="10">Asha</text><text x="225" y="134" fill="#34d399" font-size="10">$92,000</text>
+  <line x1="32" y1="142" x2="300" y2="142" stroke="#27272a"/>
+  <text x="44" y="158" fill="#d4d4d8" font-size="10">Sales</text><text x="120" y="158" fill="#d4d4d8" font-size="10">Rohan</text><text x="225" y="158" fill="#34d399" font-size="10">$88,000</text>
+  <line x1="32" y1="166" x2="300" y2="166" stroke="#27272a"/>
+  <text x="44" y="182" fill="#d4d4d8" font-size="10">IT</text><text x="120" y="182" fill="#d4d4d8" font-size="10">Meera</text><text x="225" y="182" fill="#34d399" font-size="10">$115,000</text>
   <line x1="32" y1="190" x2="300" y2="190" stroke="#27272a"/>
-  <text x="44" y="208" fill="#d4d4d8" font-size="11">IT</text><text x="120" y="208" fill="#d4d4d8" font-size="11">Meera</text><text x="225" y="208" fill="#34d399" font-size="11">$115,000</text>
-  <line x1="32" y1="218" x2="300" y2="218" stroke="#27272a"/>
-  <text x="44" y="236" fill="#d4d4d8" font-size="11">IT</text><text x="120" y="236" fill="#d4d4d8" font-size="11">Kabir</text><text x="225" y="236" fill="#34d399" font-size="11">$108,000</text>
-  <line x1="32" y1="268" x2="300" y2="268" stroke="#3f3f46"/>
-  <text x="44" y="288" fill="#fbbf24" font-size="11" font-weight="700">Grand Total</text><text x="225" y="288" fill="#fbbf24" font-size="11" font-weight="700">$403,000</text>
+  <text x="44" y="206" fill="#d4d4d8" font-size="10">IT</text><text x="120" y="206" fill="#d4d4d8" font-size="10">Kabir</text><text x="225" y="206" fill="#34d399" font-size="10">$108,000</text>
+  <line x1="32" y1="226" x2="300" y2="226" stroke="#3f3f46"/>
+  <text x="44" y="244" fill="#fbbf24" font-size="10" font-weight="700">Grand Total</text><text x="225" y="244" fill="#fbbf24" font-size="10" font-weight="700">$403,000</text>
 
-  <!-- Right: Pivot Table + 6 Drop Zones -->
-  <rect x="332" y="16" width="412" height="308" rx="10" fill="#18181b" stroke="#27272a"/>
-  <text x="348" y="42" fill="#f43f5e" font-size="14" font-weight="700">Pivot Table View (6 Drop Zones)</text>
-  <text x="348" y="60" fill="#a1a1aa" font-size="11">Cross-tab matrix + % of Row/Col/Parent + Totals Before/After</text>
+  <!-- Top-Right: Pivot Table Layout Config (6 Drop Zones) -->
+  <rect x="332" y="16" width="412" height="252" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="348" y="40" fill="#f43f5e" font-size="13" font-weight="700">Pivot Table Layout (6 Drop Zones)</text>
+  <text x="348" y="56" fill="#a1a1aa" font-size="10">Where you drag columns in Edit View -&gt; Layout</text>
 
-  <!-- Drop Zones -->
-  <rect x="348" y="72" width="184" height="24" rx="5" fill="#09090b" stroke="#3f3f46"/>
-  <text x="356" y="88" fill="#c4b5fd" font-size="10" font-weight="700">1. Prompts</text>
-  <text x="415" y="88" fill="#a1a1aa" font-size="10">(Dropdown)</text>
+  <rect x="348" y="66" width="184" height="22" rx="4" fill="#09090b" stroke="#3f3f46"/>
+  <text x="356" y="81" fill="#c4b5fd" font-size="10" font-weight="700">1. Prompts</text>
+  <text x="418" y="81" fill="#a1a1aa" font-size="9">(Dropdown)</text>
 
-  <rect x="542" y="72" width="186" height="24" rx="5" fill="#09090b" stroke="#3f3f46"/>
-  <text x="550" y="88" fill="#38bdf8" font-size="10" font-weight="700">2. Sections</text>
-  <text x="615" y="88" fill="#a1a1aa" font-size="10">(Show as Slider)</text>
+  <rect x="542" y="66" width="186" height="22" rx="4" fill="#09090b" stroke="#3f3f46"/>
+  <text x="550" y="81" fill="#38bdf8" font-size="10" font-weight="700">2. Sections</text>
+  <text x="615" y="81" fill="#a1a1aa" font-size="9">(Show as Slider)</text>
 
-  <rect x="448" y="104" width="280" height="26" rx="5" fill="#09090b" stroke="#fbbf24" stroke-opacity="0.5"/>
-  <text x="458" y="121" fill="#fbbf24" font-size="11" font-weight="700">3. Columns:  [Year: 2025 | 2026]</text>
+  <rect x="442" y="96" width="286" height="24" rx="4" fill="#09090b" stroke="#fbbf24" stroke-opacity="0.5"/>
+  <text x="452" y="112" fill="#fbbf24" font-size="10" font-weight="700">3. Columns:  [Year]  +  [Measure Labels]</text>
 
-  <rect x="348" y="138" width="92" height="114" rx="5" fill="#09090b" stroke="#34d399" stroke-opacity="0.5"/>
-  <text x="356" y="156" fill="#34d399" font-size="11" font-weight="700">4. Rows</text>
-  <text x="356" y="176" fill="#d4d4d8" font-size="10">North</text>
-  <text x="356" y="196" fill="#d4d4d8" font-size="10">South</text>
-  <text x="356" y="216" fill="#d4d4d8" font-size="10">West</text>
+  <rect x="348" y="126" width="86" height="90" rx="4" fill="#09090b" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="356" y="144" fill="#34d399" font-size="10" font-weight="700">4. Rows</text>
+  <text x="356" y="164" fill="#d4d4d8" font-size="10">Region</text>
 
-  <rect x="448" y="138" width="280" height="114" rx="5" fill="#09090b" stroke="#f43f5e" stroke-opacity="0.5"/>
-  <text x="458" y="156" fill="#fda4af" font-size="11" font-weight="700">5. Measures (+ Measure Labels)</text>
-  <text x="458" y="178" fill="#a1a1aa" font-size="10">Rev  |  Cost   (Row/Col placement)</text>
-  <text x="458" y="200" fill="#e4e4e7" font-size="11">$1.2M   $0.8M    |   $1.5M   $0.9M</text>
-  <text x="458" y="220" fill="#e4e4e7" font-size="11">$0.9M   $0.5M    |   $1.1M   $0.6M</text>
-  <text x="458" y="240" fill="#34d399" font-size="10">Show Data As -&gt; % of Row / Col / Parent</text>
+  <rect x="442" y="126" width="286" height="90" rx="4" fill="#09090b" stroke="#f43f5e" stroke-opacity="0.5"/>
+  <text x="452" y="144" fill="#fda4af" font-size="10" font-weight="700">5. Measures:  Revenue, Cost</text>
+  <text x="452" y="166" fill="#a1a1aa" font-size="10">Drag Measure Labels between Rows &amp;</text>
+  <text x="452" y="182" fill="#a1a1aa" font-size="10">Columns to stack or spread metrics</text>
+  <text x="452" y="202" fill="#34d399" font-size="9">Show Data As -&gt; % of Row / Col / Parent</text>
 
-  <rect x="348" y="264" width="380" height="44" rx="5" fill="#09090b" stroke="#52525b" stroke-dasharray="4 3"/>
-  <text x="358" y="283" fill="#a1a1aa" font-size="11" font-weight="700">6. Excluded:</text>
-  <text x="435" y="283" fill="#d4d4d8" font-size="11">Columns kept in query (sort/Master-Detail) but hidden here</text>
-  <text x="358" y="299" fill="#71717a" font-size="10">Drag Measure Labels between Rows &amp; Columns to stack or spread metrics</text>
+  <rect x="348" y="224" width="380" height="30" rx="4" fill="#09090b" stroke="#52525b" stroke-dasharray="4 3"/>
+  <text x="358" y="243" fill="#a1a1aa" font-size="10" font-weight="700">6. Excluded:</text>
+  <text x="430" y="243" fill="#d4d4d8" font-size="10">Kept in query (sort/Master-Detail), hidden in Pivot</text>
 
+  <!-- Bottom Full Width: Rendered Pivot Table Visual Output -->
+  <rect x="16" y="282" width="728" height="212" rx="10" fill="#18181b" stroke="#f43f5e" stroke-opacity="0.45"/>
+  <text x="32" y="306" fill="#fda4af" font-size="13" font-weight="700">Pivot Table View (Rendered Output from the Layout Above)</text>
+  <text x="430" y="306" fill="#a1a1aa" font-size="10">Cross-tab summarizes Measures across BOTH Rows &amp; Columns</text>
+
+  <!-- Section Slider bar -->
+  <rect x="32" y="316" width="696" height="26" rx="5" fill="#09090b" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="44" y="333" fill="#38bdf8" font-size="10" font-weight="700">Section (Show as Slider):</text>
+  <rect x="186" y="321" width="76" height="16" rx="4" fill="#0284c7"/>
+  <text x="200" y="333" fill="#fff" font-size="10" font-weight="700">Hardware</text>
+  <text x="282" y="333" fill="#a1a1aa" font-size="10">Cloud</text>
+  <text x="336" y="333" fill="#a1a1aa" font-size="10">Services</text>
+  <line x1="410" y1="329" x2="706" y2="329" stroke="#3f3f46" stroke-width="3"/>
+  <circle cx="445" cy="329" r="5" fill="#38bdf8"/>
+
+  <!-- Pivot Matrix Grid -->
+  <rect x="32" y="350" width="696" height="130" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <!-- Header row 1: Columns (Year) -->
+  <rect x="32" y="350" width="696" height="24" rx="4" fill="#27272a"/>
+  <text x="48" y="366" fill="#34d399" font-size="10" font-weight="700">Region</text>
+  <text x="240" y="366" fill="#fbbf24" font-size="11" font-weight="700">2025</text>
+  <text x="458" y="366" fill="#fbbf24" font-size="11" font-weight="700">2026</text>
+  <text x="646" y="366" fill="#fbbf24" font-size="11" font-weight="700">Total</text>
+  <!-- Header row 2: Measure Labels -->
+  <rect x="32" y="374" width="696" height="22" fill="#1f1f23"/>
+  <text x="48" y="389" fill="#a1a1aa" font-size="10">(Row Header)</text>
+  <text x="194" y="389" fill="#fda4af" font-size="10" font-weight="700">Rev</text>
+  <text x="286" y="389" fill="#fda4af" font-size="10" font-weight="700">Cost</text>
+  <text x="412" y="389" fill="#fda4af" font-size="10" font-weight="700">Rev</text>
+  <text x="504" y="389" fill="#fda4af" font-size="10" font-weight="700">Cost</text>
+  <text x="646" y="389" fill="#34d399" font-size="10" font-weight="700">Rev Total</text>
+  <!-- Vertical dividers -->
+  <line x1="156" y1="350" x2="156" y2="480" stroke="#27272a"/>
+  <line x1="372" y1="350" x2="372" y2="480" stroke="#27272a"/>
+  <line x1="596" y1="350" x2="596" y2="480" stroke="#27272a"/>
+  <!-- Data rows -->
+  <text x="48" y="416" fill="#e4e4e7" font-size="11">North</text>
+  <text x="194" y="416" fill="#e4e4e7" font-size="11">$1.2M</text>
+  <text x="286" y="416" fill="#a1a1aa" font-size="11">$0.8M</text>
+  <text x="412" y="416" fill="#e4e4e7" font-size="11">$1.5M</text>
+  <text x="504" y="416" fill="#a1a1aa" font-size="11">$0.9M</text>
+  <text x="646" y="416" fill="#34d399" font-size="11" font-weight="700">$2.7M</text>
+  <line x1="32" y1="426" x2="728" y2="426" stroke="#27272a"/>
+
+  <text x="48" y="444" fill="#e4e4e7" font-size="11">South</text>
+  <text x="194" y="444" fill="#e4e4e7" font-size="11">$0.9M</text>
+  <text x="286" y="444" fill="#a1a1aa" font-size="11">$0.5M</text>
+  <text x="412" y="444" fill="#e4e4e7" font-size="11">$1.1M</text>
+  <text x="504" y="444" fill="#a1a1aa" font-size="11">$0.6M</text>
+  <text x="646" y="444" fill="#34d399" font-size="11" font-weight="700">$2.0M</text>
+  <line x1="32" y1="454" x2="728" y2="454" stroke="#3f3f46"/>
+
+  <text x="48" y="472" fill="#fbbf24" font-size="11" font-weight="700">Grand Total</text>
+  <text x="194" y="472" fill="#fbbf24" font-size="11" font-weight="700">$2.1M</text>
+  <text x="286" y="472" fill="#fbbf24" font-size="11" font-weight="700">$1.3M</text>
+  <text x="412" y="472" fill="#fbbf24" font-size="11" font-weight="700">$2.6M</text>
+  <text x="504" y="472" fill="#fbbf24" font-size="11" font-weight="700">$1.5M</text>
+  <text x="646" y="472" fill="#fbbf24" font-size="11" font-weight="700">$4.7M</text>
 </svg>
