@@ -6,8 +6,13 @@
 - **Sorting Values in Views**:
   - Click column gear -> **Sort**: `Sort Ascending` / `Sort Descending` (**replaces** existing sorts), `Add Ascending Sort` / `Add Descending Sort` (**appends** multi-column tie-breaker sorts), or `Clear All Sorts`.
   - Sorting in **Criteria** sets the default query sort; **View-level sorting** (in Table/Pivot/Graph) overrides Criteria sort only for that specific view.
+
+![Criteria Column Gear Menu: Sort, Edit Formula, Column Properties, Filter](/images/otbi/real/analysis17.gif)
+
 - **Edit Formula (`fx`) & Bins**:
   - **Edit Formula**: Modify column heading/expression using SQL-style functions (`CASE WHEN`, `RANK()`, `SUM(...) BY ...`, `TIMESTAMPDIFF`, `RSUM` running sum, `RCOUNT`).
+
+![Edit Column Formula Dialog with Functions, Filter, Column and Variable Buttons](/images/otbi/real/analysis29.gif)
   - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!
   - **Aggregation Rule (Default vs Explicit)**: Measures use a default rule (`Sum`, `Count`, etc.) or custom rule (`Avg`, `Count Distinct`, `Report-Based Total` — forces server re-calculation for non-additive ratios!).
 - **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:
@@ -22,6 +27,8 @@
      - `Send Master-Detail Events`: Clicking broadcasts the value on a named **Channel** to update linked Detail views.
   6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
 
+![Analysis Properties Interactions Runtime Options](/images/otbi/real/analysis23.gif)
+
 ## 2. Calculated Item vs. Calculated Measure vs. New Group
 - **Exact Comparison (Exam Classic)**:
   | Feature | Applies To | Purpose & Where Created | Key Rule / Trap |
@@ -30,15 +37,22 @@
   | **Calculated Item** | **Dimension Members** *(Attribute / Hierarchical rows)* | Computes math (`Sum`, `Avg`, custom expression like `$1 - $2`) **between specific members** of the same column in **Selection Steps / Calculated Item** | Computed **after aggregation**; **cannot be drilled down** into; `$1` / `$2` syntax references selected members |
   | **Calculated Measure** | **Numeric Facts / Measures** *(Columns)* | Builds a new metric column from numeric facts (`"Gross Amt" - "Discount Amt"`) via **Edit Formula (`fx`)** or **New Calculated Measure** in Pivot/View | Evaluates across fact metrics, supports percentages/ratios |
 
+![Right-Click Context Menu: Drill, Keep Only, Remove, Create Group, Create Calculated Item](/images/otbi/real/analysis76.gif)
+
 ## 3. Filters vs. Selection Steps (Execution Order Trap!)
 - **Filters (Criteria Tab — SQL `WHERE` / Pre-Aggregation)**:
   - Runs **before** aggregation (`SUM`, `AVG`, `COUNT`) and **before** any View renders, reducing the data fetched from the server.
   - Works on both **attribute** columns and **measure** columns (`Sales > 10000`).
   - **Filter Types**: Value (`is equal to / is in`, `is between`, `is like`, `is null`), **SQL Expression**, **Presentation/Session Variable**, **Saved Filter** (reusable catalog filter), and **Based on Results of Another Analysis**.
   - **Protect Filter**: Check **Protect Filter** so Dashboard Prompts will NOT overwrite that mandatory filter (`AND`-ed instead).
+
+![New Condition Criteria Filter Dialog](/images/otbi/real/analysis39.gif)
+
 - **Selection Steps (Results Tab — Post-Aggregation Member Selection)**:
   - Applies **after** initial query aggregation, step-by-step from top to bottom on **Attribute** and **Hierarchical** columns only (**cannot** be built on pure Measure columns directly!).
   - **Common Actions**: `Start with all members`, `Keep only`, `Remove`, `Add` (specific members, Top/Bottom N, family hierarchy relatives like `Children`, `Siblings`, `Ancestors`, `Descendants`), **Groups & Calculated Items**, and **Override with Prompt**.
+
+![Selection Steps New Member Step Dialog with Override with Prompt](/images/otbi/real/filtering28.gif)
 - **CRITICAL Exam Difference**:
   - Filtering `Department = 'Sales'` via a **Filter** drops all other departments *before* `Report Totals` / `% of Total` are calculated.
   - Restricting via **Selection Steps** (`Keep Only 'Sales'`) keeps only `'Sales'` visible in that view while preserving underlying query context/calculated items & hierarchy navigation!
@@ -64,6 +78,11 @@
     4. **Currency Prompt**: Lets users switch display currency when configured.
   - **Cascading Prompts (`Limit values by`)**: Check **`Limit values by -> All Prompts`** (or specific parent prompt) so selecting `Country = India` narrows the `City` dropdown automatically!
   - **`is prompted` Rule**: An analysis only responds to a Column Prompt if that column has a Filter set to **`is prompted`** (or isn't blocked by `Protect Filter`).
+
+![New Column Prompt Dialog](/images/otbi/real/prompts1c.gif)
+
+![Prompt Options: Limit Values By All Prompts and Set a Variable](/images/otbi/real/prompts1b.gif)
+
 - **Action Links & Action Link Menus**:
   - **Action Types**:
     1. **Navigate to BI Content** (drill to another OTBI Analysis or Dashboard Page, **passing prompted filter context**!).
@@ -71,6 +90,8 @@
     3. **Invoke a Web Service** / Java Method / Browser Script (rare in Fusion SaaS).
   - **Action Link Menu**: Groups multiple related Action Links into a clean pop-up dropdown menu when clicking a value or dashboard link.
   - **Conditional Action Links**: Show/enable an Action Link **only** when a condition is met (e.g., enable "View Overdue Details" only if `Days > 30`).
+
+![Action Links Configuration Table](/images/otbi/real/actions08.gif)
 - **Master-Detail View Linking in Compound Layout**:
   - Connects a **Master View** (Table, Pivot, Graph, Gauge, Funnel, Map) to one or more **Detail Views** (Table, Pivot, Graph) on the **same Analysis / Dashboard page** — clicking a data point/row in the Master dynamically filters/re-slices the Detail view with **no full page reload**.
   - **2-Step Exact Configuration (MCQ)**:
