@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -178,6 +178,11 @@
       margin: 0.85rem 0 1.25rem;
       display: block;
       background: #09090b;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease;
+    }
+    .markdown-body img:hover {
+      border-color: #52525b;
     }
 
     /* Tables: Contained Horizontal Scroll */
@@ -1500,7 +1505,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1797354082896"></script>
+  <script src="topics-data.js?v=1797354202131"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -5606,6 +5611,73 @@
           });
         });
       }
+    })();
+
+    (function setupImageLightbox() {
+      let scale = 1;
+      const modal = document.createElement('div');
+      modal.id = 'imageLightboxModal';
+      modal.className = 'fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex flex-col';
+      modal.innerHTML = `
+        <div class="shrink-0 flex items-center justify-between gap-2 px-3 sm:px-5 py-2.5 border-b border-zinc-800 bg-zinc-950/90">
+          <span id="lightboxCaption" class="text-xs font-medium text-zinc-300 truncate">Diagram</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="lightboxZoomOut" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono font-bold text-white cursor-pointer">-</button>
+            <span id="lightboxScaleLabel" class="text-[11px] font-mono text-zinc-400 min-w-[44px] text-center">100%</span>
+            <button id="lightboxZoomIn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono font-bold text-white cursor-pointer">+</button>
+            <button id="lightboxReset" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-[11px] font-medium text-zinc-300 cursor-pointer">Reset</button>
+            <button id="lightboxClose" type="button" class="ml-1 px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-semibold text-rose-300 cursor-pointer">Close</button>
+          </div>
+        </div>
+        <div id="lightboxViewport" class="flex-1 overflow-auto p-3 sm:p-6 flex items-center justify-center touch-pan-x touch-pan-y">
+          <img id="lightboxImg" src="" alt="" class="max-w-full max-h-full rounded-xl border border-zinc-800 bg-[#09090b] transition-transform duration-150 origin-top-left" />
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const imgEl = modal.querySelector('#lightboxImg');
+      const captionEl = modal.querySelector('#lightboxCaption');
+      const scaleLabel = modal.querySelector('#lightboxScaleLabel');
+
+      function applyScale() {
+        imgEl.style.width = scale === 1 ? '' : `${Math.round(scale * 100)}%`;
+        imgEl.style.maxWidth = scale === 1 ? '100%' : 'none';
+        imgEl.style.maxHeight = scale === 1 ? '100%' : 'none';
+        scaleLabel.textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      function openLightbox(src, alt) {
+        scale = 1;
+        imgEl.src = src;
+        imgEl.alt = alt || 'Diagram';
+        captionEl.textContent = alt || 'Diagram (tap + to zoom)';
+        applyScale();
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      modal.querySelector('#lightboxZoomIn').onclick = () => { scale = Math.min(3, +(scale + 0.5).toFixed(1)); applyScale(); };
+      modal.querySelector('#lightboxZoomOut').onclick = () => { scale = Math.max(1, +(scale - 0.5).toFixed(1)); applyScale(); };
+      modal.querySelector('#lightboxReset').onclick = () => { scale = 1; applyScale(); };
+      modal.querySelector('#lightboxClose').onclick = closeLightbox;
+      modal.querySelector('#lightboxViewport').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxViewport') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeLightbox();
+      });
+
+      contentContainer.addEventListener('click', (e) => {
+        const img = e.target.closest('.markdown-body img');
+        if (img && img.src) {
+          openLightbox(img.src, img.alt);
+        }
+      });
     })();
   </script>
 </body>
