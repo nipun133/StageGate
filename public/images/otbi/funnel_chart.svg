@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 185" width="640" height="185" role="img" aria-label="OTBI Funnel Chart" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="640" height="185" rx="12" fill="#09090b"/>
+  
+  <rect x="12" y="12" width="616" height="161" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="34" fill="#fbbf24" font-size="13" font-weight="700">Funnel Chart (Sequential Pipeline Stages · Stage Width &amp; Color = Actual vs Target)</text>
+  <polygon points="100,48 540,48 500,76 140,76" fill="#0284c7"/>
+  <text x="266" y="66" fill="#fff" font-size="11" font-weight="700">1. Lead (1,000)</text>
+  <polygon points="142,80 498,80 458,108 182,108" fill="#10b981"/>
+  <text x="260" y="98" fill="#fff" font-size="11" font-weight="700">2. Qualified (620)</text>
+  <polygon points="184,112 456,112 422,140 218,140" fill="#f59e0b"/>
+  <text x="266" y="130" fill="#fff" font-size="11" font-weight="700">3. Proposal (310)</text>
+  <polygon points="220,144 420,144 396,168 244,168" fill="#e11d48"/>
+  <text x="274" y="160" fill="#fff" font-size="10" font-weight="700">4. Won (140)</text>
+
+</svg>

@@ -17,6 +17,9 @@
 ## 2. Table vs. Pivot Table (Layout Zones & Capabilities)
 - **Table View**: Displays flat, detail/transactional records in standard rows and columns.
   - Supports **Table Prompts** (drop-down page slicer above the table), **Sections** (splits into separate mini-tables per member), **Total / Subtotal** rows, and column reordering.
+
+![OTBI Flat Table View](/images/otbi/table_view.svg)
+
 - **Pivot Table View**: Cross-tabulation matrix summarizing numeric measures across both **Row** and **Column** dimensions.
   - **6 Drop Targets in Pivot Table Layout**:
     1. **Pivot Table Prompts**: Interactive dropdown filter above the matrix.
@@ -27,26 +30,35 @@
     6. **Excluded**: Columns kept in the query (e.g. for sorting/filtering) without displaying inside that Pivot Table.
   - **Pivot Table Exam Classics**: Supports **Show Data As -> Percent of Row / Column / Parent**, **New Calculated Item**, and **Totals** placement (`Before` / `After` / `None`).
 
-![Table vs Pivot Table and 6 Drop Zones](/images/otbi/table_vs_pivot.svg)
+![Pivot Table Layout (6 Drop Zones) and Rendered Output](/images/otbi/pivot_table_view.svg)
 
 ## 3. Comparison & Trend Graphs (Bar, Line, Area)
 - **Bar Graph**: Compares discrete categorical values or quantities across groups.
   - Variants: **Vertical** (column bars) vs **Horizontal** (long category labels), **Clustered/Grouped** (side-by-side comparison), **Stacked** (total + sub-parts), **100% Stacked** (relative percentage share across categories).
+
+![Bar Graph Variants](/images/otbi/bar_graph.svg)
+
 - **Line Graph**: Visualizes **continuous trends over time** (e.g., monthly revenue across 12 months, multi-year headcount trends).
   - *Line-Bar Combo*: Pairs bars and lines on dual Y-axes (e.g., Revenue as Bars + Margin % as Line).
+
+![Line Graph and Line-Bar Combo](/images/otbi/line_combo_graph.svg)
+
 - **Area Graph**: Same time-series continuity as Line Graph, **filled below the line** to emphasize **cumulative volume/magnitude** over time.
   - **Stacked Area**: Shows how multiple parts contribute to a changing total over time (watch out: overlapping unstacked areas can hide behind each other).
 
-![Bar, Line, Line-Bar Combo and Area Graphs](/images/otbi/bar_line_area_combo.svg)
+![Area and Stacked Area Graph](/images/otbi/area_graph.svg)
 
 ## 4. Proportion & Multi-Dimensional Charts (Pie, Treemap, Trellis)
 - **Pie Chart**: Displays **proportional % breakdown of one whole** (100% composition) at a single point in time.
   - Best for **few categories** (ideally <= 5–7 slices); poor for negative values, time trends, or many tiny slices.
+
+![Pie Chart](/images/otbi/pie_chart.svg)
+
 - **Tree Map** *(Treemap)*: Displays **hierarchical data as nested proportional rectangles** in a single compact space.
   - Encodes **two measures simultaneously**: rectangle **Size** = primary metric (e.g., Revenue), rectangle **Color** = secondary metric (e.g., Profit % or Growth).
   - Ideal when you have **many leaf items across hierarchy levels** (where a Pie Chart would become unreadable).
 
-![Pie Chart vs Tree Map](/images/otbi/pie_vs_treemap.svg)
+![Tree Map Size and Color](/images/otbi/treemap_chart.svg)
 - **Trellis Chart / Trellis Map** *(Small Multiples)*: Displays a **grid matrix of many small, repeating sub-charts** across Rows and Columns—all sharing synchronized axes for instant side-by-side comparison (avoiding "spaghetti" cluttered charts).
   - **Two Trellis Modes (Exam Classic)**:
     - **Simple Trellis**: Every cell in the grid shows the exact same chart type (e.g., 12 mini Line Charts, one per Product x Region).
@@ -56,10 +68,13 @@
 
 ## 5. Correlation & Pipeline Charts (Scatter & Funnel)
 - **Scatter Chart** *(Bubble / Scatter Plot)*: Plots **two (or three) numeric measures** along X and Y axes to uncover **correlations, clusters, and outliers** (e.g., Marketing Spend vs Revenue; adding a 3rd measure controls **Bubble Size**, and color/shape encodes Dimension category).
+
+![Scatter and Bubble Chart](/images/otbi/scatter_chart.svg)
+
 - **Funnel Chart**: Visualizes **sequential, multi-stage process progression and drop-off / conversion** (e.g., Sales Opportunity Stages: `Lead -> Qualified -> Proposal -> Closed Won`, or Recruitment pipeline).
   - **Key Funnel Properties**: Compares **Actual** value vs **Target** value across stages using **Stage Width** and **Stage Color** thresholds.
 
-![Scatter Chart vs Funnel Chart](/images/otbi/scatter_vs_funnel.svg)
+![Funnel Chart](/images/otbi/funnel_chart.svg)
 
 ## 6. Chart Selection Cheat Sheet (Fast MCQ Mapping)
 | Exam Question Scenario | Best Visualization |

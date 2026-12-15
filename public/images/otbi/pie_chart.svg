@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 175" width="540" height="175" role="img" aria-label="OTBI Pie Chart" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="540" height="175" rx="12" fill="#09090b"/>
+  
+  <rect x="12" y="12" width="516" height="151" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="34" fill="#fbbf24" font-size="13" font-weight="700">Pie Chart (100% Share · Best &lt;= 5–7 Positive Slices)</text>
+  <circle cx="120" cy="100" r="50" fill="#10b981"/>
+  <path d="M120,100 L120,50 A50,50 0 0,1 168,112 Z" fill="#38bdf8"/>
+  <path d="M120,100 L168,112 A50,50 0 0,1 90,140 Z" fill="#f43f5e"/>
+  <rect x="210" y="68" width="10" height="10" fill="#38bdf8"/><text x="228" y="77" fill="#e4e4e7" font-size="11">IT (38%)</text>
+  <rect x="210" y="92" width="10" height="10" fill="#f43f5e"/><text x="228" y="101" fill="#e4e4e7" font-size="11">Sales (32%)</text>
+  <rect x="210" y="116" width="10" height="10" fill="#10b981"/><text x="228" y="125" fill="#e4e4e7" font-size="11">Ops (30%)</text>
+  <text x="340" y="101" fill="#f87171" font-size="10">Poor for &gt;7 slices or negatives</text>
+
+</svg>
