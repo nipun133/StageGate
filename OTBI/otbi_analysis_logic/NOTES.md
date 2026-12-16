@@ -17,7 +17,10 @@
 
 ![Edit Column Formula Dialog with Functions, Filter, Column and Variable Buttons](/images/otbi/real/analysis29.gif)
   - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!
-  - **Aggregation Rule (Default vs Explicit)**: Measures use a default rule (`Sum`, `Count`, etc.) or custom rule (`Avg`, `Count Distinct`, `Report-Based Total` — forces server re-calculation for non-additive ratios!).
+  - **Aggregation Rule (Default vs Explicit — inside `Edit Formula` below the formula box, or Pivot Measure Gear)**:
+    - **`Default`**: Uses the RPD's built-in rule on that Measure (usually `Sum` or `Count`).
+    - **Custom (`Avg`, `Min`, `Max`, `Count Distinct`, `Report-Based Total`)**: Overrides how OTBI rolls up totals/subtotals without rewriting SQL.
+    - **Why `Report-Based Total` matters (Non-Additive Ratios)**: For `Margin % = Profit / Revenue`, if IT is `50%` (`$50/$100`) and HR is `10%` (`$10/$100`), `Sum` wrongly totals `60%`. **`Report-Based Total`** forces BI Server to re-evaluate the ratio at the total level (`$60 / $200 = 30%`).
 - **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:
 
 ![Criteria Column Gear Menu Highlighting Column Properties](/images/otbi/real/analysis17.gif)
