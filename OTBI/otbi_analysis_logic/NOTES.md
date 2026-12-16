@@ -48,7 +48,8 @@
 
 ![Column Properties Interaction Tab: Send Master-Detail Events and Specify Channel](/images/otbi/real/analysis68.gif)
 
-  6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (disabled by default in Fusion).
+  6. **Write Back**: Allows authorized users to update values directly from a Table view back to the DB (**disabled in Fusion OTBI**, so Fusion normally shows only the 5 tabs above instead of the 6th `Write Back` tab seen in on-prem OBIEE).
+- **Analysis Properties (`Interactions` Tab)**: Controls which runtime right-click options consumers can use inside views (`Move Columns`, `Sort Columns`, `Create/Edit/Remove Groups`, `Include/Exclude Columns`).
 
 ![Analysis Properties Interactions Runtime Options](/images/otbi/real/analysis23.gif)
 
