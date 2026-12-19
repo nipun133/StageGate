@@ -15,9 +15,10 @@
   6. **Oracle Business Intelligence Publisher**
   7. **Business Intelligence Mobile Apps**
 - **Essbase Cube (Core Data Source)**:
-  - **Multidimensional OLAP cube** automatically created per **Chart of Accounts (COA)** in Oracle Fusion GL.
+  - **Object-oriented, multidimensional OLAP database** automatically created when you create a **Chart of Accounts (COA)** in Oracle Fusion GL; automatically updates when data is modified.
   - Dimensions correspond to COA segments (**Entity, Account, Cost Center, Product, Intercompany**) + **Ledger, Currency, Accounting Period, Scenario (`Actual`/`Budget`), Balance Amount**.
-  - **Hierarchy Roll-ups**: Instant parent-level totals (e.g., Total Assets, Total Expenses) without writing complex SQL joins.
+  - **Hierarchy Roll-ups**: Fast retrieval of massive balances and parent totals (e.g., Total Assets, Total Expenses) without SQL joins.
+  - **Drill-Down Capability (FRC)**: Drill down from any parent value → child value → **detail balances, subledger transactions, and journal lines**; review in **PDF, HTML, and Microsoft Excel**.
 - **FRS vs. OTBI vs. BI Publisher (Classic Exam Trap)**:
   | Tool | Data Source | Best For |
   | :--- | :--- | :--- |
@@ -28,44 +29,39 @@
 ![FRS vs OTBI vs BIP Data Sources and Financial Reporting Center](/images/frs/frs_architecture_comparison.svg)
 
 ## 2. Workspace, Web Studio Components & User Point of View (POV)
-- **Financial Reporting Workspace** *(Tools → Reports and Analytics → Explore Repository / Workspace)*:
-  - Central portal to **browse/manage folders**, **set permissions**, **run reports (HTML/PDF/Excel)**, **bundle reports into Books**, **schedule Batches**, and **migrate (Import/Export)** objects.
-- **Financial Reporting Web Studio Components**:
-  - **Grid**: Core row/column matrix connected to a **Database Connection (Essbase Cube)** displaying balances, formulas, and member names.
-  - **Text Box**: Static or dynamic titles/footnotes (supports dynamic **text functions** like `<<GetHeading(...)>>`, `<<MemberAlias(...)>>`, `<<CurrDate()>>`).
-  - **Image**: Company logos or branding graphics.
-  - **Chart**: Visual bar/line/pie chart bound to data in a Grid.
-  - **Header / Footer**: Repeating page headers and footers (titles, page numbers, timestamps, POV selections).
-  - **Point of View (POV) Bar**: Global dimension selectors controlling what slice of data renders.
+- **Financial Reporting Workspace** *(also called **EPM Workspace** — Enterprise Performance Management System Workspace)*:
+  - Browser window for **power users / developers / admins** to navigate BI Catalog apps, administer workspace, **create/schedule/monitor batch jobs**, and export/import (`.des`) reports.
+- **Financial Reporting Web Studio Components (Exact 9 Items)**:
+  - **`Header`** (top text/image), **`Text`** (text, functions, POV values, members), **`Image`** (header/footer/body graphic), **`Body`** (tables, graphs, charts area), **`Grid`** (rows & columns matrix), **`Chart`** (graphical data), **`Row`** (horizontal data), **`Column`** (vertical data), **`Footer`** (bottom text/image).
+  - *Launch*: EPM Workspace → **`Tools -> Launch Financial Reporting Web Studio...`** (no client installation required).
 - **User Point of View (POV)**:
-  - Dimensions **not** placed on Rows, Columns, or Pages live in the **POV** so users can pick a single slice dynamically (e.g., `Ledger`, `Accounting Period = Jun-26`, `Currency = USD`, `Scenario = Actual`).
-  - **Report / User POV** vs **Grid POV**:
-    - **User POV**: Allows end-users to change dimension values at runtime when viewing the report.
-    - **Grid POV**: Fixed or overridden specifically for one Grid inside a report (can lock a single Grid to a different Period/Scenario than another Grid).
+  - Dimensions placed in the **User POV** apply globally to all grids using that dimension; **if ALL dimensions are placed on the grid, the User POV bar will NOT be displayed**.
+  - **User POV Bar Displays ONLY**:
+    1. Dimensions **not** currently defined in a page, row, or column.
+    2. Dimensions in a row, column, or page **flagged for the current POV**.
+    3. Dimensions for which a member is **not selected on a Grid POV**.
+    4. **Attribute dimensions** dragged to the POV area in the **Dimension Layout** dialog box.
+  - **User POV vs Grid POV**: User POV lets end-users switch values at runtime; Grid POV can lock a single Grid independently.
 
 ## 3. Row/Column Types, Formatting & Conditional Formatting
-- **4 Row & Column Types in FRS Grids (High-Yield MCQ)**:
+- **3 Core Row & Column Types in FRS Grids (High-Yield MCQ)**:
   | Type | Purpose |
   | :--- | :--- |
-  | **Data** | Pulls live numeric balances from **Essbase Cube** members (e.g., `Actual` Revenue, `40000 - Sales`) |
-  | **Formula** | Computes math across other rows/columns (`Row[1] + Row[2]`, `Variance(Col[A], Col[B])`) |
-  | **Text** | Static labels, section headings, or blank spacer descriptions |
-  | **Separator** | Visual blank/line divider row or column for clean statement layout |
-- **Formatting in FR Web Studio**:
-  - **Appearance**: Font, color, cell shading, borders (e.g., single underline for subtotals, double underline for Grand Totals), alignment.
-  - **Number Formatting**: Currency symbols, decimal places, negative format `(123)`, **Scaling** (divide by `1,000` for Thousands / `1,000,000` for Millions).
-  - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns to keep statements compact.
-  - **Auto-Calculations & Sorting**: Insert automatic rollups/totals and sort members inside grids.
+  | **Data** | Fetches dimension members from DB connection; **defaults to top-level member**; **indicated by symbol `#`** |
+  | **Formula** | Displays values based on user-specified formula (totals, averages, computations across rows/columns) |
+  | **Text** | Static text typed in a cell or added dynamically via a **text function** |
+- **Formatting in FR Web Studio (`Format Cells` — 6 Tabs)**:
+  - **`Number`** (prefix/suffix, negative symbols `(123)` / red, decimal places, thousands separator, scaling), **`Alignment`**, **`Font`** (style, size, family), **`Borders & Shading`**, **`Replace`** *(replace a value based on requirement)*, and **`Inherit Formatting`** *(inherit existing formatting options)*.
+  - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns.
 - **Conditional Formatting**:
-  - Dynamically changes **font color, background shading, borders, or text replacement** when a cell meets a rule (e.g., if `Variance < 0` → highlight red; if `#MISSING` → display `"N/A"` or `0`).
+  - Dynamically changes formatting when a condition is met (**`Allow Not`**, **`Allow Parentheses`**, `Format Cells`).
+  - **CRITICAL Rule**: **Conditional formatting takes precedence over ALL formatting defined by the user!**
 
 ![FRS Web Studio Grid — POV, Row/Column Types and Dynamic Text](/images/frs/frs_grid_row_col_types.svg)
 
 ## 4. Functions in FR Web Studio (Math & Text Functions)
 - **Math / Numeric Functions** *(used in **Formula** rows/columns)*:
-  - `Sum`, `Average`, `Count`, `Min`, `Max`, `Abs`, `Round`, `Rank`, `Top`, `Bottom`, `PercentOfTotal` (`PctOfTotal`)
-  - **Financial Variance**: `Variance(A, B)` *(raw difference)* and **`VariancePercent(A, B)`** *(% change)*
-  - *Row/Column Syntax*: `Row[1]`, `Col[A]`, `Sum([1:5])`, `Col[A] - Col[B]`
+  - `Abs()`, `Average()`, `AverageA()`, `Cell[row, col]`, `Column[]`, `Count()`, `CountA()`, `Difference()`, `Eval()`, `IfThen()`, `Max()`, `Min()`, `Sum()`, `Rank()`, `Round()`, `PercentOfTotal` (`PctOfTotal`), **`Variance(A, B)`**, **`VariancePercent(A, B)`**.
 - **Text / Dynamic Functions** *(used in **Text Boxes, Headers/Footers, Custom Headings** — wrapped in `<< ... >>`)*:
   - `<<MemberAlias(...)>>` — Displays member **Alias / Description** (e.g., `Cash and Equivalents`).
   - `<<MemberName(...)>>` — Displays raw member **Code / Name** (e.g., `10100`).

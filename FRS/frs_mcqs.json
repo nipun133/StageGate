@@ -63,16 +63,16 @@
     "id": 5,
     "topic": "FRS Basics",
     "conceptId": "3.1",
-    "question": "Which are the four Row and Column types available inside an FRS Web Studio Grid?",
+    "question": "Which are the three valid Row and Column types highlighted in an FRS Web Studio Grid, and which symbol indicates a Data row/column?",
     "code": "",
     "options": [
-      "Data, Formula, Text, Separator",
-      "Fact, Attribute, Hierarchy, Prompt",
-      "Static, Dynamic, Lexical, Bind",
-      "Measure, Group, Calculated Item, Total"
+      "Data (#), Formula, Text",
+      "Fact (*), Attribute, Hierarchy",
+      "Static ($), Dynamic, Lexical",
+      "Measure (@), Group, Calculated Item"
     ],
     "answer": 0,
-    "explanation": "FRS Grid rows and columns use four types: Data (Essbase balances), Formula (math calculations), Text (labels/headings), and Separator (blank/line dividers)."
+    "explanation": "FRS Grid rows/columns use Data (defaults to top-level member, indicated by #), Formula (computations), and Text (static text or text functions)."
   },
   {
     "id": 6,
@@ -208,5 +208,65 @@
     ],
     "answer": 0,
     "explanation": "After importing the .des file into the target BI Catalog custom folder in EPM Workspace, the final migration step is to validate Database credentials."
+  },
+  {
+    "id": 15,
+    "topic": "FRS Basics",
+    "conceptId": "2.1",
+    "question": "When is the User Point of View (POV) bar NOT displayed in an FRS Web Studio report?",
+    "code": "",
+    "options": [
+      "When output format is set to PDF",
+      "When all dimensions are already placed directly on the grid",
+      "When a report uses Text Functions in headers",
+      "When Conditional Formatting is enabled on Data rows"
+    ],
+    "answer": 1,
+    "explanation": "If all dimensions are placed on the grid (row/column/page with selected members), the User POV bar is not displayed."
+  },
+  {
+    "id": 16,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "In FRS Web Studio, what happens when Conditional Formatting conflicts with standard formatting defined by the user?",
+    "code": "",
+    "options": [
+      "Standard row formatting always overrides Conditional Formatting",
+      "Both formats cancel out and reset to default",
+      "Conditional Formatting takes precedence over all user-defined formatting",
+      "Inherit Formatting overrides Conditional Formatting rules"
+    ],
+    "answer": 2,
+    "explanation": "Conditional formatting always takes precedence over all standard formatting defined by the user."
+  },
+  {
+    "id": 17,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "Which are the six tabs inside the Format Cells dialog in FRS Web Studio?",
+    "code": "",
+    "options": [
+      "Style, Column Format, Data Format, Conditional Format, Interaction, Write Back",
+      "General, Member, Data, Advanced, Cell Styles, Extensions",
+      "Layout, Grid, POV, Chart, Header, Footer",
+      "Number, Alignment, Font, Borders & Shading, Replace, Inherit Formatting"
+    ],
+    "answer": 3,
+    "explanation": "Format Cells in FR Web Studio contains Number, Alignment, Font, Borders & Shading, Replace, and Inherit Formatting."
+  },
+  {
+    "id": 18,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "What happens in Oracle Fusion when a user creates a new Chart of Accounts (COA) or modifies GL balances?",
+    "code": "",
+    "options": [
+      "The Essbase cube is automatically created and automatically updated when data changes",
+      "An ESS job must manually recreate the cube every midnight",
+      "BI Publisher Data Models replace the cube for financial reports",
+      "Developers must run SQL CREATE CUBE scripts in EPM Workspace"
+    ],
+    "answer": 0,
+    "explanation": "An Essbase cube is created automatically when a Chart of Accounts is created, and automatically reflects updates when data is modified."
   }
 ]
