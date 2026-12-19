@@ -21,6 +21,10 @@
   - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).
   - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).
 
+![Oracle Smart View Shared Connections Panel](/images/smartview/real/connections_shared_cloud_102xe95a8e43.jpg)
+
+![Oracle Smart View Private Connections Panel](/images/smartview/real/connections_private_108xe977c465.jpg)
+
 ![Smart View Shared vs Private Connection Flow](/images/smartview/smartview_connection_flow.svg)
 
 ## 3. Smart View Ribbon & `Options` Dialog
@@ -33,6 +37,8 @@
   | **Refresh** | Refresh data in the **current or all worksheets** from the data source |
   | **Submit Data** | Save data updates in the worksheet **back to the data source** |
   | **Options** | Opens the 6-tab **Options** dialog below (`Member`, `Data`, `Advanced`, `Formatting`, `Cell Styles`, `Extensions`) |
+
+![Oracle Smart View Excel Ribbon: Panel, Connections, Functions, Refresh, Submit Data, Options](/images/smartview/real/smartview_ribbon.jpg)
 
 - **`Options` Dialog (6 Key Tabs)**:
 - **1. Member Options**:
@@ -52,6 +58,8 @@
   - **Move Formatting on Operations**, **Adjust Column Width and Row Height**, **Repeat Member Labels**.
 - **5. Cell Styles**:
   - Visual color coding distinguishing cell types inside Excel: **Member**, **Data**, **Read-Only**, **Writable**, **Dirty** *(modified but not yet submitted)*, **Calculated**, **No Access**, **Linked**.
+
+![Oracle Smart View Cell Styles Configuration](/images/smartview/real/styles_two_options_applied_dropdown.jpg)
 - **6. Extensions**:
   - Manage/install/enable optional Smart View add-on extensions (e.g., **Oracle BI EE** for OTBI/BIP, **Smart Query**, **Predictive Planning**, **Disclosure Management**).
 
