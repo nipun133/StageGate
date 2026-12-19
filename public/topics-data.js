@@ -2086,7 +2086,7 @@ window.STAGE_GATE_DATA = [
     "title": "4. OIC Orchestration Actions",
     "folder": "oic_actions",
     "track": "OIC",
-    "content": "# OIC Orchestration Actions - Notes\n\n## All 18 OIC Actions (Exact Slide Table + High-Yield Traps)\n| Action | Slide Description | Key Exam Trap |\n| :--- | :--- | :--- |\n| **`Assign`** | Assigns values to variables using **Expression Builder**; usable throughout the integration | Scalar variables only — for complex XML/arrays use **`Data Stitch`** |\n| **`Stage File`** | Performs ops on files downloaded by FTP Adapter: **read, write, zip, unzip, list** in OIC local stage | Temp per-run disk; `Read Entire` ≤ **`10 MB`** vs `Read in Segments` (up to `1 GB`) |\n| **`Integration`** | Invokes another **active** integration from an orchestrated integration | Co-located in-memory call inside the same OIC instance |\n| **`Invoke`** | Invokes another connection, integration, or functionality | Outbound adapter call to external system |\n| **`Logger`** | Logs static or variable messages to the **Activity Stream** via Expression Builder | Set to **`Always`** to log in Production tracing mode |\n| **`Notification`** | Sends an **email or notification** to single or multiple users | Supports HTML & attachments (restricted sender/volume limits) |\n| **`B2B`** | Supports **EDI** document processing (incoming EDI → OIC XML; outgoing XML → **EDI X12**) | Linked to trading partners & agreements |\n| **`JavaScript`** | Adds and invokes **JavaScript functions** in an integration | Sandboxed: **NO HTTP/DB calls**, no DOM/Node, short timeout |\n| **`Process`** | Invokes a **process** (application workspace) from an orchestrated integration | Human approval / long-running workflow |\n| **`Switch`** | Defines 1+ branches with routing expressions; **`Otherwise`** runs if none match | Evaluates top-to-bottom — takes the **FIRST** matching branch |\n| **`For Each`** | Iterates over a **repeating element**; loop count = number of elements | **Parallel mode**: avoid mutating shared global variables! |\n| **`Scope`** | Manages a group of child actions with its **own fault handlers**; vars visible inside scope | Like `try/catch` for localized error handling |\n| **`While`** | Iterates over actions/invokes until condition is met (via Expression Builder) | Checked **before** each iteration (0 times if false); update loop var! |\n| **`Note`** | Adds placeholder **sticky notes** to an integration | **Zero runtime impact** — design-time comment only |\n| **`Wait`** | **Delays execution** for a specified time period (e.g., invoke at a certain time) | **NOT valid for immediate (synchronous) integrations!** |\n| **`Throw New Fault`** | Creates & throws custom faults (define condition + integration point) | Jumps straight to nearest `Scope` or Global Fault Handler |\n| **`Data Stitch`** | Incrementally builds message payload using **`assign`, `append`, and `remove`** | Use for **complex XML/JSON & repeating arrays** |\n| **`Map`** | Defines data transfer/mapping between apps (auto-added for triggers, invokes, some actions) | Generates **XSLT 2.0**; supports `dvm:lookupValue(...)` |\n\n![OIC 17 Orchestration Actions Grouped by Category](/images/oic/oic_actions_cheatsheet.svg)\n",
+    "content": "# OIC Orchestration Actions - Notes\n\n## 1. All 18 OIC Actions (Exact Slide Table + High-Yield Traps)\n| Action | Slide Description | Key Exam Trap |\n| :--- | :--- | :--- |\n| **`Assign`** | Assigns values to variables using **Expression Builder**; usable throughout the integration | Scalar variables only — for complex XML/arrays use **`Data Stitch`** |\n| **`Stage File`** | Performs ops on files downloaded by FTP Adapter: **read, write, zip, unzip, list** in OIC local stage | Temp per-run disk; `Read Entire` ≤ **`10 MB`** vs `Read in Segments` (up to `1 GB`) |\n| **`Integration`** | Invokes another **active** integration from an orchestrated integration | Co-located in-memory call inside the same OIC instance |\n| **`Invoke`** | Invokes another connection, integration, or functionality | Outbound adapter call to external system |\n| **`Logger`** | Logs static or variable messages to the **Activity Stream** via Expression Builder | Set to **`Always`** to log in Production tracing mode |\n| **`Notification`** | Sends an **email or notification** to single or multiple users | Supports HTML & attachments (restricted sender/volume limits) |\n| **`B2B`** | Supports **EDI** document processing (incoming EDI → OIC XML; outgoing XML → **EDI X12**) | Linked to trading partners & agreements |\n| **`JavaScript`** | Adds and invokes **JavaScript functions** in an integration | Sandboxed: **NO HTTP/DB calls**, no DOM/Node, short timeout |\n| **`Process`** | Invokes a **process** (application workspace) from an orchestrated integration | Human approval / long-running workflow |\n| **`Switch`** | Defines 1+ branches with routing expressions; **`Otherwise`** runs if none match | Evaluates top-to-bottom — takes the **FIRST** matching branch |\n| **`For Each`** | Iterates over a **repeating element**; loop count = number of elements | **Parallel mode**: avoid mutating shared global variables! |\n| **`Scope`** | Manages a group of child actions with its **own fault handlers**; vars visible inside scope | Like `try/catch` for localized error handling |\n| **`While`** | Iterates over actions/invokes until condition is met (via Expression Builder) | Checked **before** each iteration (0 times if false); update loop var! |\n| **`Note`** | Adds placeholder **sticky notes** to an integration | **Zero runtime impact** — design-time comment only |\n| **`Wait`** | **Delays execution** for a specified time period (e.g., invoke at a certain time) | **NOT valid for immediate (synchronous) integrations!** |\n| **`Throw New Fault`** | Creates & throws custom faults (define condition + integration point) | Jumps straight to nearest `Scope` or Global Fault Handler |\n| **`Data Stitch`** | Incrementally builds message payload using **`assign`, `append`, and `remove`** | Use for **complex XML/JSON & repeating arrays** |\n| **`Map`** | Defines data transfer/mapping between apps (auto-added for triggers, invokes, some actions) | Generates **XSLT 2.0**; supports `dvm:lookupValue(...)` |\n\n![OIC 17 Orchestration Actions Grouped by Category](/images/oic/oic_actions_cheatsheet.svg)\n",
     "examples": {}
   },
   {
@@ -2102,7 +2102,7 @@ window.STAGE_GATE_DATA = [
     "title": "6. OIC Security, Roles & Migration",
     "folder": "oic_security_migration",
     "track": "OIC",
-    "content": "# OIC Security, Roles & Migration - Notes\n\n## 1. Configuring Security & Supported Security Policies by Adapter\n- **Security Layers in OIC**:\n  - **Transport Layer**: All OIC HTTP traffic enforces **TLS / HTTPS** encryption in transit.\n  - **Authentication / Message Layer**: Credentials, OAuth tokens, WS-Security headers, SSH keys, or Wallet mTLS configured inside each **Adapter Connection**.\n  - **Authorization (RBAC)**: Controlled via **IAM / IDCS Application Roles** (who can build, monitor, invoke, or administer OIC).\n- **Supported Security Policies Based on Adapter (High-Yield Exam Table!)**:\n  | Adapter | Supported Security Policies |\n  | :--- | :--- |\n  | **REST Adapter** | **Basic Authentication**, **OAuth 2.0** *(Client Credentials, Authorization Code, JWT User Assertion, Resource Owner Password)*, **API Key Based Authentication**, **OAuth Custom Two/Three-Legged**, **HMAC Signature**, **AWS Signature v4**, **No Security Policy** *(Trigger uses OAuth/Basic via IDCS/IAM!)* |\n  | **SOAP Adapter** | **Basic Authentication**, **Username Password Token** *(WS-Security)*, **Username Password Token with Message Protection** *(sign/encrypt)*, **OAuth 2.0**, **No Security Policy** *(Invoke)* |\n  | **Oracle ERP Cloud Adapter** | **Basic Authentication**, **OAuth 2.0** *(Authorization Code, Client Credentials, JWT User Assertion)*, **Security Policy / Username Password Token** *(plus **CSF Key** for Business Event callbacks!)* |\n  | **FTP / SFTP Adapter** | **FTP Public Key Authentication** *(SSH Key for SFTP)*, **Username / Password (Basic Auth)**, **Anonymous FTP** *(FTP only — insecure)*, **PGP Encryption/Decryption** *(payload-level!)* |\n  | **Oracle Database Adapter** | **Username Password Token** *(DB user/password)* + optional **SSL / TLS Wallet** |\n  | **Oracle ATP Adapter** | **JDBC Over SSL** (**Oracle Cloud Wallet `.zip`** — mutual TLS `mTLS` + DB creds) or **Walletless TLS** |\n- **Key Trap**: **REST Trigger** endpoints hosted by OIC are protected by **OIC's IAM / IDCS** (requiring **OAuth 2.0** or **Basic Auth** with `ServiceInvoker` / `ServiceDeveloper` / `ServiceAdministrator` role — NOT anonymous public access!).\n\n## 2. Security Certificates in OIC\n- **Where Managed**: **Settings → Certificates** (upload, download, delete, check expiration warnings!).\n- **3 Certificate Categories in OIC (Classic Stage Gate MCQ!)**:\n  | Certificate Type | Contains | Used For |\n  | :--- | :--- | :--- |\n  | **1. Trust Certificate** | **Public key only** (`.cer`, `.crt`, `.pem`) | Verifying **outbound HTTPS/TLS server identities** (e.g., self-signed / private CA certs on external REST/SOAP endpoints) |\n  | **2. Identity Certificate** | **Private key + Public certificate** (`.jks`, `.p12`, `.pfx`) | **Mutual TLS (mTLS)** client authentication, signing outbound messages, authenticating OIC to external servers |\n  | **3. Message Protection Certificate** | **Public/Private key pair** | **WS-Security message-level** encryption & digital signatures inside SOAP `<soap:Header>` |\n  | *(Plus **PGP Keys**)* | **ASCII-armored Public/Private keys** (`.asc`, `.pgp`) | Encrypting/decrypting files inside **FTP Adapter** & **Stage File** *(Public key encrypts; Private key + passphrase decrypts!)* |\n- **Certificate Hygiene Trap**: Always track **expiry dates** — an expired **Trust Certificate** immediately breaks outbound SSL calls with `PKIX path building failed` / TLS handshake errors!\n\n![OIC Security Policies, Certificates, Roles and Migration Workflows](/images/oic/oic_security_migration.svg)\n\n## 3. OIC Roles & Privileges (IDCS / IAM Application Roles)\n| Role | Primary Privileges | Can Edit / Build? | Can Administer Security/Certs? |\n| :--- | :--- | :---: | :---: |\n| **`ServiceAdministrator`** | **Full control**: manage OIC lifecycle, security/certs, user roles, agents, monitoring + all dev/invoke rights | **Yes** | **Yes** |\n| **`ServiceDeveloper`** | Create, edit, activate, deactivate, export/import **integrations, connections, lookups, libraries, agents**, monitor & invoke | **Yes** | No |\n| **`ServiceMonitor`** | View **dashboards, Activity Stream, tracked instances, errors** *(read-only monitoring; cannot edit design!)* | **No** | No |\n| **`ServiceInvoker`** | **Invoke / execute** active integration trigger endpoints (REST/SOAP) — assigned to external service accounts / apps! | **No** | No |\n| **`ServiceDeployer`** *(Gen 2)* | Deploy/import, activate/deactivate pre-built integration packages & manage configs (no authoring from scratch) | Activate/Deploy only | No |\n| **`ServiceUser`** | Access end-user **Process Automation** tasks/forms & Visual Builder apps | **No** | No |\n| **`ServiceViewer`** | **Read-only** view of integration & connection designs (cannot edit, activate, or delete) | **No** | No |\n\n- **Least-Privilege Exam Rule**:\n  - External API caller / Postman service account? → Give **`ServiceInvoker`** (NOT `ServiceAdministrator`!).\n  - Support engineer checking failed Activity Streams? → Give **`ServiceMonitor`**.\n  - Developer building & activating flows? → Give **`ServiceDeveloper`**.\n\n## 4. Migrating OIC Integrations & Processes (Two Methods!)\n\n### Method A: Export & Import Between OIC Instances (Manual / CI-CD)\n- **Archive File Formats (High-Yield MCQ!)**:\n  - **`.iar` *(Integration Archive)***: Exports **ONE single integration** (includes its mappings, references, schemas, and *metadata* of used connections/lookups).\n  - **`.par` *(Package Archive)***: Exports a **Package containing MULTIPLE integrations** bundled together in one file!\n  - **`.csv`**: Exports/imports **Lookups** independently.\n  - **`.js`**: Exports/imports custom **JavaScript Libraries**.\n  - *(Note: Process Automation apps export as **`.exp` / `.zip`** archives.)*\n- **Import Steps (`Design → Integrations → Import`)**:\n  1. Export **`.iar`** (or **`.par`**) from Source OIC *(optional: choose **\"Include Configurations\"** / metadata)*.\n  2. In Target OIC → click **`Import`** → choose **`Import`** (create/replace inactive) or **`Import and Configure`** (opens Connections immediately!).\n  3. **CRITICAL Security Rule**: **Passwords, client secrets, SSH private keys, and Wallet passwords are NEVER exported inside `.iar` / `.par` files!** You **MUST re-enter credentials**, update target endpoint URLs (`DEV → PROD`), click **`Test` → `Save`** on every Connection, verify Lookups/Certificates, and **Activate**!\n\n### Method B: Migrating OIC Integration & Process to Oracle Cloud Infrastructure (OCI Migration Workflow)\n- Used for **bulk automated migration** across cloud instances (e.g., **OIC Classic / Gen 2 → OCI OIC Gen 3** — migrating integrations, processes, connections, lookups, certificates, and agents in one coordinated plan!).\n- **Exact 3-Phase Migration Workflow**:\n  1. **Create a Source**:\n     - Register the **Source OIC instance** (source URL, admin credentials / OAuth identity, region).\n     - Discover & inventory all eligible artifacts (Integrations, Processes, Connections, Lookups, Libraries, Certificates, Packages).\n  2. **Create a Migration**:\n     - Create a **Migration definition / plan** pointing to the Source.\n     - Select which **Integrations, Processes, and dependencies** to migrate; define environment overrides, conflict policies, and inspect **pre-migration validation warnings** (unsupported legacy features, deprecated adapters).\n  3. **Configure Target Instance & Run Migration**:\n     - Register the **Target OCI OIC instance** (URL, OCI IAM credentials, compartment/service details).\n     - Run **validation / dry run**, then **execute the Migration job**.\n     - Monitor progress & download migration logs.\n- **Post-Migration Mandatory Checklist**:\n  - Re-enter **security credentials / passwords / OAuth secrets / Wallets** (never auto-transferred in clear text!).\n  - Re-upload / verify **Certificates & PGP keys** in Target.\n  - Download & point **Connectivity Agents** to the new Target OIC URL (re-verify green `Available` status!).\n  - Update **ERP Cloud Business Event / Callback URLs** & **external client caller URLs** to the Target instance endpoint.\n  - Run smoke tests & **Activate** integrations!\n",
+    "content": "# OIC Security, Roles & Migration - Notes\n\n## 1. Configuring Security & Supported Security Policies by Adapter\n- Security policies differ depending on the selected adapter *(examples: Basic Authentication, Username Password Token, SAML, and more)*.\n- **Supported Security Policies (Exact Slide Lists)**:\n  | Adapter | Supported Security Policies |\n  | :--- | :--- |\n  | **SOAP** | `Basic Authentication`, `Username Password Token`, `No Security Policy`, **`SAML` *(Security Assertion Markup Language)***, `OAuth 2.0` |\n  | **REST** | `Basic Authentication`, `OAuth Client Credentials`, `OAuth Resource Owner Password Credentials`, `OAuth Custom Three Legged Flow`, `OAuth Custom Two Legged Flow`, `API Key Based Authentication`, **`OAuth 1.0 One Legged Authentication`**, **`AWS Signature Version 4`**, **`OCI Signature Version 1`**, `No Security Policy` |\n  | **FTP** | **`FTP Server Access Policy`**, `FTP Public Key Authentication`, **`FTP Multi Level Authentication`** |\n  | **Oracle ATP** | **`JDBC Over SSL`**, **`JDBC Basic Authentication`**, **`JDBC With OCI Signature`** |\n  | **Oracle ERP Cloud** | `Username Password Token With PGP Key Support`, `Username Password Token`, `OAuth Authorization Code Credentials` |\n- **Quick Trap**: OIC-hosted **REST Trigger** endpoints are secured by OIC IAM/IDCS (OAuth 2.0 or Basic Auth with a role like `ServiceInvoker`).\n\n## 2. Security Certificates\n- Allows OIC to connect to external services and **validate outbound SSL connections**.\n- **Navigation Path**: **`Home -> Settings -> Certificate`**.\n- **3 Certificate Types (+ PGP)**:\n  - **Trust Certificate** *(public key only — outbound HTTPS/TLS)*\n  - **Identity Certificate** *(private + public key — mTLS / signing)*\n  - **Message Protection Certificate** *(WS-Security SOAP header sign/encrypt)*\n  - **PGP Keys** *(FTP / Stage File encryption — partner's Public Key encrypts; Private Key decrypts)*\n\n![OIC Security Policies, Certificates, Roles and Migration Workflows](/images/oic/oic_security_migration.svg)\n\n## 3. OIC Roles & Privileges (Exact 7 Predefined Roles)\n| Role | Primary Privileges |\n| :--- | :--- |\n| **`ServiceAdministrator`** | Full control: lifecycle, security, certs, agents, users, monitoring + all dev/invoke |\n| **`ServiceDeveloper`** | Create, edit, activate, deactivate, export/import integrations, connections, lookups, monitor |\n| **`ServiceMonitor`** | Read-only dashboards, Activity Stream, tracked instances, errors (cannot edit design) |\n| **`ServiceDeployer`** | Deploy/import, activate/deactivate pre-built packages & manage configs |\n| **`ServiceUser`** | End-user access to Process Automation tasks/forms & Visual Builder apps |\n| **`ServiceInvoker`** | **Invoke active REST/SOAP trigger endpoints** *(least-privilege for external API callers!)* |\n| **`ServiceViewer`** | Read-only design-time viewing of integrations/connections (no edit/activate/delete) |\n\n## 4. Migration Workflows (OCI Service & Export/Import)\n### Method A: Migrate OIC Integrations & Processes to OCI (`Application Migration Service`)\n- Accessed from **`OCI One Console`** (`Solutions and Platform -> Application Migration`).\n- Requires creating **compartments, policies, groups, and storage buckets** in OCI; user **MUST hold tenancy Administrator role (`Administrators` group)**.\n- **Exact 4-Step Flow**:\n  1. **Create Source**: Maps OIC Classic account & region to OCI tenancy (**create a different source for each region!**). Path: `OCI One Console -> hamburger -> Solutions and Platform -> Application Migration -> Sources -> compartment -> Create Source`.\n  2. **Create a Migration**: Open source → find applications with type **`OIC`** → row far-right menu → **`Create Migration`** → Create.\n  3. **Configure Target Instance**: Automatically creates an **Object Storage bucket + new instance**. Click **`Configure`** → verify overview → **`Configure`** → enter details → **`Save and Run`**.\n  4. **Start the Migration**: Click **`Start`** → track progress via the **`Percent Complete`** column!\n\n### Method B: Migrate OIC to Another OIC (Export & Import)\n- Export OIC data objects as an archive (`.iar` = 1 integration, `.par` = package of many) and import into another OIC instance *(flow: `Export API` → **`Oracle Cloud Storage`** → `Import API`)*.\n- **Exact Slide Facts**:\n  - **Inactive integrations don't require manual configurations**.\n  - Automation REST APIs: **`exportServiceInstanceArchive`** and **`importServiceInstanceArchive`**.\n  - Status Reports: **`\"View Export Migration Report\"`** and **`\"View Import Migration Report\"`**.\n  - **Security Trap**: Passwords, OAuth secrets, SSH private keys & Wallet passwords **never export** — always re-enter, test connections, and activate on Target!\n",
     "examples": {}
   },
   {
@@ -11030,7 +11030,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 42,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which key requirement distinguishes connecting to an **on-premises Oracle Database** versus **Oracle Autonomous Transaction Processing (ATP)** in OCI?",
     "code": "",
@@ -11045,7 +11045,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 43,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which authentication artifact downloaded from the OCI Console is uploaded to configure an mTLS **Oracle ATP Adapter** connection?",
     "code": "",
@@ -11060,7 +11060,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 44,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which polling capability is supported by **both** the Oracle Database Adapter and the Oracle ATP Adapter when configured as a **Trigger**?",
     "code": "",
@@ -11090,7 +11090,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 46,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "You want to **append** each processed invoice line into a repeating XML array variable inside a `For Each` loop. Which action must you use?",
     "code": "",
@@ -11105,7 +11105,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 47,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What are the **3 exact operations** supported by the **Data Stitch** action?",
     "code": "",
@@ -11120,7 +11120,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 48,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which restriction strictly applies to custom **JavaScript** libraries invoked via the OIC **JavaScript** action?",
     "code": "",
@@ -11135,7 +11135,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 49,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which underlying language powers the visual **Map** action in OIC?",
     "code": "",
@@ -11150,7 +11150,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 50,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "When enabling **Parallel processing** inside a `For Each` loop, which mistake causes race conditions / corrupted totals?",
     "code": "",
@@ -11165,7 +11165,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 51,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "How does the **While** loop evaluate its exit condition in OIC?",
     "code": "",
@@ -11180,7 +11180,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 52,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "If a **Switch** action has 3 `IF / ELSE-IF` branches and both Branch 1 and Branch 2 evaluate to `true`, which branch executes?",
     "code": "",
@@ -11195,7 +11195,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 53,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the primary purpose of wrapping a risky external `Invoke` inside a **Scope** action?",
     "code": "",
@@ -11210,7 +11210,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 54,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which action explicitly raises a custom business validation error (with `Code`, `Reason`, and `Details`) that jumps straight to the nearest Fault Handler?",
     "code": "",
@@ -11225,7 +11225,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 55,
-    "conceptId": "4.4",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the major advantage of the **`Integration` (Local Integration Invoke)** action over a standard REST `Invoke` when calling another integration in the **same OIC instance**?",
     "code": "",
@@ -11240,7 +11240,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 56,
-    "conceptId": "4.4",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which OIC action is used specifically to translate and validate **EDI X12 / EDIFACT** trading-partner documents (such as `850 PO` or `810 Invoice`)?",
     "code": "",
@@ -11255,7 +11255,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 57,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "You downloaded a **400 MB CSV** into local staging disk. Which **Stage File** operation prevents Out-Of-Memory errors?",
     "code": "",
@@ -11270,7 +11270,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 58,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "How long do files written by the **`Stage File`** action persist on OIC's virtual staging disk?",
     "code": "",
@@ -11285,7 +11285,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 59,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which **`Logger`** setting writes custom diagnostic messages to the Activity Stream **even when the integration runs in Production tracing mode**?",
     "code": "",
@@ -11300,7 +11300,7 @@ window.STAGE_GATE_OIC_MCQS = [
   },
   {
     "id": 60,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the **runtime impact** of placing multiple **`Note`** actions on an OIC integration canvas?",
     "code": "",

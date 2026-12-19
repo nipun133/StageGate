@@ -1,6 +1,6 @@
 # OIC Orchestration Actions - Notes
 
-## All 18 OIC Actions (Exact Slide Table + High-Yield Traps)
+## 1. All 18 OIC Actions (Exact Slide Table + High-Yield Traps)
 | Action | Slide Description | Key Exam Trap |
 | :--- | :--- | :--- |
 | **`Assign`** | Assigns values to variables using **Expression Builder**; usable throughout the integration | Scalar variables only — for complex XML/arrays use **`Data Stitch`** |

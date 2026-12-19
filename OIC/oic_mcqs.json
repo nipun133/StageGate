@@ -616,7 +616,7 @@
   },
   {
     "id": 42,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which key requirement distinguishes connecting to an **on-premises Oracle Database** versus **Oracle Autonomous Transaction Processing (ATP)** in OCI?",
     "code": "",
@@ -631,7 +631,7 @@
   },
   {
     "id": 43,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which authentication artifact downloaded from the OCI Console is uploaded to configure an mTLS **Oracle ATP Adapter** connection?",
     "code": "",
@@ -646,7 +646,7 @@
   },
   {
     "id": 44,
-    "conceptId": "3.6",
+    "conceptId": "3.1",
     "topic": "3. OIC Adapters & Connections",
     "question": "Which polling capability is supported by **both** the Oracle Database Adapter and the Oracle ATP Adapter when configured as a **Trigger**?",
     "code": "",
@@ -676,7 +676,7 @@
   },
   {
     "id": 46,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "You want to **append** each processed invoice line into a repeating XML array variable inside a `For Each` loop. Which action must you use?",
     "code": "",
@@ -691,7 +691,7 @@
   },
   {
     "id": 47,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What are the **3 exact operations** supported by the **Data Stitch** action?",
     "code": "",
@@ -706,7 +706,7 @@
   },
   {
     "id": 48,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which restriction strictly applies to custom **JavaScript** libraries invoked via the OIC **JavaScript** action?",
     "code": "",
@@ -721,7 +721,7 @@
   },
   {
     "id": 49,
-    "conceptId": "4.2",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which underlying language powers the visual **Map** action in OIC?",
     "code": "",
@@ -736,7 +736,7 @@
   },
   {
     "id": 50,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "When enabling **Parallel processing** inside a `For Each` loop, which mistake causes race conditions / corrupted totals?",
     "code": "",
@@ -751,7 +751,7 @@
   },
   {
     "id": 51,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "How does the **While** loop evaluate its exit condition in OIC?",
     "code": "",
@@ -766,7 +766,7 @@
   },
   {
     "id": 52,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "If a **Switch** action has 3 `IF / ELSE-IF` branches and both Branch 1 and Branch 2 evaluate to `true`, which branch executes?",
     "code": "",
@@ -781,7 +781,7 @@
   },
   {
     "id": 53,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the primary purpose of wrapping a risky external `Invoke` inside a **Scope** action?",
     "code": "",
@@ -796,7 +796,7 @@
   },
   {
     "id": 54,
-    "conceptId": "4.3",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which action explicitly raises a custom business validation error (with `Code`, `Reason`, and `Details`) that jumps straight to the nearest Fault Handler?",
     "code": "",
@@ -811,7 +811,7 @@
   },
   {
     "id": 55,
-    "conceptId": "4.4",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the major advantage of the **`Integration` (Local Integration Invoke)** action over a standard REST `Invoke` when calling another integration in the **same OIC instance**?",
     "code": "",
@@ -826,7 +826,7 @@
   },
   {
     "id": 56,
-    "conceptId": "4.4",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which OIC action is used specifically to translate and validate **EDI X12 / EDIFACT** trading-partner documents (such as `850 PO` or `810 Invoice`)?",
     "code": "",
@@ -841,7 +841,7 @@
   },
   {
     "id": 57,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "You downloaded a **400 MB CSV** into local staging disk. Which **Stage File** operation prevents Out-Of-Memory errors?",
     "code": "",
@@ -856,7 +856,7 @@
   },
   {
     "id": 58,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "How long do files written by the **`Stage File`** action persist on OIC's virtual staging disk?",
     "code": "",
@@ -871,7 +871,7 @@
   },
   {
     "id": 59,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "Which **`Logger`** setting writes custom diagnostic messages to the Activity Stream **even when the integration runs in Production tracing mode**?",
     "code": "",
@@ -886,7 +886,7 @@
   },
   {
     "id": 60,
-    "conceptId": "4.5",
+    "conceptId": "4.1",
     "topic": "4. OIC Orchestration Actions",
     "question": "What is the **runtime impact** of placing multiple **`Note`** actions on an OIC integration canvas?",
     "code": "",
