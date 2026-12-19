@@ -50,6 +50,7 @@
   | **Data** | Fetches dimension members from DB connection; **defaults to top-level member**; **indicated by symbol `#`** |
   | **Formula** | Displays values based on user-specified formula (totals, averages, computations across rows/columns) |
   | **Text** | Static text typed in a cell or added dynamically via a **text function** |
+  - *Note*: Some Oracle docs also mention **`Separator`** as a 4th visual blank/line divider row or column for statement layout.
 - **Formatting in FR Web Studio (`Format Cells` — 6 Tabs)**:
   - **`Number`** (prefix/suffix, negative symbols `(123)` / red, decimal places, thousands separator, scaling), **`Alignment`**, **`Font`** (style, size, family), **`Borders & Shading`**, **`Replace`** *(replace a value based on requirement)*, and **`Inherit Formatting`** *(inherit existing formatting options)*.
   - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns.
@@ -62,6 +63,7 @@
 ## 4. Functions in FR Web Studio (Math & Text Functions)
 - **Math / Numeric Functions** *(used in **Formula** rows/columns)*:
   - `Abs()`, `Average()`, `AverageA()`, `Cell[row, col]`, `Column[]`, `Count()`, `CountA()`, `Difference()`, `Eval()`, `IfThen()`, `Max()`, `Min()`, `Sum()`, `Rank()`, `Round()`, `PercentOfTotal` (`PctOfTotal`), **`Variance(A, B)`**, **`VariancePercent(A, B)`**.
+  - *Row/Column Syntax*: `Row[1]`, `Col[A]`, `Sum([1:5])`, `Col[A] - Col[B]`.
 - **Text / Dynamic Functions** *(used in **Text Boxes, Headers/Footers, Custom Headings** — wrapped in `<< ... >>`)*:
   - `<<MemberAlias(...)>>` — Displays member **Alias / Description** (e.g., `Cash and Equivalents`).
   - `<<MemberName(...)>>` — Displays raw member **Code / Name** (e.g., `10100`).
