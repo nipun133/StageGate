@@ -3,16 +3,16 @@
     "id": 1,
     "topic": "Smart View Basics",
     "conceptId": "1.1",
-    "question": "Which Microsoft Office applications are supported natively by the Oracle Smart View add-in?",
+    "question": "Which Microsoft Office applications are supported natively by Oracle Smart View to view, update, import, distribute, and share data?",
     "code": "",
     "options": [
-      "Excel, Word, and PowerPoint",
+      "Excel, Word, PowerPoint, and Outlook",
       "Excel, Access, and OneNote",
-      "Word, Outlook, and Publisher",
+      "Teams, Publisher, and Access",
       "Excel, Visio, and Project"
     ],
     "answer": 0,
-    "explanation": "Oracle Smart View for Office integrates directly into Excel, Word, and PowerPoint for live ad-hoc analysis and refreshable linked reporting."
+    "explanation": "Oracle Smart View integrates with Excel, Word, PowerPoint, and Outlook for live EPM/BI data access (to verify install, check the Smart View ribbon tab in Excel, Word, and PowerPoint)."
   },
   {
     "id": 2,
@@ -193,5 +193,80 @@
     ],
     "answer": 0,
     "explanation": "On the Smart View ribbon, Functions opens tools to create and manage functions using the Function Builder or POV Manager."
+  },
+  {
+    "id": 14,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "In Smart View, what are reusable data perspectives created for users also called?",
+    "code": "",
+    "options": [
+      "Data Templates",
+      "Smart Slices",
+      "POV Blocks",
+      "Ad Hoc Books"
+    ],
+    "answer": 1,
+    "explanation": "Smart View lets you create reusable data perspectives for users, which are called Smart Slices."
+  },
+  {
+    "id": 15,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "What is the scope of Member Options in Smart View?",
+    "code": "",
+    "options": [
+      "Server-wide across all users in Oracle Fusion Cloud",
+      "Locked to the entire Office suite (Excel, Word, and PowerPoint)",
+      "Sheet-level (specific to a worksheet), with an option to apply to all worksheets in the Excel file",
+      "Cell-level only, applied one member cell at a time"
+    ],
+    "answer": 2,
+    "explanation": "Member Options are sheet-level options specific to the worksheet where they are defined, and can be applied to all worksheets in an Excel file."
+  },
+  {
+    "id": 16,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which FOUR exact categories make up the Data Options tab in the Smart View Options window?",
+    "code": "",
+    "options": [
+      "Suppress Rows, Suppress Columns, Replacement, Mode",
+      "Suppress Zero, Scaling, Decimals, Borders",
+      "Zoom Level, Ancestor Position, Alias, Comments",
+      "MRU Items, Logging, Language, Compatibility"
+    ],
+    "answer": 0,
+    "explanation": "Data Options is divided into four categories: Suppress Rows, Suppress Columns, Replacement, and Mode."
+  },
+  {
+    "id": 17,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "Which statement about Metadata in Smart View is TRUE?",
+    "code": "",
+    "options": [
+      "Raw, unstructured data can be analyzed directly in Smart View without organizing it",
+      "Metadata is available offline before any connection is established",
+      "Metadata only lists numeric balances and cannot determine POV options",
+      "Metadata must be structured/organized (dimensions, hierarchies, aliases, attributes), determines POV options, and is available once a connection is established"
+    ],
+    "answer": 3,
+    "explanation": "Smart View cannot use raw/unstructured data. Metadata consists of structured dimensions, hierarchies, members, alias tables, and attributes, determines POV options, and becomes available once connected."
+  },
+  {
+    "id": 18,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View content types can be transferred using the Copy and Paste buttons on the Smart View ribbon?",
+    "code": "",
+    "options": [
+      "Data points, Smart Query definitions, and Oracle BIEE Objects",
+      "Only static unlinked CSV text values",
+      "Database credentials and COM Add-in registry keys",
+      "FR Web Studio .des migration archives only"
+    ],
+    "answer": 0,
+    "explanation": "Smart View's Copy and Paste ribbon buttons transfer Smart View content such as data points, Smart Query definitions, and Oracle BIEE Objects."
   }
 ]

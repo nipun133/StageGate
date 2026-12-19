@@ -2078,7 +2078,7 @@ window.STAGE_GATE_DATA = [
     "title": "Smart View Basics (5-Min Cheat Sheet)",
     "folder": "smartview_basics",
     "track": "SMARTVIEW",
-    "content": "# Smart View for Office — 5-Min Cheat Sheet\n\n## 1. Smart View Introduction, Capabilities & Installation\n- **What Is Smart View?**: **Oracle Smart View for Office** — Microsoft Office add-in (**Excel, Word, PowerPoint**) providing a live, interactive interface directly into **Oracle Fusion GL Essbase Balances Cubes** *(plus EPM, OTBI/OBIEE, and BI Publisher)*.\n- **Key Capabilities**:\n  - **Ad-hoc Analysis in Excel**: Slice, dice, **Zoom In / Zoom Out**, **Pivot**, **Keep Only / Remove Only** directly on live GL balances.\n  - **Refreshable Reports**: Pull live data without manual CSV exports; click **`Refresh`** to update numbers anytime.\n  - **Write-back / Submit Data** *(in Planning/Essbase when enabled)* & **Copy/Paste Data Points** into Word/PowerPoint decks that stay linked to live data!\n  - **Integration with Financial Reporting Center**: Download **FR Web Studio** reports directly into Smart View for Excel slicing.\n- **Install & Verify Smart View**:\n  - **Download**: From **Financial Reporting Center** (*Panel Drawer → Open Workspace for Financial Reports → Install Smart View*) or Oracle website (`SmartView.exe` installer).\n  - **Prerequisites**: Close all Microsoft Office apps (**Excel, Word, PowerPoint, Outlook**) before running the installer.\n  - **Verify Installation**: Open **Excel** → check that the **`Smart View`** ribbon tab appears at the top (if missing: `File -> Options -> Add-ins -> COM Add-ins -> Go... -> check Oracle Smart View for Office`).\n\n## 2. Configure Connection (Shared vs. Private Connections)\n- **Panel Path**: `Smart View` ribbon → **`Panel`** → **`Shared Connections`** *(or `Private Connections`)*.\n- **Shared Connection URL (Classic Exam Fact!)**:\n  - Set inside **`Smart View -> Options -> Advanced -> Shared Connections URL`**:\n    `https://<fusion-host>/workspace/SmartViewProviders`\n- **Shared vs. Private Connections**:\n  - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).\n  - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).\n\n![Oracle Smart View Shared Connections Panel](/images/smartview/real/connections_shared_cloud_102xe95a8e43.jpg)\n\n![Oracle Smart View Private Connections Panel](/images/smartview/real/connections_private_108xe977c465.jpg)\n\n![Smart View Shared vs Private Connection Flow](/images/smartview/smartview_connection_flow.svg)\n\n## 3. Smart View Ribbon & `Options` Dialog\n- **Smart View Ribbon Buttons (Exact Slide List)**:\n  | Ribbon Button | Purpose |\n  | :--- | :--- |\n  | **Panel** | Access and manage **shared and private connections**, **task lists**, and **extensions** |\n  | **Connections** | View **active or recent connections**, reset the current connection to default |\n  | **Functions** | Create and manage functions using the **Function Builder** or **POV Manager** |\n  | **Refresh** | Refresh data in the **current or all worksheets** from the data source |\n  | **Submit Data** | Save data updates in the worksheet **back to the data source** |\n  | **Options** | Opens the 6-tab **Options** dialog below (`Member`, `Data`, `Advanced`, `Formatting`, `Cell Styles`, `Extensions`) |\n\n![Oracle Smart View Excel Ribbon: Panel, Connections, Functions, Refresh, Submit Data, Options](/images/smartview/real/smartview_ribbon.jpg)\n\n- **`Options` Dialog (6 Key Tabs)**:\n- **1. Member Options**:\n  - **Zoom In Level**: Controls how deeply `Zoom In` expands hierarchies (`Next Level`, `All Levels`, `Bottom Level`, `Same Level`, `Same Generation`).\n  - **Member Name Display**: Show **`Member Name Only`** (`10100`), **`Description/Alias Only`** (`Cash`), or **`Name and Description`**.\n  - **Ancestor Position**: Place parent total **`Top`** or **`Bottom`**.\n  - **Preserve Formulas and Comments in ad hoc operations (except pivot and undo)**.\n- **2. Data Options**:\n  - **Suppress Rows / Columns**: `No Data / Missing` (`#Missing`), `Zero` (`0`), `Underscore`, `Repeated Members`, `Invalid`.\n  - **Replacement Labels**: Display custom text instead of `#NoData` / `#Missing` (e.g., `0` or blank `\"\"`).\n  - **#NoAccess Label**: Text shown when user lacks Fusion Data Security for a row/cell.\n  - **Navigate Without Data**: Design ad-hoc grid layout quickly without pulling live balances until ready.\n- **3. Advanced**:\n  - **Shared Connections URL** (`.../workspace/SmartViewProviders`), **Logging / Diagnostics**, **Number of Undo/Redo Actions**, **Double-click to Zoom In/Out**, **Compatibility Mode**.\n- **4. Formatting**:\n  - **Use Cell Styles** (Oracle Smart View styling vs **Use Excel Formatting** to preserve your own fonts/colors/borders on Refresh!).\n  - **Move Formatting on Operations**, **Adjust Column Width and Row Height**, **Repeat Member Labels**.\n- **5. Cell Styles**:\n  - Visual color coding distinguishing cell types inside Excel: **Member**, **Data**, **Read-Only**, **Writable**, **Dirty** *(modified but not yet submitted)*, **Calculated**, **No Access**, **Linked**.\n\n![Oracle Smart View Cell Styles Configuration](/images/smartview/real/styles_two_options_applied_dropdown.jpg)\n- **6. Extensions**:\n  - Manage/install/enable optional Smart View add-on extensions (e.g., **Oracle BI EE** for OTBI/BIP, **Smart Query**, **Predictive Planning**, **Disclosure Management**).\n\n![Smart View Ribbon Buttons and 6 Options Dialog Tabs](/images/smartview/smartview_ribbon_and_options.svg)\n\n## 4. Understanding Metadata & Member Selection\n- **Understanding Metadata (Essbase Outline)**:\n  - Metadata defines the **structure of the Cube**: **Dimensions** (e.g., `Company`, `Account`, `Cost Center`, `Accounting Period`, `Ledger`, `Scenario`, `Currency`), **Hierarchies** (Parent → Child → Descendant rollups), **Generations / Levels**, and **Aliases** (friendly descriptions).\n  - **Generation vs. Level (Classic Essbase Distinction!)**:\n    - **Generation (`Gen 1, Gen 2...`)**: Counted **TOP-DOWN** from the root (`Gen 1` = Dimension root, e.g., `Account`).\n    - **Level (`Lev 0, Lev 1...`)**: Counted **BOTTOM-UP** from leaf posting nodes (**`Level 0`** = lowest leaf/detail level where actual data is entered/posted!).\n\n![Essbase Metadata Generations Top-Down vs Levels Bottom-Up](/images/smartview/smartview_essbase_gen_vs_level.svg)\n- **Member Selection (`Member Selection` Dialog)**:\n  - Opens from the **`Essbase` / `Ad hoc` ribbon** → **`Member Selection`**.\n  - Lets you search/filter and pick members by **Relationship** (**`Children`**, **`Descendants`**, **`Siblings`**, **`Ancestors`**, **`Parent`**, **`Level 0 Descendants`**), **Alias vs Name**, or **Wildcards** without manually typing account codes.\n- **Core Ad-Hoc Ribbon Actions**:\n  - **Zoom In** *(drill down)*, **Zoom Out** *(roll up)*, **Keep Only**, **Remove Only**, **Pivot** *(swap Row ↔ Column ↔ POV)*, **Refresh** *(reload live numbers)*.\n",
+    "content": "# Smart View for Office — 5-Min Cheat Sheet\n\n## 1. Smart View Introduction, Capabilities & Installation\n- **What Is Smart View?**: **Oracle Smart View for Office** — Microsoft Office add-in (**Word, Excel, PowerPoint, and Outlook**) for accessing and integrating **Oracle EPM** and **BI** content (designed for Oracle EPM & Fusion Financials).\n  - **View, update, import, distribute, and share** data across Office apps from **cloud and on-premises** Oracle sources; save analyses **locally or centrally** and reuse them.\n- **Key Capabilities**:\n  - **Ad-hoc & Free-Form Analysis**: Slice, dice, **Zoom In / Zoom Out**, **Pivot**, **Keep Only / Remove Only** across **HFM** *(Hyperion Financial Management)*, **Hyperion Planning**, **Essbase**, **OBIEE**, and **EPM Cloud** data sources.\n  - **Multidimensional & Relational Sources**: Pull live data from both OLAP cubes and relational BI sources; click **`Refresh`** to dynamically update numbers across Office documents.\n  - **Smart Slices**: Create reusable **data perspectives** for users.\n  - **Data Entry Forms & Write-back**: Acts as an Office-based interface for EPM on-prem/cloud **data entry forms** and **Submit Data** *(when enabled)*.\n  - **Integration with Financial Reporting Center**: Download **FR Web Studio** reports directly into Smart View for Excel slicing.\n- **Install & Verify Smart View**:\n  - **Exact Install Steps**: Log in to Oracle Fusion Cloud → **Financial Reporting Center** → **Tasks** → **`Open Workspace for Financial Reports`** → in **EPM System Workspace**, select **`Tools -> Install -> Smart View`** → download & run installer from Oracle website.\n  - **Prerequisites**: Close all Microsoft Office apps (**Excel, Word, PowerPoint, Outlook**) before running the installer.\n  - **Verify Installation**: Check that the **`Smart View`** tab appears in the menu ribbon of **Excel, Word, and PowerPoint** *(if missing: `File -> Options -> Add-ins -> COM Add-ins -> Go... -> check Oracle Smart View for Office`)*.\n\n## 2. Configure Connection (Shared vs. Private Connections)\n- **Panel Path**: `Smart View` ribbon → **`Panel`** → **`Shared Connections`** *(or `Private Connections`)*.\n- **Shared Connection URL (Classic Exam Fact!)**:\n  - Set inside **`Smart View -> Options -> Advanced -> Shared Connections URL`**:\n    `https://<fusion-host>/workspace/SmartViewProviders`\n- **Shared vs. Private Connections**:\n  - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).\n  - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).\n\n![Oracle Smart View Shared Connections Panel](/images/smartview/real/connections_shared_cloud_102xe95a8e43.jpg)\n\n![Oracle Smart View Private Connections Panel](/images/smartview/real/connections_private_108xe977c465.jpg)\n\n![Smart View Shared vs Private Connection Flow](/images/smartview/smartview_connection_flow.svg)\n\n## 3. Smart View Ribbon & `Options` Dialog\n- **Smart View Ribbon Buttons (Exact Slide List)**:\n  | Ribbon Button | Purpose |\n  | :--- | :--- |\n  | **Panel** | Access and manage **shared and private connections**, **task lists**, and **extensions** |\n  | **Connections** | View **active or recent connections**, reset the current connection to default |\n  | **Functions** | Create and manage functions using the **Function Builder** or **POV Manager** |\n  | **Refresh** | Refresh data in the **current or all worksheets** from the data source |\n  | **Submit Data** | Save data updates in the worksheet **back to the data source** |\n  | **Options** | Opens the 6-tab **Options** dialog below (`Member`, `Data`, `Advanced`, `Formatting`, `Cell Styles`, `Extensions`) |\n  | **Copy** | Copies selected Smart View content (**data points**, **Smart Query definitions**, **Oracle BIEE Objects**) |\n  | **Paste** | Pastes Smart View content from clipboard into the document (data points, Smart Query definitions, Oracle BIEE Objects) |\n  | **Help** | Opens **online documentation help** and **Oracle technical support** for Smart View |\n\n![Oracle Smart View Excel Ribbon: Panel, Connections, Functions, Refresh, Submit Data, Options](/images/smartview/real/smartview_ribbon.jpg)\n\n- **`Options` Dialog (6 Key Tabs)**:\n- **1. Member Options** *(Sheet-level — specific to the worksheet, can be applied to ALL worksheets in the Excel file)*:\n  - Customizes the **display of member cells**.\n  - **Zoom In Level**: Controls how deeply `Zoom In` expands hierarchies (`Next Level`, `All Levels`, `Bottom Level`, `Same Level`, `Same Generation`).\n  - **Member Name Display**: Show **`Member Name Only`** (`10100`), **`Description/Alias Only`** (`Cash`), or **`Name and Description`**.\n  - **Ancestor Position**: Place parent total **`Top`** or **`Bottom`**.\n  - **Preserve Formulas and Comments in ad hoc operations (except pivot and undo)**.\n- **2. Data Options** *(4 exact categories: **Suppress Rows**, **Suppress Columns**, **Replacement**, **Mode**)*:\n  - **Suppress Rows / Columns**: `No Data / Missing` (`#Missing`), `Zero` (`0`), `Underscore`, `Repeated Members`, `Invalid`.\n  - **Replacement Labels**: Display custom text instead of `#NoData` / `#Missing` (e.g., `0` or blank `\"\"`).\n  - **#NoAccess Label**: Text shown when user lacks Fusion Data Security for a row/cell.\n  - **Mode**: e.g., **Navigate Without Data** (design ad-hoc grid layout quickly without pulling live balances until ready).\n- **3. Advanced**:\n  - **Shared Connections URL** (`.../workspace/SmartViewProviders`) & **Most Recently Used (MRU) items** management.\n  - **Logging**: Capture **errors, warnings, information**, and diagnostics.\n  - **Display**: Display **language**, Smart View **display properties**, **Undo/Redo limits**, and **Double-click to Zoom In/Out**.\n  - **Compatibility**: Operations such as **reducing Excel file size** and **improving metadata storage**.\n- **4. Formatting**:\n  - **Thousands separator** in numeric data.\n  - **Use Cell Styles** (Smart View styling) vs **Use Excel Formatting** *(retain Excel file formatting, cell formulas, cell styles, **scaling**, and **decimal places** instead of Smart View formatting)*.\n  - **Form-level formatting**: e.g., **Repeat/retain Member Labels**, **Move Formatting on Operations**, **Adjust Column Width and Row Height**.\n- **5. Cell Styles**:\n  - Set **font size, family, color**, **background**, and **border color** for cell types: **Member**, **Data**, **Read-Only**, **Writable**, **Dirty** *(modified but not yet submitted)*, **Calculated**, **No Access**, **Linked**.\n\n![Oracle Smart View Cell Styles Configuration](/images/smartview/real/styles_two_options_applied_dropdown.jpg)\n- **6. Extensions**:\n  - Enable **dynamic query building environment** via extensions, **check for updates**, **enable logging for extension installations**, and manage optional add-ons (**Oracle BI EE** for OTBI/BIP, **Smart Query**, **Predictive Planning**, **Disclosure Management**).\n\n![Smart View Ribbon Buttons and 6 Options Dialog Tabs](/images/smartview/smartview_ribbon_and_options.svg)\n\n## 4. Understanding Metadata & Member Selection\n- **Understanding Metadata (Essbase Outline)**:\n  - **Raw & unstructured data CANNOT be used** in Smart View — data must be **well structured and organized**.\n  - Metadata refers to structured data usable in Excel: **Dimensions** (e.g., `Company`, `Account`, `Cost Center`, `Accounting Period`, `Ledger`, `Scenario`, `Currency`), **Hierarchies** (Parent → Child → Descendant rollups), **Members**, **Alias Tables**, **Attributes**, and **Generations / Levels**.\n  - **Determines POV Options** and is **available ONLY once a connection is established** in Smart View.\n  - **Generation vs. Level (Classic Essbase Distinction!)**:\n    - **Generation (`Gen 1, Gen 2...`)**: Counted **TOP-DOWN** from the root (`Gen 1` = Dimension root, e.g., `Account`).\n    - **Level (`Lev 0, Lev 1...`)**: Counted **BOTTOM-UP** from leaf posting nodes (**`Level 0`** = lowest leaf/detail level where actual data is entered/posted!).\n\n![Essbase Metadata Generations Top-Down vs Levels Bottom-Up](/images/smartview/smartview_essbase_gen_vs_level.svg)\n- **Member Selection (`Member Selection` Dialog)**:\n  - Opens from the **`Essbase` / `Ad hoc` ribbon** → **`Member Selection`** to pick specific members from a dimension (Accounts, Periods, employees, departments, months, payments) into a **row, column, or filter**.\n  - **3 Key Advantages**:\n    1. **Ad Hoc Analysis**: Defines what data is returned to the worksheet.\n    2. **Granularity and Scope**: Analyze data at **summary or detailed levels**.\n    3. **Dynamic Reporting**: Easily shift ad-hoc query focus by adjusting selected members.\n  - Filter by **Relationship** (**`Children`**, **`Descendants`**, **`Siblings`**, **`Ancestors`**, **`Parent`**, **`Level 0 Descendants`**), **Alias vs Name**, or **Wildcards** without manually typing account codes.\n- **Core Ad-Hoc Ribbon Actions**:\n  - **Zoom In** *(drill down)*, **Zoom Out** *(roll up)*, **Keep Only**, **Remove Only**, **Pivot** *(swap Row ↔ Column ↔ POV)*, **Refresh** *(reload live numbers)*.\n",
     "examples": {}
   }
 ];
@@ -10097,16 +10097,16 @@ window.STAGE_GATE_SMARTVIEW_MCQS = [
     "id": 1,
     "topic": "Smart View Basics",
     "conceptId": "1.1",
-    "question": "Which Microsoft Office applications are supported natively by the Oracle Smart View add-in?",
+    "question": "Which Microsoft Office applications are supported natively by Oracle Smart View to view, update, import, distribute, and share data?",
     "code": "",
     "options": [
-      "Excel, Word, and PowerPoint",
+      "Excel, Word, PowerPoint, and Outlook",
       "Excel, Access, and OneNote",
-      "Word, Outlook, and Publisher",
+      "Teams, Publisher, and Access",
       "Excel, Visio, and Project"
     ],
     "answer": 0,
-    "explanation": "Oracle Smart View for Office integrates directly into Excel, Word, and PowerPoint for live ad-hoc analysis and refreshable linked reporting."
+    "explanation": "Oracle Smart View integrates with Excel, Word, PowerPoint, and Outlook for live EPM/BI data access (to verify install, check the Smart View ribbon tab in Excel, Word, and PowerPoint)."
   },
   {
     "id": 2,
@@ -10287,5 +10287,80 @@ window.STAGE_GATE_SMARTVIEW_MCQS = [
     ],
     "answer": 0,
     "explanation": "On the Smart View ribbon, Functions opens tools to create and manage functions using the Function Builder or POV Manager."
+  },
+  {
+    "id": 14,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "In Smart View, what are reusable data perspectives created for users also called?",
+    "code": "",
+    "options": [
+      "Data Templates",
+      "Smart Slices",
+      "POV Blocks",
+      "Ad Hoc Books"
+    ],
+    "answer": 1,
+    "explanation": "Smart View lets you create reusable data perspectives for users, which are called Smart Slices."
+  },
+  {
+    "id": 15,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "What is the scope of Member Options in Smart View?",
+    "code": "",
+    "options": [
+      "Server-wide across all users in Oracle Fusion Cloud",
+      "Locked to the entire Office suite (Excel, Word, and PowerPoint)",
+      "Sheet-level (specific to a worksheet), with an option to apply to all worksheets in the Excel file",
+      "Cell-level only, applied one member cell at a time"
+    ],
+    "answer": 2,
+    "explanation": "Member Options are sheet-level options specific to the worksheet where they are defined, and can be applied to all worksheets in an Excel file."
+  },
+  {
+    "id": 16,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which FOUR exact categories make up the Data Options tab in the Smart View Options window?",
+    "code": "",
+    "options": [
+      "Suppress Rows, Suppress Columns, Replacement, Mode",
+      "Suppress Zero, Scaling, Decimals, Borders",
+      "Zoom Level, Ancestor Position, Alias, Comments",
+      "MRU Items, Logging, Language, Compatibility"
+    ],
+    "answer": 0,
+    "explanation": "Data Options is divided into four categories: Suppress Rows, Suppress Columns, Replacement, and Mode."
+  },
+  {
+    "id": 17,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "Which statement about Metadata in Smart View is TRUE?",
+    "code": "",
+    "options": [
+      "Raw, unstructured data can be analyzed directly in Smart View without organizing it",
+      "Metadata is available offline before any connection is established",
+      "Metadata only lists numeric balances and cannot determine POV options",
+      "Metadata must be structured/organized (dimensions, hierarchies, aliases, attributes), determines POV options, and is available once a connection is established"
+    ],
+    "answer": 3,
+    "explanation": "Smart View cannot use raw/unstructured data. Metadata consists of structured dimensions, hierarchies, members, alias tables, and attributes, determines POV options, and becomes available once connected."
+  },
+  {
+    "id": 18,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View content types can be transferred using the Copy and Paste buttons on the Smart View ribbon?",
+    "code": "",
+    "options": [
+      "Data points, Smart Query definitions, and Oracle BIEE Objects",
+      "Only static unlinked CSV text values",
+      "Database credentials and COM Add-in registry keys",
+      "FR Web Studio .des migration archives only"
+    ],
+    "answer": 0,
+    "explanation": "Smart View's Copy and Paste ribbon buttons transfer Smart View content such as data points, Smart Query definitions, and Oracle BIEE Objects."
   }
 ];
