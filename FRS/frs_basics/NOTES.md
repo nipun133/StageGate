@@ -6,10 +6,14 @@
   - Connects directly to **GL Essbase Balances Cubes** (pre-aggregated OLAP balances — **no SQL required**, instant roll-ups/drill-downs).
   - Supports **real-time GL balances** updated automatically when journals are **Posted**.
   - Drag-and-drop **grids, formulas, charts, text boxes, images**, conditional formatting, and scheduled distribution (**Books & Batches**).
-- **What FRS Comprises**:
-  1. **Financial Reporting Workspace** *(Explorer / Repository)* — Run, view, organize folders, manage security, create **Books** & **Batches**, schedule jobs, and export/import reports.
-  2. **Financial Reporting Web Studio** *(Browser-based Designer)* — Create and edit report definitions (replaced the legacy Windows desktop FRS client).
-  3. **Financial Reporting Objects** — Reports, Grids, Text Boxes, Images, Charts, Snapshots, Books, Batches.
+- **What Financial Reporting Center Comprises (Exact Slide List)**:
+  1. **Financial Reporting Web Studio**
+  2. **Account Groups**
+  3. **Smart View**
+  4. **Sunburst**
+  5. **Oracle Transactional Business Intelligence (Analysis and Dashboards)**
+  6. **Oracle Business Intelligence Publisher**
+  7. **Business Intelligence Mobile Apps**
 - **Essbase Cube (Core Data Source)**:
   - **Multidimensional OLAP cube** automatically created per **Chart of Accounts (COA)** in Oracle Fusion GL.
   - Dimensions correspond to COA segments (**Entity, Account, Cost Center, Product, Intercompany**) + **Ledger, Currency, Accounting Period, Scenario (`Actual`/`Budget`), Balance Amount**.
@@ -66,10 +70,13 @@
   - `<<GetHeading(...)>>`, `<<CurrDate()>>` / `<<Date()>>`, `<<Page()>>` / `<<PageNumber()>>`, `<<PageCount()>>`.
 
 ## 5. Migrating & Scheduling FR Web Studio Reports
-- **Migrating Reports (DEV → TEST → PROD)**:
-  - **Workspace Export / Import**: Export individual reports, folders, or objects from **Explore Repository / Workspace** into portable **`.des`** *(Report Designer definition)* files (or zip/archive via **Workspace Export / Import**), then import into the target pod.
+- **Migrating Reports (DEV → TEST → PROD — Exact Steps)**:
+  1. Log in to the **Source instance** → open **EPM Workspace**.
+  2. Select the report file → **`File -> Export`** (downloads a **`.des`** file to your local machine).
+  3. Log in to the **Target instance** → open **EPM Workspace** → go to the **BI Catalog** tab → open the **custom folder** location.
+  4. **`Import`** the downloaded **`.des`** file from your machine.
+  5. **Finally, validate Database credentials** *(classic final-step MCQ trap!)*.
   - **Folder Best Practice**: Store custom reports under `/Shared Folders/Custom/` (never modify seeded reports directly — upgrades overwrite them).
-  - *Alternative*: **Migration / LCM** *(Lifecycle Management)* for bulk moving FR folders, permissions, and database connections across environments.
 - **Scheduling FR Web Studio Reports (Books, Batches & Scheduler)**:
   - **Book**: Bundles multiple reports (and/or snapshots) into one single **PDF** deliverable with a Table of Contents.
   - **Batch**: Groups one or more **Reports / Books** together to run automatically in sequence with defined **POV values** and output format (**PDF, HTML, Excel**).

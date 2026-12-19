@@ -178,5 +178,35 @@
     ],
     "answer": 3,
     "explanation": "Batches group Reports/Books with fixed POV values and output formats, and the Batch Scheduler executes them on a one-time or recurring schedule."
+  },
+  {
+    "id": 13,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "Which of the following is NOT listed as a component of the Financial Reporting Center in Oracle Fusion?",
+    "code": "",
+    "options": [
+      "Account Groups",
+      "Sunburst",
+      "Business Intelligence Mobile Apps",
+      "Enterprise Scheduler Service (ESS) Job Sets"
+    ],
+    "answer": 3,
+    "explanation": "The Financial Reporting Center comprises FR Web Studio, Account Groups, Smart View, Sunburst, OTBI (Analysis and Dashboards), BI Publisher, and BI Mobile Apps."
+  },
+  {
+    "id": 14,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "After importing a .des report file into the custom folder of EPM Workspace on the target instance, what is the final step to complete FRS report migration?",
+    "code": "",
+    "options": [
+      "Validate Database credentials",
+      "Convert the .des file into a .catalog archive",
+      "Re-create the GL Essbase Balances Cube",
+      "Run Publish Report via BI Composer"
+    ],
+    "answer": 0,
+    "explanation": "After importing the .des file into the target BI Catalog custom folder in EPM Workspace, the final migration step is to validate Database credentials."
   }
 ]
