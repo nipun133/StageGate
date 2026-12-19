@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "Which Microsoft Office applications are supported natively by the Oracle Smart View add-in?",
+    "code": "",
+    "options": [
+      "Excel, Word, and PowerPoint",
+      "Excel, Access, and OneNote",
+      "Word, Outlook, and Publisher",
+      "Excel, Visio, and Project"
+    ],
+    "answer": 0,
+    "explanation": "Oracle Smart View for Office integrates directly into Excel, Word, and PowerPoint for live ad-hoc analysis and refreshable linked reporting."
+  },
+  {
+    "id": 2,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "After installing Smart View, the Smart View tab does NOT appear in Excel. Where should you check first to verify and enable it?",
+    "code": "",
+    "options": [
+      "Data -> Get External Data -> Queries",
+      "File -> Options -> Add-ins -> COM Add-ins",
+      "Review -> Protect Workbook -> Permissions",
+      "Insert -> PivotTable -> Data Model"
+    ],
+    "answer": 1,
+    "explanation": "Smart View loads as a COM Add-in; verify/re-enable 'Oracle Smart View for Office' under File -> Options -> Add-ins -> Manage: COM Add-ins."
+  },
+  {
+    "id": 3,
+    "topic": "Smart View Basics",
+    "conceptId": "2.1",
+    "question": "Which Shared Connections URL suffix connects Oracle Smart View to an Oracle Fusion Cloud environment?",
+    "code": "",
+    "options": [
+      "/xmlpserver/SmartView",
+      "/analytics/saw.dll",
+      "/workspace/SmartViewProviders",
+      "/essbase/olap/connect"
+    ],
+    "answer": 2,
+    "explanation": "Fusion Smart View Shared Connections URL follows https://<host>/workspace/SmartViewProviders under Options -> Advanced."
+  },
+  {
+    "id": 4,
+    "topic": "Smart View Basics",
+    "conceptId": "2.1",
+    "question": "What is the key difference between Shared Connections and Private Connections in Smart View?",
+    "code": "",
+    "options": [
+      "Shared Connections work offline; Private Connections require live VPN",
+      "Shared Connections connect only to BIP; Private Connections connect only to Essbase",
+      "Shared Connections disable Zoom In; Private Connections allow write-back only",
+      "Shared Connections pull available cubes from a central server URL; Private Connections are saved individually per user"
+    ],
+    "answer": 3,
+    "explanation": "Shared Connections use the central Shared Connections URL to display all authorized providers/cubes, while Private Connections are user-saved shortcuts."
+  },
+  {
+    "id": 5,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View Options tab controls Zoom In Level (Next Level, All Levels, Bottom Level) and Ancestor Position (Top vs Bottom)?",
+    "code": "",
+    "options": [
+      "Member Options",
+      "Data Options",
+      "Formatting",
+      "Cell Styles"
+    ],
+    "answer": 0,
+    "explanation": "Member Options configures Zoom In Level, Member Name Display (Name/Alias), Ancestor Position, and preserving formulas/comments during ad-hoc ops."
+  },
+  {
+    "id": 6,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View Options tab lets you suppress #Missing/Zero rows and replace #NoData or #NoAccess labels with custom text?",
+    "code": "",
+    "options": [
+      "Member Options",
+      "Data Options",
+      "Advanced",
+      "Extensions"
+    ],
+    "answer": 1,
+    "explanation": "Data Options controls suppression of No Data/Missing, Zero, Underscore, Repeated Members, and custom replacement labels for #NoData/#NoAccess."
+  },
+  {
+    "id": 7,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Under which Smart View Options tab do you configure the Shared Connections URL and diagnostics logging?",
+    "code": "",
+    "options": [
+      "Formatting",
+      "Data Options",
+      "Advanced",
+      "Member Options"
+    ],
+    "answer": 2,
+    "explanation": "The Advanced tab holds the Shared Connections URL, logging/diagnostics, double-click zoom behavior, and Undo/Redo limits."
+  },
+  {
+    "id": 8,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "You styled your Excel fonts, borders, and shading manually, and want Smart View to KEEP your custom styling when you click Refresh. Which Formatting option should you choose?",
+    "code": "",
+    "options": [
+      "Use Cell Styles",
+      "Suppress Missing Rows",
+      "Navigate Without Data",
+      "Use Excel Formatting"
+    ],
+    "answer": 3,
+    "explanation": "Selecting 'Use Excel Formatting' under Options -> Formatting preserves your custom Excel fonts, borders, and colors across Refresh operations."
+  },
+  {
+    "id": 9,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "In Smart View Cell Styles, what does a 'Dirty' cell indicate?",
+    "code": "",
+    "options": [
+      "A cell whose value was modified locally in Excel but not yet submitted",
+      "A cell suppressed because its balance is zero",
+      "A cell hidden by Fusion Data Security (#NoAccess)",
+      "A cell containing a broken Excel VLOOKUP formula"
+    ],
+    "answer": 0,
+    "explanation": "Dirty cells represent data modified locally by the user in Excel that has not yet been submitted back to the database."
+  },
+  {
+    "id": 10,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Where in Smart View Options do you enable optional add-on modules such as Oracle BI EE (OTBI/BIP integration) or Smart Query?",
+    "code": "",
+    "options": [
+      "Cell Styles",
+      "Extensions",
+      "Member Options",
+      "Data Options"
+    ],
+    "answer": 1,
+    "explanation": "The Extensions tab manages optional Smart View add-ons like Oracle BI EE, Smart Query, Predictive Planning, and Disclosure Management."
+  },
+  {
+    "id": 11,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "In Essbase cube metadata inside Smart View, how do Generations differ from Levels?",
+    "code": "",
+    "options": [
+      "Generations apply only to Time; Levels apply only to Account",
+      "Generations are read-only; Levels allow formula editing",
+      "Generations count top-down from the root (Gen 1); Levels count bottom-up from leaf nodes (Level 0)",
+      "Generations count bottom-up from leaf nodes (Gen 0); Levels count top-down from the root (Lev 1)"
+    ],
+    "answer": 2,
+    "explanation": "Essbase counts Generations top-down starting at Gen 1 (root), whereas Levels count bottom-up starting at Level 0 (posting/leaf detail members)."
+  },
+  {
+    "id": 12,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "In the Smart View Member Selection dialog, which option selects only the lowest detail/leaf members where actual GL transactions are posted?",
+    "code": "",
+    "options": [
+      "Ancestors",
+      "Siblings",
+      "Parent Only",
+      "Level 0 Descendants"
+    ],
+    "answer": 3,
+    "explanation": "Level 0 Descendants returns all bottom-most leaf members under a selected parent member (where actual balances are stored/posted)."
+  }
+]

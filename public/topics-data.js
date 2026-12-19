@@ -2072,6 +2072,14 @@ window.STAGE_GATE_DATA = [
     "track": "FRS",
     "content": "# Financial Reporting Studio (FRS) — 5-Min Cheat Sheet\n\n## 1. FRS Overview, Functionality & Essbase Cube\n- **What Is FRS?**: **Financial Reporting Studio** *(now **Financial Reporting Web Studio**)* — Oracle Fusion Cloud tool for building **boardroom-ready, multi-dimensional financial statements** (Balance Sheet, Income Statement / P&L, Cash Flow).\n- **Key Functionality**:\n  - Connects directly to **GL Essbase Balances Cubes** (pre-aggregated OLAP balances — **no SQL required**, instant roll-ups/drill-downs).\n  - Supports **real-time GL balances** updated automatically when journals are **Posted**.\n  - Drag-and-drop **grids, formulas, charts, text boxes, images**, conditional formatting, and scheduled distribution (**Books & Batches**).\n- **What Financial Reporting Center Comprises (Exact Slide List)**:\n  1. **Financial Reporting Web Studio**\n  2. **Account Groups**\n  3. **Smart View**\n  4. **Sunburst**\n  5. **Oracle Transactional Business Intelligence (Analysis and Dashboards)**\n  6. **Oracle Business Intelligence Publisher**\n  7. **Business Intelligence Mobile Apps**\n- **Essbase Cube (Core Data Source)**:\n  - **Multidimensional OLAP cube** automatically created per **Chart of Accounts (COA)** in Oracle Fusion GL.\n  - Dimensions correspond to COA segments (**Entity, Account, Cost Center, Product, Intercompany**) + **Ledger, Currency, Accounting Period, Scenario (`Actual`/`Budget`), Balance Amount**.\n  - **Hierarchy Roll-ups**: Instant parent-level totals (e.g., Total Assets, Total Expenses) without writing complex SQL joins.\n- **FRS vs. OTBI vs. BI Publisher (Classic Exam Trap)**:\n  | Tool | Data Source | Best For |\n  | :--- | :--- | :--- |\n  | **FRS / Web Studio** | **GL Essbase Cubes** | Formatted **financial statements** (Balance Sheet, P&L, Cash Flow) |\n  | **OTBI** | **Subject Areas** (ADF VOs) | **Real-time ad-hoc operational analytics** & interactive dashboards |\n  | **BI Publisher (BIP)** | Raw **SQL Data Models** | **Pixel-perfect documents** (checks, invoices, POs), EFT eText, bursting |\n\n## 2. Workspace, Web Studio Components & User Point of View (POV)\n- **Financial Reporting Workspace** *(Tools → Reports and Analytics → Explore Repository / Workspace)*:\n  - Central portal to **browse/manage folders**, **set permissions**, **run reports (HTML/PDF/Excel)**, **bundle reports into Books**, **schedule Batches**, and **migrate (Import/Export)** objects.\n- **Financial Reporting Web Studio Components**:\n  - **Grid**: Core row/column matrix connected to a **Database Connection (Essbase Cube)** displaying balances, formulas, and member names.\n  - **Text Box**: Static or dynamic titles/footnotes (supports dynamic **text functions** like `<<GetHeading(...)>>`, `<<MemberAlias(...)>>`, `<<CurrDate()>>`).\n  - **Image**: Company logos or branding graphics.\n  - **Chart**: Visual bar/line/pie chart bound to data in a Grid.\n  - **Header / Footer**: Repeating page headers and footers (titles, page numbers, timestamps, POV selections).\n  - **Point of View (POV) Bar**: Global dimension selectors controlling what slice of data renders.\n- **User Point of View (POV)**:\n  - Dimensions **not** placed on Rows, Columns, or Pages live in the **POV** so users can pick a single slice dynamically (e.g., `Ledger`, `Accounting Period = Jun-26`, `Currency = USD`, `Scenario = Actual`).\n  - **Report / User POV** vs **Grid POV**:\n    - **User POV**: Allows end-users to change dimension values at runtime when viewing the report.\n    - **Grid POV**: Fixed or overridden specifically for one Grid inside a report (can lock a single Grid to a different Period/Scenario than another Grid).\n\n## 3. Row/Column Types, Formatting & Conditional Formatting\n- **4 Row & Column Types in FRS Grids (High-Yield MCQ)**:\n  | Type | Purpose |\n  | :--- | :--- |\n  | **Data** | Pulls live numeric balances from **Essbase Cube** members (e.g., `Actual` Revenue, `40000 - Sales`) |\n  | **Formula** | Computes math across other rows/columns (`Row[1] + Row[2]`, `Variance(Col[A], Col[B])`) |\n  | **Text** | Static labels, section headings, or blank spacer descriptions |\n  | **Separator** | Visual blank/line divider row or column for clean statement layout |\n- **Formatting in FR Web Studio**:\n  - **Appearance**: Font, color, cell shading, borders (e.g., single underline for subtotals, double underline for Grand Totals), alignment.\n  - **Number Formatting**: Currency symbols, decimal places, negative format `(123)`, **Scaling** (divide by `1,000` for Thousands / `1,000,000` for Millions).\n  - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns to keep statements compact.\n  - **Auto-Calculations & Sorting**: Insert automatic rollups/totals and sort members inside grids.\n- **Conditional Formatting**:\n  - Dynamically changes **font color, background shading, borders, or text replacement** when a cell meets a rule (e.g., if `Variance < 0` → highlight red; if `#MISSING` → display `\"N/A\"` or `0`).\n\n## 4. Functions in FR Web Studio (Math & Text Functions)\n- **Math / Numeric Functions** *(used in **Formula** rows/columns)*:\n  - `Sum`, `Average`, `Count`, `Min`, `Max`, `Abs`, `Round`, `Rank`, `Top`, `Bottom`, `PercentOfTotal` (`PctOfTotal`)\n  - **Financial Variance**: `Variance(A, B)` *(raw difference)* and **`VariancePercent(A, B)`** *(% change)*\n  - *Row/Column Syntax*: `Row[1]`, `Col[A]`, `Sum([1:5])`, `Col[A] - Col[B]`\n- **Text / Dynamic Functions** *(used in **Text Boxes, Headers/Footers, Custom Headings** — wrapped in `<< ... >>`)*:\n  - `<<MemberAlias(...)>>` — Displays member **Alias / Description** (e.g., `Cash and Equivalents`).\n  - `<<MemberName(...)>>` — Displays raw member **Code / Name** (e.g., `10100`).\n  - `<<POVAlias(...)>>` / `<<POVDescription(...)>>` — Prints the active **POV** value (e.g., `Jun-26`, `US Primary Ledger`).\n  - `<<CellText(...)>>` — Displays account/cell annotations or comments.\n  - `<<GetHeading(...)>>`, `<<CurrDate()>>` / `<<Date()>>`, `<<Page()>>` / `<<PageNumber()>>`, `<<PageCount()>>`.\n\n## 5. Migrating & Scheduling FR Web Studio Reports\n- **Migrating Reports (DEV → TEST → PROD — Exact Steps)**:\n  1. Log in to the **Source instance** → open **EPM Workspace**.\n  2. Select the report file → **`File -> Export`** (downloads a **`.des`** file to your local machine).\n  3. Log in to the **Target instance** → open **EPM Workspace** → go to the **BI Catalog** tab → open the **custom folder** location.\n  4. **`Import`** the downloaded **`.des`** file from your machine.\n  5. **Finally, validate Database credentials** *(classic final-step MCQ trap!)*.\n  - **Folder Best Practice**: Store custom reports under `/Shared Folders/Custom/` (never modify seeded reports directly — upgrades overwrite them).\n- **Scheduling FR Web Studio Reports (Books, Batches & Scheduler)**:\n  - **Book**: Bundles multiple reports (and/or snapshots) into one single **PDF** deliverable with a Table of Contents.\n  - **Batch**: Groups one or more **Reports / Books** together to run automatically in sequence with defined **POV values** and output format (**PDF, HTML, Excel**).\n  - **Batch Scheduler** *(Workspace → Tools / Schedule)*: Schedules a Batch to run **once or recurring** (daily, monthly close, quarterly) and saves **Snapshots** in the Repository or **emails** results automatically.\n",
     "examples": {}
+  },
+  {
+    "id": "smartview_basics",
+    "title": "Smart View Basics (5-Min Cheat Sheet)",
+    "folder": "smartview_basics",
+    "track": "SMARTVIEW",
+    "content": "# Smart View for Office — 5-Min Cheat Sheet\n\n## 1. Smart View Introduction, Capabilities & Installation\n- **What Is Smart View?**: **Oracle Smart View for Office** — Microsoft Office add-in (**Excel, Word, PowerPoint**) providing a live, interactive interface directly into **Oracle Fusion GL Essbase Balances Cubes** *(plus EPM, OTBI/OBIEE, and BI Publisher)*.\n- **Key Capabilities**:\n  - **Ad-hoc Analysis in Excel**: Slice, dice, **Zoom In / Zoom Out**, **Pivot**, **Keep Only / Remove Only** directly on live GL balances.\n  - **Refreshable Reports**: Pull live data without manual CSV exports; click **`Refresh`** to update numbers anytime.\n  - **Write-back / Submit Data** *(in Planning/Essbase when enabled)* & **Copy/Paste Data Points** into Word/PowerPoint decks that stay linked to live data!\n  - **Integration with Financial Reporting Center**: Download **FR Web Studio** reports directly into Smart View for Excel slicing.\n- **Install & Verify Smart View**:\n  - **Download**: From **Financial Reporting Center** (*Panel Drawer → Open Workspace for Financial Reports → Install Smart View*) or Oracle website (`SmartView.exe` installer).\n  - **Prerequisites**: Close all Microsoft Office apps (**Excel, Word, PowerPoint, Outlook**) before running the installer.\n  - **Verify Installation**: Open **Excel** → check that the **`Smart View`** ribbon tab appears at the top (if missing: `File -> Options -> Add-ins -> COM Add-ins -> Go... -> check Oracle Smart View for Office`).\n\n## 2. Configure Connection (Shared vs. Private Connections)\n- **Panel Path**: `Smart View` ribbon → **`Panel`** → **`Shared Connections`** *(or `Private Connections`)*.\n- **Shared Connection URL (Classic Exam Fact!)**:\n  - Set inside **`Smart View -> Options -> Advanced -> Shared Connections URL`**:\n    `https://<fusion-host>/workspace/SmartViewProviders`\n- **Shared vs. Private Connections**:\n  - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).\n  - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).\n\n## 3. Smart View Options (`Options` Dialog — 6 Key Tabs)\n- **1. Member Options**:\n  - **Zoom In Level**: Controls how deeply `Zoom In` expands hierarchies (`Next Level`, `All Levels`, `Bottom Level`, `Same Level`, `Same Generation`).\n  - **Member Name Display**: Show **`Member Name Only`** (`10100`), **`Description/Alias Only`** (`Cash`), or **`Name and Description`**.\n  - **Ancestor Position**: Place parent total **`Top`** or **`Bottom`**.\n  - **Preserve Formulas and Comments in ad hoc operations (except pivot and undo)**.\n- **2. Data Options**:\n  - **Suppress Rows / Columns**: `No Data / Missing` (`#Missing`), `Zero` (`0`), `Underscore`, `Repeated Members`, `Invalid`.\n  - **Replacement Labels**: Display custom text instead of `#NoData` / `#Missing` (e.g., `0` or blank `\"\"`).\n  - **#NoAccess Label**: Text shown when user lacks Fusion Data Security for a row/cell.\n  - **Navigate Without Data**: Design ad-hoc grid layout quickly without pulling live balances until ready.\n- **3. Advanced**:\n  - **Shared Connections URL** (`.../workspace/SmartViewProviders`), **Logging / Diagnostics**, **Number of Undo/Redo Actions**, **Double-click to Zoom In/Out**, **Compatibility Mode**.\n- **4. Formatting**:\n  - **Use Cell Styles** (Oracle Smart View styling vs **Use Excel Formatting** to preserve your own fonts/colors/borders on Refresh!).\n  - **Move Formatting on Operations**, **Adjust Column Width and Row Height**, **Repeat Member Labels**.\n- **5. Cell Styles**:\n  - Visual color coding distinguishing cell types inside Excel: **Member**, **Data**, **Read-Only**, **Writable**, **Dirty** *(modified but not yet submitted)*, **Calculated**, **No Access**, **Linked**.\n- **6. Extensions**:\n  - Manage/install/enable optional Smart View add-on extensions (e.g., **Oracle BI EE** for OTBI/BIP, **Smart Query**, **Predictive Planning**, **Disclosure Management**).\n\n## 4. Understanding Metadata & Member Selection\n- **Understanding Metadata (Essbase Outline)**:\n  - Metadata defines the **structure of the Cube**: **Dimensions** (e.g., `Company`, `Account`, `Cost Center`, `Accounting Period`, `Ledger`, `Scenario`, `Currency`), **Hierarchies** (Parent → Child → Descendant rollups), **Generations / Levels**, and **Aliases** (friendly descriptions).\n  - **Generation vs. Level (Classic Essbase Distinction!)**:\n    - **Generation (`Gen 1, Gen 2...`)**: Counted **TOP-DOWN** from the root (`Gen 1` = Dimension root, e.g., `Account`).\n    - **Level (`Lev 0, Lev 1...`)**: Counted **BOTTOM-UP** from leaf posting nodes (**`Level 0`** = lowest leaf/detail level where actual data is entered/posted!).\n- **Member Selection (`Member Selection` Dialog)**:\n  - Opens from the **`Essbase` / `Ad hoc` ribbon** → **`Member Selection`**.\n  - Lets you search/filter and pick members by **Relationship** (**`Children`**, **`Descendants`**, **`Siblings`**, **`Ancestors`**, **`Parent`**, **`Level 0 Descendants`**), **Alias vs Name**, or **Wildcards** without manually typing account codes.\n- **Core Ad-Hoc Ribbon Actions**:\n  - **Zoom In** *(drill down)*, **Zoom Out** *(roll up)*, **Keep Only**, **Remove Only**, **Pivot** *(swap Row ↔ Column ↔ POV)*, **Refresh** *(reload live numbers)*.\n",
+    "examples": {}
   }
 ];
 window.STAGE_GATE_PRACTICALS = [
@@ -10022,5 +10030,187 @@ window.STAGE_GATE_FRS_MCQS = [
     ],
     "answer": 0,
     "explanation": "After importing the .des file into the target BI Catalog custom folder in EPM Workspace, the final migration step is to validate Database credentials."
+  }
+];
+window.STAGE_GATE_SMARTVIEW_MCQS = [
+  {
+    "id": 1,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "Which Microsoft Office applications are supported natively by the Oracle Smart View add-in?",
+    "code": "",
+    "options": [
+      "Excel, Word, and PowerPoint",
+      "Excel, Access, and OneNote",
+      "Word, Outlook, and Publisher",
+      "Excel, Visio, and Project"
+    ],
+    "answer": 0,
+    "explanation": "Oracle Smart View for Office integrates directly into Excel, Word, and PowerPoint for live ad-hoc analysis and refreshable linked reporting."
+  },
+  {
+    "id": 2,
+    "topic": "Smart View Basics",
+    "conceptId": "1.1",
+    "question": "After installing Smart View, the Smart View tab does NOT appear in Excel. Where should you check first to verify and enable it?",
+    "code": "",
+    "options": [
+      "Data -> Get External Data -> Queries",
+      "File -> Options -> Add-ins -> COM Add-ins",
+      "Review -> Protect Workbook -> Permissions",
+      "Insert -> PivotTable -> Data Model"
+    ],
+    "answer": 1,
+    "explanation": "Smart View loads as a COM Add-in; verify/re-enable 'Oracle Smart View for Office' under File -> Options -> Add-ins -> Manage: COM Add-ins."
+  },
+  {
+    "id": 3,
+    "topic": "Smart View Basics",
+    "conceptId": "2.1",
+    "question": "Which Shared Connections URL suffix connects Oracle Smart View to an Oracle Fusion Cloud environment?",
+    "code": "",
+    "options": [
+      "/xmlpserver/SmartView",
+      "/analytics/saw.dll",
+      "/workspace/SmartViewProviders",
+      "/essbase/olap/connect"
+    ],
+    "answer": 2,
+    "explanation": "Fusion Smart View Shared Connections URL follows https://<host>/workspace/SmartViewProviders under Options -> Advanced."
+  },
+  {
+    "id": 4,
+    "topic": "Smart View Basics",
+    "conceptId": "2.1",
+    "question": "What is the key difference between Shared Connections and Private Connections in Smart View?",
+    "code": "",
+    "options": [
+      "Shared Connections work offline; Private Connections require live VPN",
+      "Shared Connections connect only to BIP; Private Connections connect only to Essbase",
+      "Shared Connections disable Zoom In; Private Connections allow write-back only",
+      "Shared Connections pull available cubes from a central server URL; Private Connections are saved individually per user"
+    ],
+    "answer": 3,
+    "explanation": "Shared Connections use the central Shared Connections URL to display all authorized providers/cubes, while Private Connections are user-saved shortcuts."
+  },
+  {
+    "id": 5,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View Options tab controls Zoom In Level (Next Level, All Levels, Bottom Level) and Ancestor Position (Top vs Bottom)?",
+    "code": "",
+    "options": [
+      "Member Options",
+      "Data Options",
+      "Formatting",
+      "Cell Styles"
+    ],
+    "answer": 0,
+    "explanation": "Member Options configures Zoom In Level, Member Name Display (Name/Alias), Ancestor Position, and preserving formulas/comments during ad-hoc ops."
+  },
+  {
+    "id": 6,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View Options tab lets you suppress #Missing/Zero rows and replace #NoData or #NoAccess labels with custom text?",
+    "code": "",
+    "options": [
+      "Member Options",
+      "Data Options",
+      "Advanced",
+      "Extensions"
+    ],
+    "answer": 1,
+    "explanation": "Data Options controls suppression of No Data/Missing, Zero, Underscore, Repeated Members, and custom replacement labels for #NoData/#NoAccess."
+  },
+  {
+    "id": 7,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Under which Smart View Options tab do you configure the Shared Connections URL and diagnostics logging?",
+    "code": "",
+    "options": [
+      "Formatting",
+      "Data Options",
+      "Advanced",
+      "Member Options"
+    ],
+    "answer": 2,
+    "explanation": "The Advanced tab holds the Shared Connections URL, logging/diagnostics, double-click zoom behavior, and Undo/Redo limits."
+  },
+  {
+    "id": 8,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "You styled your Excel fonts, borders, and shading manually, and want Smart View to KEEP your custom styling when you click Refresh. Which Formatting option should you choose?",
+    "code": "",
+    "options": [
+      "Use Cell Styles",
+      "Suppress Missing Rows",
+      "Navigate Without Data",
+      "Use Excel Formatting"
+    ],
+    "answer": 3,
+    "explanation": "Selecting 'Use Excel Formatting' under Options -> Formatting preserves your custom Excel fonts, borders, and colors across Refresh operations."
+  },
+  {
+    "id": 9,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "In Smart View Cell Styles, what does a 'Dirty' cell indicate?",
+    "code": "",
+    "options": [
+      "A cell whose value was modified locally in Excel but not yet submitted",
+      "A cell suppressed because its balance is zero",
+      "A cell hidden by Fusion Data Security (#NoAccess)",
+      "A cell containing a broken Excel VLOOKUP formula"
+    ],
+    "answer": 0,
+    "explanation": "Dirty cells represent data modified locally by the user in Excel that has not yet been submitted back to the database."
+  },
+  {
+    "id": 10,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Where in Smart View Options do you enable optional add-on modules such as Oracle BI EE (OTBI/BIP integration) or Smart Query?",
+    "code": "",
+    "options": [
+      "Cell Styles",
+      "Extensions",
+      "Member Options",
+      "Data Options"
+    ],
+    "answer": 1,
+    "explanation": "The Extensions tab manages optional Smart View add-ons like Oracle BI EE, Smart Query, Predictive Planning, and Disclosure Management."
+  },
+  {
+    "id": 11,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "In Essbase cube metadata inside Smart View, how do Generations differ from Levels?",
+    "code": "",
+    "options": [
+      "Generations apply only to Time; Levels apply only to Account",
+      "Generations are read-only; Levels allow formula editing",
+      "Generations count top-down from the root (Gen 1); Levels count bottom-up from leaf nodes (Level 0)",
+      "Generations count bottom-up from leaf nodes (Gen 0); Levels count top-down from the root (Lev 1)"
+    ],
+    "answer": 2,
+    "explanation": "Essbase counts Generations top-down starting at Gen 1 (root), whereas Levels count bottom-up starting at Level 0 (posting/leaf detail members)."
+  },
+  {
+    "id": 12,
+    "topic": "Smart View Basics",
+    "conceptId": "4.1",
+    "question": "In the Smart View Member Selection dialog, which option selects only the lowest detail/leaf members where actual GL transactions are posted?",
+    "code": "",
+    "options": [
+      "Ancestors",
+      "Siblings",
+      "Parent Only",
+      "Level 0 Descendants"
+    ],
+    "answer": 3,
+    "explanation": "Level 0 Descendants returns all bottom-most leaf members under a selected parent member (where actual balances are stored/posted)."
   }
 ];
