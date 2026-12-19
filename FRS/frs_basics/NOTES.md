@@ -43,7 +43,9 @@
     4. **Attribute dimensions** dragged to the POV area in the **Dimension Layout** dialog box.
   - **User POV vs Grid POV**: User POV lets end-users switch values at runtime; Grid POV can lock a single Grid independently.
 
-![Oracle FR Web Studio Layout: Header, Body, Grid1, Footer, POV Bar and Formula Bar](/images/frs/real/formula_example.jpg)
+![Oracle FR Web Studio Design Mode: Header, Body, Grid1, Footer, Grid POV Bar (orange buttons) and Formula Bar](/images/frs/real/formula_example.jpg)
+
+![Oracle FR Runtime User POV Bar (red box: Entity: Total Entity) and Preview Prompt](/images/frs/real/pov_total_entity.jpg)
 
 ## 3. Row/Column Types, Formatting & Conditional Formatting
 - **3 Core Row & Column Types in FRS Grids (High-Yield MCQ)**:
