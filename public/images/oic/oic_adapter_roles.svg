@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="820" height="320" rx="14" fill="#09090b" stroke="#27272a"/>
+  <text x="24" y="34" fill="#f4f4f5" font-size="16" font-weight="700">OIC Adapter Roles &amp; Core Adapter Quick Reference</text>
+  <text x="24" y="54" fill="#a1a1aa" font-size="11.5">Connection = WHERE &amp; HOW to connect (reusable) · Integration = WHAT to do with the data</text>
+
+  <!-- Header Row -->
+  <rect x="24" y="72" width="772" height="32" rx="6" fill="#27272a"/>
+  <text x="40" y="92" fill="#f4f4f5" font-size="11" font-weight="700">Adapter</text>
+  <text x="200" y="92" fill="#f4f4f5" font-size="11" font-weight="700">Roles</text>
+  <text x="360" y="92" fill="#f4f4f5" font-size="11" font-weight="700">Auth / Spec</text>
+  <text x="560" y="92" fill="#f4f4f5" font-size="11" font-weight="700">Key Trap / Limit</text>
+
+  <!-- Rows -->
+  <rect x="24" y="108" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="128" fill="#38bdf8" font-size="10.8" font-weight="700">REST Adapter</text>
+  <text x="200" y="128" fill="#6ee7b7" font-size="10">Trigger &amp; Invoke</text>
+  <text x="360" y="128" fill="#d4d4d8" font-size="10">OpenAPI / JSON · OAuth2 / Basic</text>
+  <text x="560" y="128" fill="#fca5a5" font-size="10">GET/DELETE have no request body</text>
+
+  <rect x="24" y="143" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="163" fill="#818cf8" font-size="10.8" font-weight="700">SOAP Adapter</text>
+  <text x="200" y="163" fill="#6ee7b7" font-size="10">Trigger &amp; Invoke</text>
+  <text x="360" y="163" fill="#d4d4d8" font-size="10">WSDL (+ .zip XSD) · WS-Security</text>
+  <text x="560" y="163" fill="#fde68a" font-size="10">Bundle external XSD imports in .zip</text>
+
+  <rect x="24" y="178" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="198" fill="#fbbf24" font-size="10.8" font-weight="700">Oracle ERP Cloud</text>
+  <text x="200" y="198" fill="#6ee7b7" font-size="10">Trigger (Events) &amp; Invoke</text>
+  <text x="360" y="198" fill="#d4d4d8" font-size="10">CSF Key · OAuth / Basic · FBDI</text>
+  <text x="560" y="198" fill="#fca5a5" font-size="10">NO raw SQL! Use FBDI for bulk loads</text>
+
+  <rect x="24" y="213" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="233" fill="#f87171" font-size="10.8" font-weight="700">FTP / SFTP Adapter</text>
+  <text x="200" y="233" fill="#fca5a5" font-size="10" font-weight="700">INVOKE ONLY</text>
+  <text x="360" y="233" fill="#d4d4d8" font-size="10">SSH Key / Basic · PGP encrypt</text>
+  <text x="560" y="233" fill="#fca5a5" font-size="10">Read ≤10MB · Download ≤1GB + Stage</text>
+
+  <rect x="24" y="248" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="268" fill="#a78bfa" font-size="10.8" font-weight="700">Oracle Database</text>
+  <text x="200" y="268" fill="#6ee7b7" font-size="10">Trigger (Poll) &amp; Invoke</text>
+  <text x="360" y="268" fill="#d4d4d8" font-size="10">DB Creds · Agent (if on-prem)</text>
+  <text x="560" y="268" fill="#fde68a" font-size="10">Connectivity Agent REQUIRED on-prem</text>
+
+  <rect x="24" y="283" width="772" height="32" rx="4" fill="#18181b" stroke="#27272a"/>
+  <text x="40" y="303" fill="#34d399" font-size="10.8" font-weight="700">Oracle ATP</text>
+  <text x="200" y="303" fill="#6ee7b7" font-size="10">Trigger (Poll) &amp; Invoke</text>
+  <text x="360" y="303" fill="#d4d4d8" font-size="10">Cloud Wallet .zip (mTLS / TLS)</text>
+  <text x="560" y="303" fill="#6ee7b7" font-size="10">NO Connectivity Agent needed!</text>
+</svg>

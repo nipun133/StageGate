@@ -51,6 +51,15 @@ const OTBI_TOPIC_ORDER = [
   { id: 'otbi_dashboards_sharing', title: '4. Dashboards, Custom Layouts & Sharing', folder: 'otbi_dashboards_sharing' }
 ];
 
+const OIC_TOPIC_ORDER = [
+  { id: 'oic_web_services_wsdl', title: '1. Web Services, SOAP/REST & WSDL', folder: 'oic_web_services_wsdl' },
+  { id: 'oic_overview_styles', title: '2. OIC Overview, Styles & Lookups', folder: 'oic_overview_styles' },
+  { id: 'oic_adapters', title: '3. OIC Adapters & Connections', folder: 'oic_adapters' },
+  { id: 'oic_actions', title: '4. OIC Orchestration Actions', folder: 'oic_actions' },
+  { id: 'oic_agents_fbdi', title: '5. Connectivity Agents & FBDI', folder: 'oic_agents_fbdi' },
+  { id: 'oic_security_migration', title: '6. OIC Security, Roles & Migration', folder: 'oic_security_migration' }
+];
+
 const topicsData = [];
 
 for (const t of TOPIC_ORDER) {
@@ -113,6 +122,23 @@ for (const t of OTBI_TOPIC_ORDER) {
       title: t.title,
       folder: t.folder,
       track: 'OTBI',
+      content: rawContent,
+      examples: allConceptExamples[t.folder] || {}
+    });
+  } else {
+    console.warn(`Warning: ${notePath} not found!`);
+  }
+}
+
+for (const t of OIC_TOPIC_ORDER) {
+  const notePath = path.join(__dirname, 'OIC', t.folder, 'NOTES.md');
+  if (fs.existsSync(notePath)) {
+    const rawContent = fs.readFileSync(notePath, 'utf8');
+    topicsData.push({
+      id: t.id,
+      title: t.title,
+      folder: t.folder,
+      track: 'OIC',
       content: rawContent,
       examples: allConceptExamples[t.folder] || {}
     });
@@ -210,10 +236,16 @@ if (fs.existsSync(smartviewMcqsPath)) {
   smartviewMcqsData = JSON.parse(fs.readFileSync(smartviewMcqsPath, 'utf8'));
 }
 
+const oicMcqsPath = path.join(__dirname, 'OIC', 'oic_mcqs.json');
+let oicMcqsData = [];
+if (fs.existsSync(oicMcqsPath)) {
+  oicMcqsData = JSON.parse(fs.readFileSync(oicMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};\nwindow.STAGE_GATE_OTBI_MCQS = ${JSON.stringify(otbiMcqsData, null, 2)};\nwindow.STAGE_GATE_FRS_MCQS = ${JSON.stringify(frsMcqsData, null, 2)};\nwindow.STAGE_GATE_SMARTVIEW_MCQS = ${JSON.stringify(smartviewMcqsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};\nwindow.STAGE_GATE_OTBI_MCQS = ${JSON.stringify(otbiMcqsData, null, 2)};\nwindow.STAGE_GATE_FRS_MCQS = ${JSON.stringify(frsMcqsData, null, 2)};\nwindow.STAGE_GATE_SMARTVIEW_MCQS = ${JSON.stringify(smartviewMcqsData, null, 2)};\nwindow.STAGE_GATE_OIC_MCQS = ${JSON.stringify(oicMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');

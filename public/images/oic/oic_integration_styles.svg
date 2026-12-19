@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="820" height="350" rx="14" fill="#09090b" stroke="#27272a"/>
+  <text x="24" y="34" fill="#f4f4f5" font-size="16" font-weight="700">OIC 6 Integration Styles &amp; Pub-Sub Fan-Out Pattern</text>
+  <text x="24" y="54" fill="#a1a1aa" font-size="11.5">Pick the right pattern for sync APIs, batch schedules, high-volume files, or decoupled events</text>
+
+  <!-- Card 1: App Driven -->
+  <rect x="24" y="74" width="248" height="92" rx="10" fill="#18181b" stroke="#38bdf8"/>
+  <text x="38" y="96" fill="#38bdf8" font-size="12" font-weight="700">1. App Driven Orchestration</text>
+  <text x="38" y="114" fill="#e4e4e7" font-size="10">Trigger: External API / Event</text>
+  <text x="38" y="131" fill="#a1a1aa" font-size="9.8">Full Switch, For Each, Scope, Faults</text>
+  <text x="38" y="148" fill="#6ee7b7" font-size="9.5" font-weight="600">Real-time sync or async multi-step</text>
+
+  <!-- Card 2: Scheduled -->
+  <rect x="286" y="74" width="248" height="92" rx="10" fill="#18181b" stroke="#a78bfa"/>
+  <text x="300" y="96" fill="#a78bfa" font-size="12" font-weight="700">2. Scheduled Orchestration</text>
+  <text x="300" y="114" fill="#e4e4e7" font-size="10">Trigger: Timer / iCal Cron / Manual</text>
+  <text x="300" y="131" fill="#a1a1aa" font-size="9.8">Full orchestration · No request payload</text>
+  <text x="300" y="148" fill="#6ee7b7" font-size="9.5" font-weight="600">Batch syncs, FTP polling, FBDI jobs</text>
+
+  <!-- Card 3: File Transfer -->
+  <rect x="548" y="74" width="248" height="92" rx="10" fill="#18181b" stroke="#34d399"/>
+  <text x="562" y="96" fill="#34d399" font-size="12" font-weight="700">3. File Transfer</text>
+  <text x="562" y="114" fill="#e4e4e7" font-size="10">Trigger: Schedule or API (Gen 2)</text>
+  <text x="562" y="131" fill="#a1a1aa" font-size="9.8">Bulk file move · PGP · Zip / Unzip</text>
+  <text x="562" y="148" fill="#fbbf24" font-size="9.5" font-weight="600">Minimal payload transformation</text>
+
+  <!-- Card 4: Basic Routing -->
+  <rect x="24" y="182" width="248" height="82" rx="10" fill="#18181b" stroke="#f87171"/>
+  <text x="38" y="204" fill="#f87171" font-size="12" font-weight="700">4. Basic Routing (No Logic!)</text>
+  <text x="38" y="222" fill="#e4e4e7" font-size="10">1 Trigger → Map → 1 Invoke</text>
+  <text x="38" y="240" fill="#fca5a5" font-size="9.5">NO Switch · NO Loop · NO Logger</text>
+  <text x="38" y="254" fill="#a1a1aa" font-size="9">Simple pass-through mapping only</text>
+
+  <!-- Card 5 & 6: Pub-Sub Fan-out -->
+  <rect x="286" y="182" width="510" height="146" rx="10" fill="#18181b" stroke="#fbbf24"/>
+  <text x="302" y="204" fill="#fbbf24" font-size="12" font-weight="700">5. Publish to OIC  →  6. Subscribe to OIC  (Loose-Coupled Fan-Out)</text>
+
+  <rect x="302" y="228" width="138" height="72" rx="8" fill="#78350f" fill-opacity="0.35" stroke="#f59e0b"/>
+  <text x="315" y="250" fill="#fde68a" font-size="11" font-weight="700">Publish to OIC</text>
+  <text x="315" y="267" fill="#e4e4e7" font-size="9.5">1 Event / API Trigger</text>
+  <text x="315" y="282" fill="#a1a1aa" font-size="9">NO Invoke required!</text>
+
+  <line x1="440" y1="264" x2="478" y2="264" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="478,264 471,259 471,269" fill="#fbbf24"/>
+
+  <rect x="480" y="240" width="90" height="48" rx="24" fill="#27272a" stroke="#a1a1aa"/>
+  <text x="498" y="261" fill="#f4f4f5" font-size="10" font-weight="700">OIC Msg</text>
+  <text x="506" y="275" fill="#a1a1aa" font-size="9">Broker</text>
+
+  <!-- Fan-out arrows -->
+  <line x1="570" y1="252" x2="612" y2="232" stroke="#34d399" stroke-width="1.8"/>
+  <line x1="570" y1="264" x2="612" y2="264" stroke="#34d399" stroke-width="1.8"/>
+  <line x1="570" y1="276" x2="612" y2="296" stroke="#34d399" stroke-width="1.8"/>
+
+  <rect x="614" y="218" width="164" height="26" rx="5" fill="#064e3b" fill-opacity="0.45" stroke="#34d399"/>
+  <text x="626" y="235" fill="#d1fae5" font-size="9.8" font-weight="600">Subscribe #1 → CRM</text>
+  <rect x="614" y="251" width="164" height="26" rx="5" fill="#064e3b" fill-opacity="0.45" stroke="#34d399"/>
+  <text x="626" y="268" fill="#d1fae5" font-size="9.8" font-weight="600">Subscribe #2 → Billing</text>
+  <rect x="614" y="284" width="164" height="26" rx="5" fill="#064e3b" fill-opacity="0.45" stroke="#34d399"/>
+  <text x="626" y="301" fill="#d1fae5" font-size="9.8" font-weight="600">Subscribe #3 → ATP / DWH</text>
+
+  <!-- Bottom mini bar: Business IDs -->
+  <rect x="24" y="278" width="248" height="50" rx="8" fill="#09090b" stroke="#3f3f46"/>
+  <text x="38" y="298" fill="#f4f4f5" font-size="10.2" font-weight="700">Tracking / Business IDs:</text>
+  <text x="38" y="314" fill="#a1a1aa" font-size="9.4">1 Primary (mandatory) · Max 3 total</text>
+</svg>

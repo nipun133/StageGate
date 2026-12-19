@@ -1,0 +1,1352 @@
+[
+  {
+    "id": 1,
+    "conceptId": "1.1",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which comparison accurately distinguishes **SOAP** from **REST**?",
+    "code": "",
+    "options": [
+      "SOAP: XML + WSDL; REST: stateless style, JSON/XML over HTTP",
+      "SOAP: OpenAPI YAML contracts; REST: mandatory WS-Security",
+      "SOAP: JSON/XML on HTTP only; REST: XML on JMS and SMTP",
+      "SOAP: caches GET by default; REST: forbids HTTP caching"
+    ],
+    "answer": 0,
+    "explanation": "SOAP is a strict XML-only protocol governed by WSDL (supporting HTTP/JMS/SMTP), whereas REST is a lightweight stateless style over HTTP/HTTPS supporting JSON, XML, and other formats."
+  },
+  {
+    "id": 2,
+    "conceptId": "1.1",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which four elements make up a standard **SOAP message** structure?",
+    "code": "",
+    "options": [
+      "StartLine, Headers, Content, and StatusCode",
+      "Schema, Message, Binding, and Address",
+      "Envelope, Header, Body, and Fault",
+      "Root, Metadata, Payload, and Exception"
+    ],
+    "answer": 2,
+    "explanation": "Every SOAP message has a mandatory `<soap:Envelope>` root, an optional `<soap:Header>`, a mandatory `<soap:Body>`, and an optional `<soap:Fault>` inside the Body."
+  },
+  {
+    "id": 3,
+    "conceptId": "1.1",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which REST HTTP verb is **NOT** idempotent when sent repeatedly to create resources?",
+    "code": "",
+    "options": [
+      "POST",
+      "DELETE",
+      "PUT",
+      "GET"
+    ],
+    "answer": 0,
+    "explanation": "`POST` creates a new resource on each call and can produce duplicate records when retried, whereas `GET`, `PUT`, and `DELETE` are idempotent."
+  },
+  {
+    "id": 4,
+    "conceptId": "1.1",
+    "topic": "1. Web Services & WSDL",
+    "question": "A REST client sends a valid authentication token, yet the API refuses the request because the user lacks the required role. Which HTTP status code should be returned?",
+    "code": "",
+    "options": [
+      "409 Conflict",
+      "403 Forbidden",
+      "404 Not Found",
+      "401 Unauthorized"
+    ],
+    "answer": 1,
+    "explanation": "`401` means authentication is missing or invalid; `403 Forbidden` means the caller is authenticated but lacks authorization/permission."
+  },
+  {
+    "id": 5,
+    "conceptId": "1.1",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which tool is primarily used to import a `.wsdl` file, auto-generate XML SOAP request envelopes, and test **WS-Security** headers?",
+    "code": "",
+    "options": [
+      "Oracle Wallet Manager",
+      "SQL*Plus",
+      "XML Publisher Desktop",
+      "SoapUI"
+    ],
+    "answer": 3,
+    "explanation": "SoapUI imports WSDL contracts directly, generates sample XML envelopes, and supports WS-Security testing."
+  },
+  {
+    "id": 6,
+    "conceptId": "1.2",
+    "topic": "1. Web Services & WSDL",
+    "question": "What is the difference between **well-formed** XML and **valid** XML?",
+    "code": "",
+    "options": [
+      "Well-formed XML follows XML syntax rules; valid XML is well-formed AND conforms to an XSD/DTD schema",
+      "Well-formed XML contains namespaces; valid XML omits namespaces",
+      "Well-formed XML uses JSON arrays; valid XML uses CDATA blocks only",
+      "Well-formed XML passes HTTP 200 checks; valid XML passes OAuth validation"
+    ],
+    "answer": 0,
+    "explanation": "Well-formed means basic syntax correctness (one root, closed/nested tags, quoted attributes); valid means it also obeys every rule in an XSD or DTD."
+  },
+  {
+    "id": 7,
+    "conceptId": "1.2",
+    "topic": "1. Web Services & WSDL",
+    "question": "In an **XSD** schema, which compositor requires child elements to appear in the **exact specified order**?",
+    "code": "",
+    "options": [
+      "<xs:choice>",
+      "<xs:group>",
+      "<xs:all>",
+      "<xs:sequence>"
+    ],
+    "answer": 3,
+    "explanation": "`<xs:sequence>` enforces exact element ordering, `<xs:choice>` allows only one child from the list, and `<xs:all>` permits any order (at most once each)."
+  },
+  {
+    "id": 8,
+    "conceptId": "1.2",
+    "topic": "1. Web Services & WSDL",
+    "question": "In an XSD `<xs:element>` declaration, if `minOccurs` and `maxOccurs` are omitted, what are their default values?",
+    "code": "",
+    "options": [
+      "minOccurs=\"0\" and maxOccurs=\"1\"",
+      "minOccurs=\"0\" and maxOccurs=\"unbounded\"",
+      "minOccurs=\"1\" and maxOccurs=\"unbounded\"",
+      "minOccurs=\"1\" and maxOccurs=\"1\""
+    ],
+    "answer": 3,
+    "explanation": "Both `minOccurs` and `maxOccurs` default to `1` in XSD, meaning the element is mandatory and may appear exactly once."
+  },
+  {
+    "id": 9,
+    "conceptId": "1.2",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which XML syntax safely embeds literal characters such as `<`, `>`, and `&` inside a text value without breaking the parser?",
+    "code": "",
+    "options": [
+      "<xs:literal> ... </xs:literal>",
+      "<![CDATA[ ... ]]>",
+      "<!-- ... -->",
+      "<xmlns:raw> ... </xmlns:raw>"
+    ],
+    "answer": 1,
+    "explanation": "`<![CDATA[ ... ]]>` instructs the XML parser to treat everything inside as raw character data rather than markup."
+  },
+  {
+    "id": 10,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which group contains **ONLY the Abstract** elements of a WSDL 1.1 document?",
+    "code": "",
+    "options": [
+      "types, binding, service",
+      "types, message, portType",
+      "binding, port, service",
+      "message, soap:binding, port"
+    ],
+    "answer": 1,
+    "explanation": "Abstract (protocol-independent 'what') elements are `types`, `message`, and `portType`. Concrete ('how & where') elements are `binding`, `port`, and `service`."
+  },
+  {
+    "id": 11,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which WSDL element defines the logical **interface** containing `<operation>` elements (`<input>`, `<output>`, `<fault>`)?",
+    "code": "",
+    "options": [
+      "<types>",
+      "<portType>",
+      "<service>",
+      "<soap:address>"
+    ],
+    "answer": 1,
+    "explanation": "`<portType>` groups abstract `<operation>` definitions (One-way, Request-Response, Solicit-Response, Notification)."
+  },
+  {
+    "id": 12,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "Which WSDL `<soap:binding>` style/use pair is standard in modern Oracle Fusion and WS-I compliant SOAP services?",
+    "code": "",
+    "options": [
+      "rpc / encoded",
+      "document / literal",
+      "rpc / literal",
+      "document / encoded"
+    ],
+    "answer": 1,
+    "explanation": "`document / literal` enables strict XSD validation and clean interoperable XML payloads, replacing legacy `rpc / encoded`."
+  },
+  {
+    "id": 13,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "Where inside a WSDL 1.1 document is the **live network endpoint URL** (`<soap:address location=\"...\"/>`) defined?",
+    "code": "",
+    "options": [
+      "Inside <types> within <xsd:schema>",
+      "Inside <port> within <service>",
+      "Inside <message> within <part>",
+      "Inside <portType> within <operation>"
+    ],
+    "answer": 1,
+    "explanation": "`<port>` inside `<service>` pairs a concrete `<binding>` with the actual endpoint URL via `<soap:address location=\"...\"/>`."
+  },
+  {
+    "id": 14,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "What is the role of the **`<types>`** section inside a WSDL document?",
+    "code": "",
+    "options": [
+      "Specifies the SOAPAction HTTP header value per operation",
+      "Declares HTTP status codes returned on errors",
+      "Embeds or imports XSD schemas defining request/response data structures",
+      "Lists WS-Security certificates for client authentication"
+    ],
+    "answer": 2,
+    "explanation": "`<types>` holds `<xsd:schema>` definitions (inline or imported) describing the XML payload structures referenced by `<message>` parts."
+  },
+  {
+    "id": 15,
+    "conceptId": "1.3",
+    "topic": "1. Web Services & WSDL",
+    "question": "In a WSDL 1.1 file, which element is the **root element** carrying `targetNamespace` and namespace declarations?",
+    "code": "",
+    "options": [
+      "<soap:Envelope>",
+      "<wsdl:contract>",
+      "<wsdl:service>",
+      "<definitions>"
+    ],
+    "answer": 3,
+    "explanation": "`<definitions>` is the mandatory root element of a WSDL 1.1 document (renamed `<description>` in WSDL 2.0)."
+  },
+  {
+    "id": 16,
+    "conceptId": "2.2",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "You must build an integration that receives a REST order request, branches on `orderTotal > 5000`, logs a message, and invokes either ERP or an approval API. Which OIC style is required?",
+    "code": "",
+    "options": [
+      "App Driven Orchestration",
+      "Publish to OIC",
+      "File Transfer",
+      "Basic Routing"
+    ],
+    "answer": 0,
+    "explanation": "External API trigger + conditional branching (`Switch`) + logging + multiple invokes require **App Driven Orchestration**."
+  },
+  {
+    "id": 17,
+    "conceptId": "2.2",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Why **cannot** you use the **Basic Routing** style when you need a `Switch` or `Logger` action inside a flow?",
+    "code": "",
+    "options": [
+      "Basic Routing requires a Connectivity Agent for all calls",
+      "Basic Routing runs strictly on an iCal cron schedule",
+      "Basic Routing supports FTP/SFTP binary moves only",
+      "Basic Routing allows 1 Trigger → Map → 1 Invoke only"
+    ],
+    "answer": 3,
+    "explanation": "Basic Routing is strictly point-to-point pass-through (1 Trigger → Map → 1 Invoke); it forbids Switch, loops, Assign, Logger, and multi-target calls."
+  },
+  {
+    "id": 18,
+    "conceptId": "2.2",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which OIC integration style runs automatically every night at 2:00 AM UTC with **no external request payload**?",
+    "code": "",
+    "options": [
+      "Subscribe to OIC",
+      "Scheduled Orchestration",
+      "Basic Routing",
+      "App Driven Orchestration"
+    ],
+    "answer": 1,
+    "explanation": "Scheduled Orchestration executes on a built-in timer/iCal schedule (or manual Submit Now) with no external inbound request payload."
+  },
+  {
+    "id": 19,
+    "conceptId": "2.2",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "In OIC's **Publish / Subscribe** pattern, which statement is TRUE?",
+    "code": "",
+    "options": [
+      "One Publisher can fan out to multiple Subscribers (no Invoke)",
+      "Each Publisher must contain at least one external Invoke call",
+      "Only one Subscriber may listen to a single Publisher channel",
+      "Subscribers can only execute on a scheduled iCal cron timer"
+    ],
+    "answer": 0,
+    "explanation": "`Publish to OIC` pushes events to OIC's internal messaging broker (no external Invoke needed), and multiple `Subscribe to OIC` integrations can consume it."
+  },
+  {
+    "id": 20,
+    "conceptId": "2.2",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which Gen 2 integration style is designed specifically for **high-volume file moves** with optional PGP encryption/unzip and minimal payload transformation?",
+    "code": "",
+    "options": [
+      "App Driven Orchestration",
+      "File Transfer",
+      "Publish to OIC",
+      "Basic Routing"
+    ],
+    "answer": 1,
+    "explanation": "File Transfer specializes in moving bulk files between endpoints with optional PGP encryption/decryption and zip/unzip."
+  },
+  {
+    "id": 21,
+    "conceptId": "2.3",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "How many **Business Identifiers (Tracking fields)** are required and allowed at maximum before an OIC integration can be activated?",
+    "code": "",
+    "options": [
+      "0 primary mandatory; up to 5 secondary fields total",
+      "1 primary mandatory; up to 2 secondary fields (max 3)",
+      "2 primary mandatory; up to 8 secondary fields total",
+      "1 primary mandatory; unlimited secondary fields allowed"
+    ],
+    "answer": 1,
+    "explanation": "Every OIC integration requires 1 primary Business Identifier for Monitoring/Tracking before activation, with up to 2 secondary fields (max 3 total)."
+  },
+  {
+    "id": 22,
+    "conceptId": "2.3",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "You need to edit a mapping inside an **Active** OIC integration. What must you do first (assuming you are editing the same version)?",
+    "code": "",
+    "options": [
+      "Delete all Lookup entries referenced by the mapper",
+      "Deactivate the integration",
+      "Switch Tracing Level to Debug",
+      "Remove the primary Business Identifier"
+    ],
+    "answer": 1,
+    "explanation": "Active integrations are locked against direct edits; you must deactivate the integration first (or create a New Version)."
+  },
+  {
+    "id": 23,
+    "conceptId": "2.3",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which OIC **Tracing Level** logs full payloads for troubleshooting but should **NOT** be left enabled permanently in Production due to performance overhead?",
+    "code": "",
+    "options": [
+      "Minimal",
+      "Debug",
+      "Silent",
+      "Production"
+    ],
+    "answer": 1,
+    "explanation": "`Debug` captures full payloads and verbose Activity Stream details, adding significant performance/storage overhead if left on in Production."
+  },
+  {
+    "id": 24,
+    "conceptId": "2.3",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which property of a newly created OIC integration becomes **immutable** once created?",
+    "code": "",
+    "options": [
+      "Package Name",
+      "Tracing Level",
+      "Description",
+      "Identifier"
+    ],
+    "answer": 3,
+    "explanation": "The integration's uppercase `Identifier` cannot be changed after creation (clone the integration if a new Identifier is needed)."
+  },
+  {
+    "id": 25,
+    "conceptId": "2.4",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "You update a row's target code inside an **OIC Lookup** that is referenced by 5 active integrations. What must you do for the new value to take effect?",
+    "code": "",
+    "options": [
+      "Save the Lookup — updates apply live at runtime",
+      "Re-export and re-import every integration as `.iar`",
+      "Restart the Connectivity Agent VM to flush cache",
+      "Deactivate and reactivate all 5 integrations first"
+    ],
+    "answer": 0,
+    "explanation": "Updating values inside an existing Lookup takes effect immediately at runtime; no deactivate/reactivate cycle is required."
+  },
+  {
+    "id": 26,
+    "conceptId": "2.4",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "What is the exact 5-argument order of the OIC XSLT **`dvm:lookupValue(...)`** function?",
+    "code": "",
+    "options": [
+      "(targetColumn, srcColumn, dvmLocation, srcValue, defaultValue)",
+      "(dvmLocation, srcValue, srcColumn, defaultValue, targetColumn)",
+      "(dvmLocation, srcColumn, srcValue, targetColumn, defaultValue)",
+      "(srcColumn, targetColumn, dvmName, defaultValue, srcValue)"
+    ],
+    "answer": 2,
+    "explanation": "`dvm:lookupValue(dvmLocation, srcColumn, srcValue, targetColumn, defaultValue)` looks up `srcValue` in `srcColumn` and returns `targetColumn` (or `defaultValue`)."
+  },
+  {
+    "id": 27,
+    "conceptId": "2.4",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which file format is used to bulk **import and export OIC Lookups**?",
+    "code": "",
+    "options": [
+      ".des",
+      ".wsdl",
+      ".iar",
+      ".csv"
+    ],
+    "answer": 3,
+    "explanation": "OIC Lookups are exported and imported as `.csv` files for easy bulk maintenance in Excel."
+  },
+  {
+    "id": 28,
+    "conceptId": "2.4",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "A Lookup contains key `\"USA\"`, and the incoming payload sends `\"usa\"`. Without transforming the input, what does `dvm:lookupValue` return?",
+    "code": "",
+    "options": [
+      "Returns NULL and halts the integration",
+      "Throws an unhandled XSLT syntax fault",
+      "Returns the configured default value",
+      "Matches the \"USA\" row automatically"
+    ],
+    "answer": 2,
+    "explanation": "OIC Lookup matching is case-sensitive; `\"usa\"` misses `\"USA\"` and returns the 5th argument (`defaultValue`) unless normalized with `upper-case()`."
+  },
+  {
+    "id": 29,
+    "conceptId": "2.1",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Which OIC component provides a **bundled, managed SFTP server** inside OIC for trading-partner or staging file drops?",
+    "code": "",
+    "options": [
+      "Process Automation",
+      "Integration Insight",
+      "Visual Builder",
+      "File Server"
+    ],
+    "answer": 3,
+    "explanation": "OIC File Server is an embedded managed SFTP server allowing partners and integrations to drop/pick up files securely."
+  },
+  {
+    "id": 30,
+    "conceptId": "2.1",
+    "topic": "2. Overview, Styles & Lookups",
+    "question": "Why should you **NOT** store a 5-million-row customer master table inside an OIC Lookup?",
+    "code": "",
+    "options": [
+      "Lookups cannot be referenced inside XSLT `Map` actions",
+      "Lookups support numeric keys only and reject text keys",
+      "Lookups purge rows automatically after each flow run",
+      "Lookups target small static code maps, not large data"
+    ],
+    "answer": 3,
+    "explanation": "Lookups are designed for small cross-reference code sets (countries, currencies, status codes), not millions of transactional/master records."
+  },
+  {
+    "id": 31,
+    "conceptId": "3.1",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "What must a Connection's status reach before it can be used inside an OIC integration canvas?",
+    "code": "",
+    "options": [
+      "Published (Locked)",
+      "Draft (50%)",
+      "Active (running)",
+      "Configured (100% — Tested and Saved)"
+    ],
+    "answer": 3,
+    "explanation": "You must click `Test` (reaching 100%) and `Save` so the Connection is `Configured` before dropping it into an integration."
+  },
+  {
+    "id": 32,
+    "conceptId": "3.1",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which Connection **Role** allows the same connection definition to start one integration AND be called as a target inside another?",
+    "code": "",
+    "options": [
+      "Invoke only",
+      "Trigger and Invoke",
+      "Trigger only",
+      "Bi-directional Proxy"
+    ],
+    "answer": 1,
+    "explanation": "The `Trigger and Invoke` role allows a connection to act as either an inbound trigger or an outbound invoke target."
+  },
+  {
+    "id": 33,
+    "conceptId": "3.3",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "When configuring a **REST Adapter** endpoint `/invoices/{invoiceId}?status=OPEN`, what are `{invoiceId}` and `status` respectively?",
+    "code": "",
+    "options": [
+      "Template parameter and Query parameter",
+      "Query parameter and Template parameter",
+      "Matrix parameter and OAuth scope",
+      "HTTP Header and Body attribute"
+    ],
+    "answer": 0,
+    "explanation": "Values inside `{...}` in the URI path are **template parameters**; key=value pairs after `?` are **query parameters**."
+  },
+  {
+    "id": 34,
+    "conceptId": "3.3",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which two HTTP methods in the **REST Adapter** normally do **NOT** include a request payload body?",
+    "code": "",
+    "options": [
+      "GET and DELETE",
+      "POST and PATCH",
+      "POST and PUT",
+      "PUT and PATCH"
+    ],
+    "answer": 0,
+    "explanation": "`GET` and `DELETE` pass identifiers via template/query parameters rather than carrying a request body."
+  },
+  {
+    "id": 35,
+    "conceptId": "3.3",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "When uploading a **WSDL** into a **SOAP Adapter** connection that imports multiple external `.xsd` schema files, how should you supply them if they are not publicly hosted URLs?",
+    "code": "",
+    "options": [
+      "Convert all XSDs into a single JavaScript library",
+      "Paste each XSD inside a Lookup CSV",
+      "Rename all `.xsd` files to `.wsdl` and upload one by one",
+      "Bundle the WSDL and dependent XSD files together inside a `.zip` archive"
+    ],
+    "answer": 3,
+    "explanation": "The SOAP Adapter accepts a `.zip` archive containing the main `.wsdl` alongside its referenced local `.xsd` files."
+  },
+  {
+    "id": 36,
+    "conceptId": "3.4",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which capability is **NOT** supported by the **Oracle ERP Cloud Adapter**?",
+    "code": "",
+    "options": [
+      "Subscribing to real-time ERP Business Events (Trigger)",
+      "Automating FBDI bulk imports via Import Bulk Data",
+      "Invoking Fusion SOAP/REST business object services",
+      "Executing raw SQL queries directly against `AP_INVOICES_ALL`"
+    ],
+    "answer": 3,
+    "explanation": "The ERP Cloud Adapter cannot execute direct SQL against Fusion tables; use BI Publisher reports, OTBI, REST/SOAP APIs, or BICC instead."
+  },
+  {
+    "id": 37,
+    "conceptId": "3.4",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which security artifact is specifically required for receiving **signed Oracle ERP Cloud Business Event / FBDI callbacks** in OIC?",
+    "code": "",
+    "options": [
+      "OCI ATP Wallet `.zip` file",
+      "SFTP SSH Host Fingerprint",
+      "OIC `.iar` manifest secret",
+      "Fusion CSF Key (OA_CSF_KEY)"
+    ],
+    "answer": 3,
+    "explanation": "Oracle ERP Cloud Event subscriptions and callbacks require a Credential Store Framework (**CSF**) key configured in Fusion so callbacks authenticate cleanly."
+  },
+  {
+    "id": 38,
+    "conceptId": "3.4",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "You need to load **300,000 Payables Invoices** into Oracle Fusion ERP Cloud via OIC. Which approach should you choose?",
+    "code": "",
+    "options": [
+      "Paste all 300,000 rows into an OIC Lookup",
+      "Execute a direct `INSERT INTO AP_INVOICES_ALL` using ERP Cloud Adapter",
+      "Use ERP Cloud Adapter `Import Bulk Data` (FBDI `.zip` upload to UCM + async callback)",
+      "Call the REST Create Invoice API 300,000 times inside a synchronous Switch"
+    ],
+    "answer": 2,
+    "explanation": "FBDI (`Import Bulk Data`) is Oracle's bulk mechanism for high-volume loads (hundreds of thousands/millions of rows), avoiding API timeouts and rate limits."
+  },
+  {
+    "id": 39,
+    "conceptId": "3.5",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which **Role** limitation applies to the **FTP Adapter** in OIC?",
+    "code": "",
+    "options": [
+      "It is Invoke-only — pair it with a Scheduled Orchestration to poll files",
+      "It works only inside Basic Routing integrations",
+      "It is Trigger-only and cannot write outbound files",
+      "It supports Trigger and Invoke natively for instant file-arrival polling"
+    ],
+    "answer": 0,
+    "explanation": "In OIC, the FTP Adapter is **Invoke-only**; you use a Scheduled Orchestration with `List Files` / `Read File` / `Download File` to poll servers."
+  },
+  {
+    "id": 40,
+    "conceptId": "3.5",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "An integration needs to fetch a **250 MB CSV** file from an SFTP server. Which FTP Adapter operation must you use instead of `Read File`?",
+    "code": "",
+    "options": [
+      "Read File (streams up to 1 GB in memory)",
+      "List Files (downloads raw content automatically)",
+      "Get File Inline (Base64 payload)",
+      "Download File (writes to local Stage File disk, up to ~1 GB)"
+    ],
+    "answer": 3,
+    "explanation": "`Read File` is capped at **≤ 10 MB** in memory. For large files (up to ~1 GB), use **`Download File`** to stage it locally, then read in segments."
+  },
+  {
+    "id": 41,
+    "conceptId": "3.5",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which encryption and compression features are natively supported by the **FTP Adapter**?",
+    "code": "",
+    "options": [
+      "WS-Security SAML tokens only",
+      "Wallet mTLS CSV signing only",
+      "PGP encryption/decryption and Zip/Unzip",
+      "Oracle Transparent Data Encryption (TDE) only"
+    ],
+    "answer": 2,
+    "explanation": "The FTP Adapter natively supports **PGP** encrypt/decrypt and **Zip/Unzip** operations alongside SSH key authentication for SFTP."
+  },
+  {
+    "id": 42,
+    "conceptId": "3.6",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which key requirement distinguishes connecting to an **on-premises Oracle Database** versus **Oracle Autonomous Transaction Processing (ATP)** in OCI?",
+    "code": "",
+    "options": [
+      "On-prem DB uses Agent; ATP uses Wallet `.zip` directly",
+      "On-prem DB uses Wallet only; ATP uses SOAP triggers",
+      "ATP is Invoke-only; on-prem DB cannot poll tables",
+      "ATP requires an Agent; on-prem DB uses Wallet `.zip`"
+    ],
+    "answer": 0,
+    "explanation": "On-prem/private Oracle DBs require a Connectivity Agent; ATP connects directly over TLS/mTLS with an OCI Wallet `.zip` (no Agent needed)."
+  },
+  {
+    "id": 43,
+    "conceptId": "3.6",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which authentication artifact downloaded from the OCI Console is uploaded to configure an mTLS **Oracle ATP Adapter** connection?",
+    "code": "",
+    "options": [
+      "Integration `.iar` file",
+      "Cloud Wallet `.zip` file",
+      "Lookup `.csv` archive",
+      "Workspace `.des` export"
+    ],
+    "answer": 1,
+    "explanation": "mTLS ATP connections require uploading the OCI **Client Credentials Wallet `.zip`** plus DB username/password and service name."
+  },
+  {
+    "id": 44,
+    "conceptId": "3.6",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "Which polling capability is supported by **both** the Oracle Database Adapter and the Oracle ATP Adapter when configured as a **Trigger**?",
+    "code": "",
+    "options": [
+      "Subscribing to Fusion ERP SOAP callbacks natively",
+      "Polling tables for new or updated rows (Sequencing)",
+      "Subscribing to Fusion ERP Business Events directly",
+      "Monitoring SFTP folders for PGP-encrypted files"
+    ],
+    "answer": 1,
+    "explanation": "Both Oracle DB and ATP adapters support Trigger polling on tables to detect new/updated records."
+  },
+  {
+    "id": 45,
+    "conceptId": "3.1",
+    "topic": "3. OIC Adapters & Connections",
+    "question": "What happens if you try to **delete** an OIC Connection that is currently referenced by an active integration?",
+    "code": "",
+    "options": [
+      "OIC silently deletes the connection and marks the integration Draft",
+      "OIC blocks deletion until no integration references the connection",
+      "OIC automatically swaps the connection to REST Anonymous",
+      "OIC exports the connection as `.csv` and removes it"
+    ],
+    "answer": 1,
+    "explanation": "OIC protects dependencies by locking in-use Connections and Lookups against deletion while integrations reference them."
+  },
+  {
+    "id": 46,
+    "conceptId": "4.2",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "You want to **append** each processed invoice line into a repeating XML array variable inside a `For Each` loop. Which action must you use?",
+    "code": "",
+    "options": [
+      "Data Stitch (Append operation)",
+      "Logger",
+      "Assign",
+      "Note"
+    ],
+    "answer": 0,
+    "explanation": "`Assign` supports only simple scalar variables. **`Data Stitch`** handles complex XML/JSON variables and supports `Assign`, `Append`, and `Remove`."
+  },
+  {
+    "id": 47,
+    "conceptId": "4.2",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "What are the **3 exact operations** supported by the **Data Stitch** action?",
+    "code": "",
+    "options": [
+      "Push, Pop, Shift",
+      "Assign, Append, Remove",
+      "Insert, Merge, Truncate",
+      "Create, Update, Delete"
+    ],
+    "answer": 1,
+    "explanation": "Data Stitch provides three operations on complex variables: `Assign` (replace), `Append` (add to repeating array), and `Remove` (delete node)."
+  },
+  {
+    "id": 48,
+    "conceptId": "4.2",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "Which restriction strictly applies to custom **JavaScript** libraries invoked via the OIC **JavaScript** action?",
+    "code": "",
+    "options": [
+      "Cannot manipulate string or numeric primitive inputs",
+      "Requires an active Connectivity Agent for execution",
+      "Sandboxed: no HTTP/DB calls, no DOM, short timeout",
+      "Cannot return boolean values back into an XPath flow"
+    ],
+    "answer": 2,
+    "explanation": "OIC JavaScript runs in a strict sandbox with no external HTTP/DB access, no DOM or Node modules, primitive params, and short timeouts."
+  },
+  {
+    "id": 49,
+    "conceptId": "4.2",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "Which underlying language powers the visual **Map** action in OIC?",
+    "code": "",
+    "options": [
+      "PL/SQL",
+      "XSLT 2.0 (with XPath functions)",
+      "SQL*Loader control syntax",
+      "Python 3"
+    ],
+    "answer": 1,
+    "explanation": "The OIC Mapper generates **XSLT 2.0** stylesheets using XPath expressions and built-in functions (including `dvm:lookupValue`)."
+  },
+  {
+    "id": 50,
+    "conceptId": "4.3",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "When enabling **Parallel processing** inside a `For Each` loop, which mistake causes race conditions / corrupted totals?",
+    "code": "",
+    "options": [
+      "Calling a read-only Lookup map inside the loop body",
+      "Writing diagnostic lines with the Logger action",
+      "Branching on item fields with a Switch action",
+      "Mutating a shared global variable inside parallel runs"
+    ],
+    "answer": 3,
+    "explanation": "Parallel `For Each` runs iterations concurrently with no guaranteed order; mutating shared global variables causes race conditions."
+  },
+  {
+    "id": 51,
+    "conceptId": "4.3",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "How does the **While** loop evaluate its exit condition in OIC?",
+    "code": "",
+    "options": [
+      "Only when a Fault is thrown inside a Scope",
+      "Before each iteration (executes 0 times if initially false)",
+      "After the first iteration (always executes at least once)",
+      "Only once after the entire integration finishes"
+    ],
+    "answer": 1,
+    "explanation": "`While` is an entry-controlled loop checked *before* every iteration (ideal for REST pagination `while $hasMore = 'true'`)."
+  },
+  {
+    "id": 52,
+    "conceptId": "4.3",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "If a **Switch** action has 3 `IF / ELSE-IF` branches and both Branch 1 and Branch 2 evaluate to `true`, which branch executes?",
+    "code": "",
+    "options": [
+      "Only the FIRST matching branch (Branch 1) executes",
+      "Branch 2 overrides Branch 1",
+      "All matching branches execute in parallel",
+      "OIC throws a runtime AmbiguousBranchFault"
+    ],
+    "answer": 0,
+    "explanation": "Switch evaluates conditions top-to-bottom and executes only the **first** branch that evaluates to `true` (`Otherwise` runs only if none match)."
+  },
+  {
+    "id": 53,
+    "conceptId": "4.3",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "What is the primary purpose of wrapping a risky external `Invoke` inside a **Scope** action?",
+    "code": "",
+    "options": [
+      "Replace the requirement for Business Identifiers",
+      "Increase the FTP file download limit from 1 to 2 GB",
+      "Isolate actions with localized Fault Handling rules",
+      "Expose the outbound Invoke as a public REST endpoint"
+    ],
+    "answer": 2,
+    "explanation": "A `Scope` acts like a `try/catch` block allowing Specific or Default Fault Handlers localized to that section of the integration."
+  },
+  {
+    "id": 54,
+    "conceptId": "4.3",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "Which action explicitly raises a custom business validation error (with `Code`, `Reason`, and `Details`) that jumps straight to the nearest Fault Handler?",
+    "code": "",
+    "options": [
+      "Notification",
+      "Logger",
+      "Throw New Fault",
+      "Assign"
+    ],
+    "answer": 2,
+    "explanation": "`Throw New Fault` lets developers trigger custom business faults caught by Scope or Global Fault Handlers."
+  },
+  {
+    "id": 55,
+    "conceptId": "4.4",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "What is the major advantage of the **`Integration` (Local Integration Invoke)** action over a standard REST `Invoke` when calling another integration in the **same OIC instance**?",
+    "code": "",
+    "options": [
+      "Calls integrations across different OCI regions directly",
+      "Executes child integrations even while Deactivated",
+      "Skips all XSD schema validation rules automatically",
+      "Calls active co-located flows in-memory (no HTTP hop)"
+    ],
+    "answer": 3,
+    "explanation": "Local Integration invokes an active App Driven child integration in the same OIC instance in-memory without separate HTTP connections or latency."
+  },
+  {
+    "id": 56,
+    "conceptId": "4.4",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "Which OIC action is used specifically to translate and validate **EDI X12 / EDIFACT** trading-partner documents (such as `850 PO` or `810 Invoice`)?",
+    "code": "",
+    "options": [
+      "Stage File",
+      "JavaScript",
+      "Process",
+      "B2B"
+    ],
+    "answer": 3,
+    "explanation": "The **`B2B`** action parses, validates, and translates EDI documents (X12, EDIFACT) between trading partners and ERP XML/JSON payloads."
+  },
+  {
+    "id": 57,
+    "conceptId": "4.5",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "You downloaded a **400 MB CSV** into local staging disk. Which **Stage File** operation prevents Out-Of-Memory errors?",
+    "code": "",
+    "options": [
+      "Zip Files",
+      "Read Entire File",
+      "List Files",
+      "Read File in Segments (processes configurable row chunks, e.g., 200 records at a time)"
+    ],
+    "answer": 3,
+    "explanation": "`Read Entire File` is limited to **≤ 10 MB**. **`Read File in Segments`** streams large files (up to ~1 GB) chunk-by-chunk safely."
+  },
+  {
+    "id": 58,
+    "conceptId": "4.5",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "How long do files written by the **`Stage File`** action persist on OIC's virtual staging disk?",
+    "code": "",
+    "options": [
+      "Only for the duration of that single integration instance run",
+      "Exactly 30 days in OCI Object Storage",
+      "Permanently until deleted manually by an Admin",
+      "Until the next monthly OIC patching window"
+    ],
+    "answer": 0,
+    "explanation": "Stage File storage is temporary and scoped strictly to one integration run — files are deleted automatically when the instance completes."
+  },
+  {
+    "id": 59,
+    "conceptId": "4.5",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "Which **`Logger`** setting writes custom diagnostic messages to the Activity Stream **even when the integration runs in Production tracing mode**?",
+    "code": "",
+    "options": [
+      "Design-Time",
+      "Off",
+      "Always",
+      "Debug only"
+    ],
+    "answer": 2,
+    "explanation": "Setting a Logger action to **`Always`** records the message in Production as well as Audit/Debug modes."
+  },
+  {
+    "id": 60,
+    "conceptId": "4.5",
+    "topic": "4. OIC Orchestration Actions",
+    "question": "What is the **runtime impact** of placing multiple **`Note`** actions on an OIC integration canvas?",
+    "code": "",
+    "options": [
+      "Each Note sends a debug email notification to admins",
+      "Zero runtime impact — Notes are strictly design-time comments",
+      "Each Note writes an extra line to the Activity Stream",
+      "Each Note pauses execution for 1 second for readability"
+    ],
+    "answer": 1,
+    "explanation": "`Note` actions exist purely for design-time canvas documentation and are completely ignored at runtime."
+  },
+  {
+    "id": 61,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "How does an OIC **Connectivity Agent** communicate with OIC Cloud across a corporate firewall?",
+    "code": "",
+    "options": [
+      "Requires opening inbound TCP port 1521 directly from the public internet to the DB",
+      "Uses unencrypted FTP port 21 inbound into the corporate LAN",
+      "Initiates OUTBOUND HTTPS polling on port 443 only — NO inbound firewall ports required",
+      "Opens a public anonymous REST port 8080 inside the DMZ"
+    ],
+    "answer": 2,
+    "explanation": "The Connectivity Agent polls OIC over **outbound HTTPS (port 443)**, eliminating the need to open any inbound firewall ports."
+  },
+  {
+    "id": 62,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "What is the **maximum number of Connectivity Agents** you can install inside a single **Agent Group** for High Availability (HA)?",
+    "code": "",
+    "options": [
+      "2 agents (failover pair, no load balancer needed)",
+      "10 agents behind a mandatory OCI load balancer",
+      "1 agent only (High Availability not supported)",
+      "Unlimited agents managed by auto-scaling pools"
+    ],
+    "answer": 0,
+    "explanation": "OIC supports up to **2 Connectivity Agents** in one Agent Group for HA failover — no load balancer is needed because both agents poll OIC."
+  },
+  {
+    "id": 63,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "What is the mapping cardinality between **Adapter Connections** and **Agent Groups** in OIC?",
+    "code": "",
+    "options": [
+      "Agent Groups map per Lookup instead of per Connection",
+      "One connection links to multiple Agent Groups at once",
+      "One Agent Group serves strictly one connection only",
+      "1 connection → 1 Group; 1 Group serves many connections"
+    ],
+    "answer": 3,
+    "explanation": "A single Adapter Connection associates with one Agent Group, while multiple on-prem connections (DB, EBS, FTP) can share that same Agent Group."
+  },
+  {
+    "id": 64,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "Which configuration file is edited to supply `oic_URL`, `agent_GROUP_IDENTIFIER`, and proxy settings before running `java -jar connectivityagent.jar`?",
+    "code": "",
+    "options": [
+      "agent_config.xml",
+      "tnsnames.ora",
+      "InstallerProfile.cfg",
+      "connections.json"
+    ],
+    "answer": 2,
+    "explanation": "Before launching `java -jar connectivityagent.jar`, you edit **`InstallerProfile.cfg`** with the OIC URL, Agent Group Identifier, and optional proxy details."
+  },
+  {
+    "id": 65,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "Which scenario should **NOT** use a Connectivity Agent?",
+    "code": "",
+    "options": [
+      "Connecting OIC to an on-premises Oracle E-Business Suite database",
+      "Connecting OIC to an internal corporate SFTP server behind a firewall",
+      "Connecting OIC to Oracle ERP Cloud or Oracle ATP (publicly reachable cloud services)",
+      "Connecting OIC to a private-subnet SQL Server instance"
+    ],
+    "answer": 2,
+    "explanation": "Do not route public cloud SaaS/PaaS targets (like ERP Cloud or ATP) through an Agent — it adds unnecessary latency and a failure point."
+  },
+  {
+    "id": 66,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "After running `connectivityagent.jar`, how do you verify the Connectivity Agent is ready for use?",
+    "code": "",
+    "options": [
+      "Status shows Available (count 1–2) in Design -> Agents",
+      "Restart the Fusion ERP Cloud instance and check logs",
+      "Upload the local `agent.log` file to Fusion UCM",
+      "Ping outbound port 443 from the OIC Test Console"
+    ],
+    "answer": 0,
+    "explanation": "OIC Console → Agents displays green `Available` / Active count once the agent successfully registers and begins polling."
+  },
+  {
+    "id": 67,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "In Oracle **FBDI**, where is the `.zip` archive uploaded **before** Stage 1 ESS processing reads it?",
+    "code": "",
+    "options": [
+      "Oracle Fusion UCM content server",
+      "BI Publisher `/Shared Folders/Custom/`",
+      "OIC Lookup CSV internal storage",
+      "On-prem Connectivity Agent temp folder"
+    ],
+    "answer": 0,
+    "explanation": "FBDI `.zip` archives are staged inside Fusion's **UCM** content server (e.g., `fin$/payables$/import$`) before `Load Interface File for Import` reads them."
+  },
+  {
+    "id": 68,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "What does the **`Load Interface File for Import`** ESS job accomplish in FBDI?",
+    "code": "",
+    "options": [
+      "Exports blank CSV templates from Fusion into Excel",
+      "Stage 1: parses UCM `.zip` CSVs into `*_INTERFACE`",
+      "Loads valid journals directly into `GL_JE_HEADERS`",
+      "Sends automated status emails directly to suppliers"
+    ],
+    "answer": 1,
+    "explanation": "`Load Interface File for Import` is **Stage 1**: it loads parsed CSV rows into **Interface Tables** only — rows are not live in base tables yet!"
+  },
+  {
+    "id": 69,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "If **`Load Interface File for Import`** succeeds (`SUCCEEDED`), why might your invoices still be **missing** from `AP_INVOICES_ALL`?",
+    "code": "",
+    "options": [
+      "UCM deletes uploaded invoices older than 1 hour",
+      "Rows stay staged until committed via SQL*Plus",
+      "Stage 2 Import ESS job hasn't run or rejected rows",
+      "FBDI never inserts rows into `AP_INVOICES_ALL`"
+    ],
+    "answer": 2,
+    "explanation": "Stage 1 loads only into `*_INTERFACE` tables. The **Stage 2** module-specific Import ESS job validates business rules and populates product base tables (`*_ALL`)."
+  },
+  {
+    "id": 70,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "When automating FBDI via OIC's **Oracle ERP Cloud Adapter (`Import Bulk Data`)**, what extra file inside the `.zip` tells ERP which ESS job and parameters to execute?",
+    "code": "",
+    "options": [
+      "`.jks` Java keystore",
+      "`.wsdl` SOAP contract",
+      "`.iar` flow archive",
+      "`.properties` manifest"
+    ],
+    "answer": 3,
+    "explanation": "The `.zip` bundle includes the CSV file(s) plus a **`.properties` manifest** file specifying the target ESS job name, package, and parameters."
+  },
+  {
+    "id": 71,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "At which FBDI stage are **business-rule errors** (such as a closed accounting period or unbalanced Dr/Cr journal) caught?",
+    "code": "",
+    "options": [
+      "Inside Stage File Unzip before upload completes",
+      "During the initial UCM content-server upload",
+      "Stage 2 Import ESS job (logged to rejection tables)",
+      "Inside the Excel `.xlsm` VBA macro generator"
+    ],
+    "answer": 2,
+    "explanation": "Syntax/column errors fail in Stage 1 (`Load Interface`); business validations fail in **Stage 2** (`Import Payables Invoices` / `Import Journals`) and log to rejection tables."
+  },
+  {
+    "id": 72,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "What does **EDIS** stand for in the context of Oracle Fusion Cloud bulk imports?",
+    "code": "",
+    "options": [
+      "External Data Integration Services",
+      "Essbase Dynamic Import Script",
+      "Electronic Document Integration Schema",
+      "Enterprise Data Indexing Store"
+    ],
+    "answer": 0,
+    "explanation": "**EDIS (External Data Integration Services)** (`ErpIntegrationService`) is the underlying web service layer powering FBDI automation."
+  },
+  {
+    "id": 73,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "How does OIC receive the final **`SUCCEEDED` / `WARNING` / `ERROR`** status and error logs from an **`Import Bulk Data`** FBDI submission without polling in a loop?",
+    "code": "",
+    "options": [
+      "FBDI never returns completion status back to OIC",
+      "OIC JavaScript polls ERP tables every 5 seconds",
+      "Connectivity Agent queries `AP_INVOICES_ALL` directly",
+      "Async ERP Callback Event caught by an ERP Trigger"
+    ],
+    "answer": 3,
+    "explanation": "FBDI is asynchronous: ERP Cloud sends a **Callback Event** back to a dedicated ERP Cloud Adapter Trigger containing Job ID, status, and log links."
+  },
+  {
+    "id": 74,
+    "conceptId": "5.2",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "What is the correct **end-to-end file sequence** inside an FBDI template workflow?",
+    "code": "",
+    "options": [
+      "`.xlsm` → CSV → `.zip` → UCM → Interface → Base tables",
+      "`.xlsm` → UCM → JSON → Interface → Base tables",
+      "CSV → Lookup → XML → Base tables directly",
+      "JSON → `.iar` → FTP → UCM → Base tables"
+    ],
+    "answer": 0,
+    "explanation": "Oracle `.xlsm` templates generate CSVs that are zipped (with `.properties` for OIC automation), uploaded to UCM, staged in Interface Tables, then imported into Product Tables."
+  },
+  {
+    "id": 75,
+    "conceptId": "5.1",
+    "topic": "5. Connectivity Agents & FBDI",
+    "question": "In a **High-Availability (HA)** production Connectivity Agent setup across 2 VMs, do you need to deploy an external Load Balancer between OIC and the two Agents?",
+    "code": "",
+    "options": [
+      "Yes — an OCI Load Balancer is strictly mandatory",
+      "Yes — a DNS round-robin VIP is strictly mandatory",
+      "No — both agents poll OIC outbound over HTTPS 443",
+      "Only when connecting to an Oracle ATP database"
+    ],
+    "answer": 2,
+    "explanation": "No load balancer is needed because both agents in the Agent Group independently pull messages outbound from OIC's queue."
+  },
+  {
+    "id": 76,
+    "conceptId": "6.1",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which security policy is used inside the **SFTP / FTP Adapter** for passwordless public/private key authentication?",
+    "code": "",
+    "options": [
+      "SSH Public Key Authentication",
+      "Oracle Cloud Wallet mTLS",
+      "OAuth 2.0 JWT Assertion",
+      "WS-Security SAML Token"
+    ],
+    "answer": 0,
+    "explanation": "SFTP supports **FTP Public Key Authentication** using SSH key pairs (and separately PGP keys for encrypting file contents)."
+  },
+  {
+    "id": 77,
+    "conceptId": "6.1",
+    "topic": "6. Security, Roles & Migration",
+    "question": "How are **OIC-hosted REST Trigger endpoints** secured against unauthorized callers?",
+    "code": "",
+    "options": [
+      "FTP SSH public keys stored on the client laptop",
+      "Always open anonymously to all public traffic",
+      "OIC IAM/IDCS using OAuth 2.0 or Basic Auth roles",
+      "Excel `.xlsm` VBA macro passwords at runtime"
+    ],
+    "answer": 2,
+    "explanation": "OIC REST Triggers enforce IAM/IDCS authentication (OAuth 2.0 or Basic Auth) and require a valid role such as `ServiceInvoker`."
+  },
+  {
+    "id": 78,
+    "conceptId": "6.2",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which **certificate category** in OIC holds a **public key ONLY** to verify outbound HTTPS server identities (e.g., self-signed target APIs)?",
+    "code": "",
+    "options": [
+      "Message Protection Certificate",
+      "PGP Private Key",
+      "Identity Certificate",
+      "Trust Certificate"
+    ],
+    "answer": 3,
+    "explanation": "**Trust Certificates** (`.cer`/`.crt`/`.pem`) contain only the public certificate used to trust outbound HTTPS/TLS server identities."
+  },
+  {
+    "id": 79,
+    "conceptId": "6.2",
+    "topic": "6. Security, Roles & Migration",
+    "question": "When configuring **mutual TLS (mTLS)** where OIC must prove its own identity to an external server using a private key + cert (`.jks` / `.p12`), which certificate category do you upload?",
+    "code": "",
+    "options": [
+      "Identity Certificate",
+      "Lookup CSV Certificate",
+      "PGP Public Key",
+      "Trust Certificate"
+    ],
+    "answer": 0,
+    "explanation": "**Identity Certificates** contain both a private key and public certificate (`.jks`/`.p12`/`.pfx`) for mTLS client authentication and signing."
+  },
+  {
+    "id": 80,
+    "conceptId": "6.2",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which certificate category handles **WS-Security message-level** payload encryption and digital signatures inside `<soap:Header>`?",
+    "code": "",
+    "options": [
+      "Message Protection Certificate",
+      "SSH Public Key Certificate",
+      "SSL Root Trust Certificate",
+      "Identity Keystore (.p12)"
+    ],
+    "answer": 0,
+    "explanation": "**Message Protection Certificates** provide WS-Security message-level encryption and signing for SOAP payloads."
+  },
+  {
+    "id": 81,
+    "conceptId": "6.2",
+    "topic": "6. Security, Roles & Migration",
+    "question": "When **encrypting** an outbound file for a trading partner via PGP in Stage File or FTP Adapter, which key do you use?",
+    "code": "",
+    "options": [
+      "The partner's PGP Public Key",
+      "Your own OIC Identity `.jks` password",
+      "The partner's PGP Private Key",
+      "The Oracle ATP Wallet password"
+    ],
+    "answer": 0,
+    "explanation": "PGP asymmetric encryption uses the **recipient's Public Key** to encrypt; only the recipient's **Private Key** (+ passphrase) can decrypt it."
+  },
+  {
+    "id": 82,
+    "conceptId": "6.3",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which OIC role should be assigned to an **external API client / service account** that only needs to call active REST Trigger endpoints (least privilege)?",
+    "code": "",
+    "options": [
+      "ServiceInvoker",
+      "ServiceAdministrator",
+      "ServiceDeveloper",
+      "ServiceMonitor"
+    ],
+    "answer": 0,
+    "explanation": "`ServiceInvoker` grants strictly endpoint execution privileges — ideal least-privilege role for external callers and Postman service accounts."
+  },
+  {
+    "id": 83,
+    "conceptId": "6.3",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which OIC role gives a **support engineer** read-only access to dashboards, Activity Streams, and error tracking **without** editing integration designs?",
+    "code": "",
+    "options": [
+      "ServiceMonitor",
+      "ServiceDeveloper",
+      "ServiceInvoker",
+      "ServiceAdministrator"
+    ],
+    "answer": 0,
+    "explanation": "`ServiceMonitor` provides observability access (dashboards, Activity Stream, tracked instances, errors) without design authoring rights."
+  },
+  {
+    "id": 84,
+    "conceptId": "6.3",
+    "topic": "6. Security, Roles & Migration",
+    "question": "Which OIC role has **full control** over lifecycle, certificates, security settings, agents, user assignments, AND development?",
+    "code": "",
+    "options": [
+      "ServiceDeployer",
+      "ServiceAdministrator",
+      "ServiceUser",
+      "ServiceViewer"
+    ],
+    "answer": 1,
+    "explanation": "`ServiceAdministrator` holds full administrative privileges across security, certificates, monitoring, and integration development."
+  },
+  {
+    "id": 85,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "What is the exact difference between an **`.iar`** file and a **`.par`** file when exporting from OIC?",
+    "code": "",
+    "options": [
+      "`.iar` holds passwords; `.par` strips passwords",
+      "`.iar` is FTP only; `.par` is REST only",
+      "`.iar` = 1 integration; `.par` = Package of many",
+      "`.iar` = Lookups only; `.par` = Connections only"
+    ],
+    "answer": 2,
+    "explanation": "**`.iar` (Integration Archive)** holds a single integration; **`.par` (Package Archive)** bundles multiple integrations under one package."
+  },
+  {
+    "id": 86,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "After importing an **`.iar`** integration into a Target OIC instance (`DEV -> PROD`), what **security items MUST be re-entered manually** on the Connections?",
+    "code": "",
+    "options": [
+      "Only the uppercase integration Identifier name",
+      "None — `.iar` exports plain-text passwords safely",
+      "Passwords, client secrets, SSH & Wallet credentials",
+      "Only the primary Business Identifier tracking field"
+    ],
+    "answer": 2,
+    "explanation": "OIC never exports passwords, client secrets, private keys, or wallet credentials inside `.iar`/`.par` archives — always re-enter, test, and save on Target."
+  },
+  {
+    "id": 87,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "What is the correct **3-phase order** when migrating OIC Integrations and Processes to Oracle Cloud Infrastructure using the Migration workflow?",
+    "code": "",
+    "options": [
+      "Run Migration -> Create Target -> Create Source",
+      "Configure Target -> Export CSV -> Activate Connections",
+      "Delete Source Agents -> Upload `.par` -> Create Source",
+      "Create a Source -> Create a Migration -> Configure Target Instance & Run Migration"
+    ],
+    "answer": 3,
+    "explanation": "The OCI migration sequence is: **1. Create a Source** (discover artifacts) → **2. Create a Migration** (plan/select items) → **3. Configure Target & Run Migration**."
+  },
+  {
+    "id": 88,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "During **Phase 2 (Create a Migration)**, what happens before executing the actual migration to the target OCI instance?",
+    "code": "",
+    "options": [
+      "Agents migrate their physical VM hardware automatically",
+      "Source passwords export to Target as plain-text CSV",
+      "Select artifacts, set overrides & check validations",
+      "Target OIC drops every existing integration first"
+    ],
+    "answer": 2,
+    "explanation": "Creating a migration plan lets you pick integrations/processes/dependencies, apply overrides, and catch validation issues before running."
+  },
+  {
+    "id": 89,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "What happens to an **on-premises Connectivity Agent** after migrating integrations to a **new Target OCI OIC instance**?",
+    "code": "",
+    "options": [
+      "Agents must be pointed/re-installed for the new Target OIC URL and verified green (`Available`)",
+      "The old Source agent automatically redirects traffic to both instances forever",
+      "Agents are converted into OIC Lookups automatically",
+      "Connectivity Agents stop being needed for on-prem DBs in Gen 3"
+    ],
+    "answer": 0,
+    "explanation": "Connectivity Agents register against a specific OIC URL — after migrating to a new instance, agents must be pointed/installed to the Target instance and tested."
+  },
+  {
+    "id": 90,
+    "conceptId": "6.4",
+    "topic": "6. Security, Roles & Migration",
+    "question": "A company wants read-only **design-time visibility** for an external auditor to inspect integration flows and connections without activating, editing, or deleting anything. Which role fits best?",
+    "code": "",
+    "options": [
+      "ServiceDeployer",
+      "ServiceViewer",
+      "ServiceDeveloper",
+      "ServiceAdministrator"
+    ],
+    "answer": 1,
+    "explanation": "`ServiceViewer` grants read-only access to inspect integration and connection designs without permission to modify, activate, or delete."
+  }
+]

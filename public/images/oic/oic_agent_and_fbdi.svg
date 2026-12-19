@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <rect width="820" height="340" rx="14" fill="#09090b" stroke="#27272a"/>
+  <text x="24" y="34" fill="#f4f4f5" font-size="16" font-weight="700">Connectivity Agent (Outbound 443) &amp; 2-Stage Oracle FBDI Pipeline</text>
+  <text x="24" y="54" fill="#a1a1aa" font-size="11.5">Zero inbound firewall ports for on-prem · Stage 1 (Interface Tables) ≠ Stage 2 (Product Base Tables)</text>
+
+  <!-- TOP: Connectivity Agent -->
+  <rect x="24" y="74" width="772" height="114" rx="10" fill="#18181b" stroke="#3f3f46"/>
+  <text x="40" y="96" fill="#38bdf8" font-size="12" font-weight="700">A. Connectivity Agent Architecture (Production HA: max 2 Agents per Group)</text>
+
+  <rect x="40" y="110" width="170" height="62" rx="8" fill="#0c4a6e" fill-opacity="0.35" stroke="#38bdf8"/>
+  <text x="68" y="135" fill="#f4f4f5" font-size="11.5" font-weight="700">OIC Cloud</text>
+  <text x="58" y="152" fill="#7dd3fc" font-size="9.5">Agent Group Queue</text>
+
+  <!-- Outbound arrow -->
+  <line x1="364" y1="134" x2="212" y2="134" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="212,134 221,129 221,139" fill="#34d399"/>
+  <text x="228" y="126" fill="#6ee7b7" font-size="9.6" font-weight="700">OUTBOUND HTTPS :443</text>
+  <text x="234" y="150" fill="#fca5a5" font-size="9">NO Inbound Ports Opened!</text>
+
+  <!-- Firewall line -->
+  <line x1="322" y1="106" x2="322" y2="176" stroke="#f87171" stroke-width="2" stroke-dasharray="5,3"/>
+
+  <rect x="366" y="110" width="186" height="62" rx="8" fill="#064e3b" fill-opacity="0.35" stroke="#34d399"/>
+  <text x="382" y="132" fill="#f4f4f5" font-size="11" font-weight="700">Connectivity Agent (Java)</text>
+  <text x="382" y="148" fill="#a1a1aa" font-size="9.3">InstallerProfile.cfg · Up to 2 HA</text>
+  <text x="382" y="162" fill="#6ee7b7" font-size="9">1 Conn → 1 Group (many reuse)</text>
+
+  <line x1="552" y1="141" x2="594" y2="141" stroke="#a1a1aa" stroke-width="1.8"/>
+  <polygon points="594,141 587,136 587,146" fill="#a1a1aa"/>
+
+  <rect x="596" y="110" width="182" height="62" rx="8" fill="#27272a" stroke="#52525b"/>
+  <text x="614" y="132" fill="#f4f4f5" font-size="11" font-weight="700">On-Premises Systems</text>
+  <text x="614" y="149" fill="#d4d4d8" font-size="9.4">Oracle DB · EBS · SAP</text>
+  <text x="614" y="163" fill="#a1a1aa" font-size="9.2">Private FTP / File Server</text>
+
+  <!-- BOTTOM: FBDI 2-Stage Pipeline -->
+  <rect x="24" y="204" width="772" height="118" rx="10" fill="#18181b" stroke="#fbbf24"/>
+  <text x="40" y="226" fill="#fbbf24" font-size="12" font-weight="700">B. Oracle FBDI Bulk Import — Exact 2-Stage Load Flow (EDIS / Import Bulk Data)</text>
+
+  <rect x="40" y="242" width="142" height="64" rx="7" fill="#27272a" stroke="#71717a"/>
+  <text x="52" y="264" fill="#f4f4f5" font-size="10.2" font-weight="700">.xlsm → CSV → .zip</text>
+  <text x="52" y="279" fill="#a1a1aa" font-size="9">+ .properties manifest</text>
+  <text x="52" y="294" fill="#7dd3fc" font-size="9">Uploaded to UCM</text>
+
+  <line x1="182" y1="274" x2="208" y2="274" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="208,274 201,269 201,279" fill="#fbbf24"/>
+
+  <rect x="210" y="242" width="194" height="64" rx="7" fill="#1e1b4b" fill-opacity="0.55" stroke="#818cf8"/>
+  <text x="222" y="262" fill="#a5b4fc" font-size="10.2" font-weight="700">Stage 1: Interface Tables</text>
+  <text x="222" y="277" fill="#e4e4e7" font-size="9">Load Interface File for Import</text>
+  <text x="222" y="292" fill="#a1a1aa" font-size="8.8">Syntax checks → *_INTERFACE</text>
+
+  <line x1="404" y1="274" x2="430" y2="274" stroke="#fbbf24" stroke-width="2"/>
+  <polygon points="430,274 423,269 423,279" fill="#fbbf24"/>
+
+  <rect x="432" y="242" width="204" height="64" rx="7" fill="#064e3b" fill-opacity="0.45" stroke="#34d399"/>
+  <text x="444" y="262" fill="#6ee7b7" font-size="10.2" font-weight="700">Stage 2: Product Base Tables</text>
+  <text x="444" y="277" fill="#e4e4e7" font-size="9">Import Payables / Journals ESS</text>
+  <text x="444" y="292" fill="#a1a1aa" font-size="8.8">Biz rules → *_ALL / Rejection logs</text>
+
+  <line x1="636" y1="274" x2="660" y2="274" stroke="#34d399" stroke-width="2"/>
+  <polygon points="660,274 653,269 653,279" fill="#34d399"/>
+
+  <rect x="662" y="242" width="118" height="64" rx="7" fill="#78350f" fill-opacity="0.35" stroke="#f59e0b"/>
+  <text x="676" y="265" fill="#fde68a" font-size="10.2" font-weight="700">Async Callback</text>
+  <text x="676" y="280" fill="#e4e4e7" font-size="9">Status + .log/.out</text>
+  <text x="676" y="294" fill="#a1a1aa" font-size="8.8">back to OIC Trigger</text>
+</svg>
