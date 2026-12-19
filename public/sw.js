@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stage-gate-offline-v1797663882209';
+const CACHE_NAME = 'stage-gate-offline-v1797669040397';
 
 const PRECACHE_URLS = [
   '/',

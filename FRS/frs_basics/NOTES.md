@@ -25,6 +25,8 @@
   | **OTBI** | **Subject Areas** (ADF VOs) | **Real-time ad-hoc operational analytics** & interactive dashboards |
   | **BI Publisher (BIP)** | Raw **SQL Data Models** | **Pixel-perfect documents** (checks, invoices, POs), EFT eText, bursting |
 
+![FRS vs OTBI vs BIP Data Sources and Financial Reporting Center](/images/frs/frs_architecture_comparison.svg)
+
 ## 2. Workspace, Web Studio Components & User Point of View (POV)
 - **Financial Reporting Workspace** *(Tools → Reports and Analytics → Explore Repository / Workspace)*:
   - Central portal to **browse/manage folders**, **set permissions**, **run reports (HTML/PDF/Excel)**, **bundle reports into Books**, **schedule Batches**, and **migrate (Import/Export)** objects.
@@ -57,6 +59,8 @@
 - **Conditional Formatting**:
   - Dynamically changes **font color, background shading, borders, or text replacement** when a cell meets a rule (e.g., if `Variance < 0` → highlight red; if `#MISSING` → display `"N/A"` or `0`).
 
+![FRS Web Studio Grid — POV, Row/Column Types and Dynamic Text](/images/frs/frs_grid_row_col_types.svg)
+
 ## 4. Functions in FR Web Studio (Math & Text Functions)
 - **Math / Numeric Functions** *(used in **Formula** rows/columns)*:
   - `Sum`, `Average`, `Count`, `Min`, `Max`, `Abs`, `Round`, `Rank`, `Top`, `Bottom`, `PercentOfTotal` (`PctOfTotal`)
@@ -81,3 +85,5 @@
   - **Book**: Bundles multiple reports (and/or snapshots) into one single **PDF** deliverable with a Table of Contents.
   - **Batch**: Groups one or more **Reports / Books** together to run automatically in sequence with defined **POV values** and output format (**PDF, HTML, Excel**).
   - **Batch Scheduler** *(Workspace → Tools / Schedule)*: Schedules a Batch to run **once or recurring** (daily, monthly close, quarterly) and saves **Snapshots** in the Repository or **emails** results automatically.
+
+![FRS Report Migration Steps and Scheduling Hierarchy](/images/frs/frs_migration_and_scheduling.svg)

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" width="640" height="235" role="img" aria-label="Essbase Generations Top-Down vs Levels Bottom-Up" style="background:#09090b;font-family:Inter,system-ui,-apple-system,sans-serif">
+  <rect width="640" height="235" rx="12" fill="#09090b"/>
+  
+  <rect x="12" y="12" width="616" height="211" rx="10" fill="#18181b" stroke="#27272a"/>
+  <text x="28" y="36" fill="#fbbf24" font-size="13" font-weight="700">Essbase Metadata — Generation (Top-Down) vs. Level (Bottom-Up)</text>
+
+  <!-- Left label: Generations -->
+  <text x="30" y="76" fill="#38bdf8" font-size="11" font-weight="700">Gen 1 ↓</text>
+  <text x="30" y="128" fill="#38bdf8" font-size="11" font-weight="700">Gen 2 ↓</text>
+  <text x="30" y="180" fill="#38bdf8" font-size="11" font-weight="700">Gen 3 ↓</text>
+
+  <!-- Tree connectors -->
+  <line x1="320" y1="86" x2="210" y2="112" stroke="#52525b" stroke-width="2"/>
+  <line x1="320" y1="86" x2="430" y2="112" stroke="#52525b" stroke-width="2"/>
+  <line x1="210" y1="140" x2="150" y2="164" stroke="#52525b" stroke-width="2"/>
+  <line x1="210" y1="140" x2="270" y2="164" stroke="#52525b" stroke-width="2"/>
+  <line x1="430" y1="140" x2="380" y2="164" stroke="#52525b" stroke-width="2"/>
+  <line x1="430" y1="140" x2="480" y2="164" stroke="#52525b" stroke-width="2"/>
+
+  <!-- Root -->
+  <rect x="242" y="56" width="156" height="30" rx="6" fill="#09090b" stroke="#38bdf8"/>
+  <text x="266" y="75" fill="#fff" font-size="11" font-weight="700">Total Accounts</text>
+
+  <!-- Mid Parents -->
+  <rect x="148" y="110" width="124" height="30" rx="6" fill="#09090b" stroke="#a78bfa"/>
+  <text x="180" y="129" fill="#e4e4e7" font-size="11" font-weight="700">Assets</text>
+  <rect x="368" y="110" width="124" height="30" rx="6" fill="#09090b" stroke="#a78bfa"/>
+  <text x="392" y="129" fill="#e4e4e7" font-size="11" font-weight="700">Liabilities</text>
+
+  <!-- Leaves (Level 0) -->
+  <rect x="104" y="162" width="90" height="30" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="122" y="181" fill="#d1fae5" font-size="10" font-weight="700">10100 Cash</text>
+  <rect x="218" y="162" width="102" height="30" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="234" y="181" fill="#d1fae5" font-size="10" font-weight="700">10200 AR</text>
+  <rect x="334" y="162" width="92" height="30" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="352" y="181" fill="#d1fae5" font-size="10" font-weight="700">20100 AP</text>
+  <rect x="438" y="162" width="96" height="30" rx="6" fill="#064e3b" stroke="#10b981"/>
+  <text x="452" y="181" fill="#d1fae5" font-size="10" font-weight="700">20200 Tax</text>
+
+  <!-- Right label: Levels -->
+  <text x="556" y="76" fill="#34d399" font-size="11" font-weight="700">↑ Lev 2</text>
+  <text x="556" y="128" fill="#34d399" font-size="11" font-weight="700">↑ Lev 1</text>
+  <text x="556" y="180" fill="#34d399" font-size="11" font-weight="700">↑ Lev 0</text>
+
+  <text x="114" y="210" fill="#34d399" font-size="10" font-weight="700">Level 0 Descendants = Posting / Detail Leaf Members (where actual balances live)</text>
+
+</svg>

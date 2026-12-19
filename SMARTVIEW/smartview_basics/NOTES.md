@@ -21,6 +21,8 @@
   - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).
   - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).
 
+![Smart View Shared vs Private Connection Flow](/images/smartview/smartview_connection_flow.svg)
+
 ## 3. Smart View Ribbon & `Options` Dialog
 - **Smart View Ribbon Buttons (Exact Slide List)**:
   | Ribbon Button | Purpose |
@@ -53,12 +55,16 @@
 - **6. Extensions**:
   - Manage/install/enable optional Smart View add-on extensions (e.g., **Oracle BI EE** for OTBI/BIP, **Smart Query**, **Predictive Planning**, **Disclosure Management**).
 
+![Smart View Ribbon Buttons and 6 Options Dialog Tabs](/images/smartview/smartview_ribbon_and_options.svg)
+
 ## 4. Understanding Metadata & Member Selection
 - **Understanding Metadata (Essbase Outline)**:
   - Metadata defines the **structure of the Cube**: **Dimensions** (e.g., `Company`, `Account`, `Cost Center`, `Accounting Period`, `Ledger`, `Scenario`, `Currency`), **Hierarchies** (Parent → Child → Descendant rollups), **Generations / Levels**, and **Aliases** (friendly descriptions).
   - **Generation vs. Level (Classic Essbase Distinction!)**:
     - **Generation (`Gen 1, Gen 2...`)**: Counted **TOP-DOWN** from the root (`Gen 1` = Dimension root, e.g., `Account`).
     - **Level (`Lev 0, Lev 1...`)**: Counted **BOTTOM-UP** from leaf posting nodes (**`Level 0`** = lowest leaf/detail level where actual data is entered/posted!).
+
+![Essbase Metadata Generations Top-Down vs Levels Bottom-Up](/images/smartview/smartview_essbase_gen_vs_level.svg)
 - **Member Selection (`Member Selection` Dialog)**:
   - Opens from the **`Essbase` / `Ad hoc` ribbon** → **`Member Selection`**.
   - Lets you search/filter and pick members by **Relationship** (**`Children`**, **`Descendants`**, **`Siblings`**, **`Ancestors`**, **`Parent`**, **`Level 0 Descendants`**), **Alias vs Name**, or **Wildcards** without manually typing account codes.
