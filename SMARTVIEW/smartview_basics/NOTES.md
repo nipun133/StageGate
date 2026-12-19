@@ -21,7 +21,18 @@
   - **Shared Connections**: Driven by the central **`Shared Connections URL`** pointing to Oracle Fusion server; shows **all** authorized cubes/apps after login (`Oracle Essbase` → GL Cube).
   - **Private Connections**: Saved individually per user on their local machine (quick shortcut straight to one specific cube/URL).
 
-## 3. Smart View Options (`Options` Dialog — 6 Key Tabs)
+## 3. Smart View Ribbon & `Options` Dialog
+- **Smart View Ribbon Buttons (Exact Slide List)**:
+  | Ribbon Button | Purpose |
+  | :--- | :--- |
+  | **Panel** | Access and manage **shared and private connections**, **task lists**, and **extensions** |
+  | **Connections** | View **active or recent connections**, reset the current connection to default |
+  | **Functions** | Create and manage functions using the **Function Builder** or **POV Manager** |
+  | **Refresh** | Refresh data in the **current or all worksheets** from the data source |
+  | **Submit Data** | Save data updates in the worksheet **back to the data source** |
+  | **Options** | Opens the 6-tab **Options** dialog below (`Member`, `Data`, `Advanced`, `Formatting`, `Cell Styles`, `Extensions`) |
+
+- **`Options` Dialog (6 Key Tabs)**:
 - **1. Member Options**:
   - **Zoom In Level**: Controls how deeply `Zoom In` expands hierarchies (`Next Level`, `All Levels`, `Bottom Level`, `Same Level`, `Same Generation`).
   - **Member Name Display**: Show **`Member Name Only`** (`10100`), **`Description/Alias Only`** (`Cash`), or **`Name and Description`**.

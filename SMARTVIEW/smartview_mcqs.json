@@ -178,5 +178,20 @@
     ],
     "answer": 3,
     "explanation": "Level 0 Descendants returns all bottom-most leaf members under a selected parent member (where actual balances are stored/posted)."
+  },
+  {
+    "id": 13,
+    "topic": "Smart View Basics",
+    "conceptId": "3.1",
+    "question": "Which Smart View Excel ribbon button is used to create and manage functions using the Function Builder or POV Manager?",
+    "code": "",
+    "options": [
+      "Functions",
+      "Panel",
+      "Connections",
+      "Submit Data"
+    ],
+    "answer": 0,
+    "explanation": "On the Smart View ribbon, Functions opens tools to create and manage functions using the Function Builder or POV Manager."
   }
 ]
