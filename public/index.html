@@ -829,6 +829,44 @@
           </div>
           <span id="sidebarErpBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">5m Read</span>
         </button>
+
+        <button id="sidebarFrsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarFrsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarFrsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>FRS Basics</span>
+                <span id="sidebarFrsDot" class="hidden w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarFrsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">5m Read</span>
+        </button>
+
+        <button id="sidebarFrsMcqsBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center justify-between gap-2 bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white group cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="sidebarFrsMcqsIconBox" class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-400 flex items-center justify-center shrink-0 border border-zinc-700 transition-transform group-hover:scale-105">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div class="truncate">
+              <div id="sidebarFrsMcqsTitle" class="font-medium text-zinc-300 text-xs tracking-tight flex items-center gap-1.5">
+                <span>FRS Practice MCQs</span>
+                <span id="sidebarFrsMcqsDot" class="hidden w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              </div>
+            </div>
+          </div>
+          <span id="sidebarFrsMcqsBadge" class="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700 text-[10px] font-mono font-medium shrink-0">12 Qs</span>
+        </button>
       </div>
 
       <!-- Track Switcher: SQL vs PL/SQL vs BIP vs OTBI -->
@@ -1505,7 +1543,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1797437520299"></script>
+  <script src="topics-data.js?v=1797662974220"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -1683,7 +1721,7 @@
         isMockExamActive, 'amber'
       );
 
-      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
+      const isErpActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isFrsMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'erp_basics';
       applySidebarBtnState(
         document.getElementById('sidebarErpBtn'),
         document.getElementById('sidebarErpIconBox'),
@@ -1691,6 +1729,28 @@
         document.getElementById('sidebarErpDot'),
         document.getElementById('sidebarErpBadge'),
         isErpActive, 'teal'
+      );
+
+      const isFrsActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isFrsMcqsActive && !window.isMockExamActive && topics[currentTopicIndex] && topics[currentTopicIndex].id === 'frs_basics';
+      applySidebarBtnState(
+        document.getElementById('sidebarFrsBtn'),
+        document.getElementById('sidebarFrsIconBox'),
+        document.getElementById('sidebarFrsTitle'),
+        document.getElementById('sidebarFrsDot'),
+        document.getElementById('sidebarFrsBadge'),
+        isFrsActive, 'teal'
+      );
+
+      const isFrsMcqsActive = Boolean(window.isFrsMcqsActive);
+      const sFrsMcqsBadge = document.getElementById('sidebarFrsMcqsBadge');
+      if (sFrsMcqsBadge) sFrsMcqsBadge.textContent = `${(window.STAGE_GATE_FRS_MCQS || []).length || 12} Qs`;
+      applySidebarBtnState(
+        document.getElementById('sidebarFrsMcqsBtn'),
+        document.getElementById('sidebarFrsMcqsIconBox'),
+        document.getElementById('sidebarFrsMcqsTitle'),
+        document.getElementById('sidebarFrsMcqsDot'),
+        sFrsMcqsBadge,
+        isFrsMcqsActive, 'teal'
       );
 
       const headerPracticals = document.getElementById('headerPracticalsBtn');
@@ -1824,7 +1884,7 @@
         }
 
         const btn = document.createElement('button');
-        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isMockExamActive && idx === currentTopicIndex;
+        const isActive = !window.isHardRevisionActive && !window.isPracticalsActive && !window.isBipMcqsActive && !window.isSqlMcqsActive && !window.isPlsqlMcqsActive && !window.isOtbiMcqsActive && !window.isFrsMcqsActive && !window.isMockExamActive && idx === currentTopicIndex;
         const isPlsql = topicTrack === 'PLSQL';
         const isBip = topicTrack === 'BIP';
         const isOtbi = topicTrack === 'OTBI';
@@ -1964,6 +2024,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       if (!isFromJump) {
         hideRevisionReturnButton();
@@ -1988,6 +2049,9 @@
       if (topic.track === 'ERP') {
         topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20 text-teal-400';
         topicBadge.textContent = 'ERP BASICS • 5-MIN CHEAT SHEET';
+      } else if (topic.track === 'FRS') {
+        topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20 text-teal-400';
+        topicBadge.textContent = 'FRS BASICS • 5-MIN CHEAT SHEET';
       } else if (topic.track === 'BIP') {
         const bipList = topics.filter(t => t.track === 'BIP');
         const bipPos = bipList.indexOf(topic) + 1;
@@ -2198,17 +2262,21 @@
           text += `**Answer:** ${letters[q.answer]} — ${q.explanation}\n\n`;
         });
         navigator.clipboard.writeText(text);
-      } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive) {
+      } else if (window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive || window.isFrsMcqsActive) {
         const activeMcqs = window.isSqlMcqsActive
           ? (window.STAGE_GATE_SQL_MCQS || [])
           : (window.isPlsqlMcqsActive
             ? (window.STAGE_GATE_PLSQL_MCQS || [])
-            : (window.isOtbiMcqsActive ? (window.STAGE_GATE_OTBI_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || [])));
+            : (window.isFrsMcqsActive
+              ? (window.STAGE_GATE_FRS_MCQS || [])
+              : (window.isOtbiMcqsActive ? (window.STAGE_GATE_OTBI_MCQS || []) : (window.STAGE_GATE_BIP_MCQS || []))));
         const bankTitle = window.isSqlMcqsActive
           ? 'SQL Practice MCQs'
           : (window.isPlsqlMcqsActive
             ? 'PL/SQL Practice MCQs'
-            : (window.isOtbiMcqsActive ? 'OTBI Practice MCQs' : 'BIP Practice MCQs'));
+            : (window.isFrsMcqsActive
+              ? 'FRS Practice MCQs'
+              : (window.isOtbiMcqsActive ? 'OTBI Practice MCQs' : 'BIP Practice MCQs')));
         const letters = ['A', 'B', 'C', 'D'];
         let text = `# Stage Gate - ${bankTitle}\n\n`;
         activeMcqs.forEach(q => {
@@ -2225,7 +2293,7 @@
       copyAllBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-400 hidden sm:inline">Copied!</span>';
       lucide.createIcons();
       setTimeout(() => {
-        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive || window.isMockExamActive) ? 'Copy MCQs' : 'Copy Notes'));
+        const copyLabel = window.isHardRevisionActive ? 'Copy Revision' : (window.isPracticalsActive ? 'Copy All' : ((window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isBipMcqsActive || window.isOtbiMcqsActive || window.isFrsMcqsActive || window.isMockExamActive) ? 'Copy MCQs' : 'Copy Notes'));
         copyAllBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">' + copyLabel + '</span>';
         lucide.createIcons();
       }, 2000);
@@ -3694,6 +3762,7 @@
         else if (jump.mcqType === 'PLSQL') loadPlsqlMcqsView(false);
         else if (jump.mcqType === 'BIP') loadBipMcqsView(false);
         else if (jump.mcqType === 'OTBI') loadOtbiMcqsView(false);
+        else if (jump.mcqType === 'FRS') loadFrsMcqsView(false);
         else if (jump.mcqType === 'MOCK') loadMockExamView(false);
         window.lastRevisionJump = null;
         setTimeout(() => {
@@ -4097,6 +4166,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       const prevScrollY = window.scrollY;
@@ -4398,6 +4468,9 @@
       } else if (hash === 'otbi-mcqs') {
         loadOtbiMcqsView();
         restored = true;
+      } else if (hash === 'frs-mcqs') {
+        loadFrsMcqsView();
+        restored = true;
       } else if (hash === 'sql-mcqs') {
         loadSqlMcqsView();
         restored = true;
@@ -4437,6 +4510,9 @@
           restored = true;
         } else if (savedView === 'otbi-mcqs') {
           loadOtbiMcqsView();
+          restored = true;
+        } else if (savedView === 'frs-mcqs') {
+          loadFrsMcqsView();
           restored = true;
         } else if (savedView === 'sql-mcqs') {
           loadSqlMcqsView();
@@ -4581,6 +4657,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
 
@@ -4691,6 +4768,8 @@
     const sidebarOtbiMcqsBtn = document.getElementById('sidebarOtbiMcqsBtn');
     const sidebarMockExamBtn = document.getElementById('sidebarMockExamBtn');
     const sidebarErpBtn = document.getElementById('sidebarErpBtn');
+    const sidebarFrsBtn = document.getElementById('sidebarFrsBtn');
+    const sidebarFrsMcqsBtn = document.getElementById('sidebarFrsMcqsBtn');
 
     if (headerPracticalsBtn) {
       headerPracticalsBtn.addEventListener('click', () => {
@@ -4737,6 +4816,19 @@
       sidebarErpBtn.addEventListener('click', () => {
         const erpIdx = topics.findIndex(t => t.id === 'erp_basics');
         if (erpIdx !== -1) loadTopic(erpIdx);
+        closeSidebar();
+      });
+    }
+    if (sidebarFrsBtn) {
+      sidebarFrsBtn.addEventListener('click', () => {
+        const frsIdx = topics.findIndex(t => t.id === 'frs_basics');
+        if (frsIdx !== -1) loadTopic(frsIdx);
+        closeSidebar();
+      });
+    }
+    if (sidebarFrsMcqsBtn) {
+      sidebarFrsMcqsBtn.addEventListener('click', () => {
+        loadFrsMcqsView();
         closeSidebar();
       });
     }
@@ -4789,21 +4881,27 @@
           ? 'bg-sky-500/20 text-sky-300 border border-sky-400'
           : (cfg.accent === 'rose'
             ? 'bg-rose-500/20 text-rose-300 border border-rose-400'
-            : 'bg-violet-500/20 text-violet-300 border border-violet-400'));
+            : (cfg.accent === 'teal'
+              ? 'bg-teal-500/20 text-teal-300 border border-teal-400'
+              : 'bg-violet-500/20 text-violet-300 border border-violet-400')));
       const topicPill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
         : (cfg.accent === 'sky'
           ? 'bg-sky-500/10 text-sky-400 border border-sky-500/20'
           : (cfg.accent === 'rose'
             ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-            : 'bg-violet-500/10 text-violet-400 border border-violet-500/20'));
+            : (cfg.accent === 'teal'
+              ? 'bg-teal-500/10 text-teal-400 border border-teal-500/20'
+              : 'bg-violet-500/10 text-violet-400 border border-violet-500/20')));
       const scorePill = cfg.accent === 'emerald'
         ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
         : (cfg.accent === 'sky'
           ? 'bg-sky-500/15 border-sky-500/30 text-sky-300'
           : (cfg.accent === 'rose'
             ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
-            : 'bg-violet-500/15 border-violet-500/30 text-violet-300'));
+            : (cfg.accent === 'teal'
+              ? 'bg-teal-500/15 border-teal-500/30 text-teal-300'
+              : 'bg-violet-500/15 border-violet-500/30 text-violet-300')));
 
       const filterBtnsHtml = topicsList.map(tp => {
         const isSel = curFilter === tp;
@@ -4960,6 +5058,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -5035,6 +5134,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = true;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -5067,6 +5167,77 @@
         onRevealFn: 'toggleOtbiMcqsReveal',
         onResetFn: 'resetOtbiMcqs',
         onContextFn: 'openOtbiMcqContext'
+      }, scrollToTop);
+    }
+
+    window.frsMcqTopicFilter = 'ALL';
+    window.frsMcqRevealAll = false;
+    window.selectFrsMcqOption = function(qId, optIdx) {
+      const answers = getMcqAnswersMap('stage_gate_frs_mcq_answers');
+      answers[String(qId)] = optIdx;
+      try { localStorage.setItem('stage_gate_frs_mcq_answers', JSON.stringify(answers)); } catch (e) {}
+      renderFrsMcqsContent(false);
+    };
+    window.filterFrsMcqs = function(topicLabel) { window.frsMcqTopicFilter = topicLabel; renderFrsMcqsContent(true); };
+    window.toggleFrsMcqsReveal = function() { window.frsMcqRevealAll = !window.frsMcqRevealAll; renderFrsMcqsContent(false); };
+    window.resetFrsMcqs = function() {
+      if (!confirm('Reset all your selected FRS MCQ answers?')) return;
+      try { localStorage.removeItem('stage_gate_frs_mcq_answers'); } catch (e) {}
+      window.frsMcqRevealAll = false;
+      renderFrsMcqsContent(true);
+    };
+    window.openFrsMcqContext = function(topicLabel, qId, conceptId) {
+      const frsIdx = topics.findIndex(t => t.id === 'frs_basics');
+      const cm = (conceptId || '').match(/^(\d+)/);
+      const conceptNum = cm ? parseInt(cm[1], 10) : NaN;
+      if (frsIdx !== -1) {
+        jumpToConcept(frsIdx, conceptNum, {
+          mcqType: 'FRS',
+          returnLabel: 'Return to FRS MCQs',
+          cardId: qId ? `frs-mcq-${qId}` : null,
+          scrollY: window.scrollY
+        });
+      }
+    };
+    function loadFrsMcqsView(scrollToTop = true) {
+      window.isHardRevisionActive = false;
+      window.isPracticalsActive = false;
+      window.isBipMcqsActive = false;
+      window.isSqlMcqsActive = false;
+      window.isPlsqlMcqsActive = false;
+      window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = true;
+      window.isMockExamActive = false;
+      hideRevisionReturnButton();
+      try {
+        localStorage.setItem('stage_gate_active_view', 'frs-mcqs');
+        if (history.replaceState) history.replaceState(null, '', '#frs-mcqs');
+        else location.hash = 'frs-mcqs';
+      } catch (e) {}
+      const mcqs = window.STAGE_GATE_FRS_MCQS || [];
+      topicBadge.classList.remove('hidden');
+      topicBadge.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20 text-teal-400';
+      topicBadge.textContent = `FRS BASICS • ${mcqs.length} MCQS`;
+      currentTopicTitle.textContent = 'FRS Practice MCQs';
+      if (downloadRevisionBtn) { downloadRevisionBtn.classList.add('hidden'); downloadRevisionBtn.classList.remove('flex'); }
+      const copySpan = copyAllBtn.querySelector('span');
+      if (copySpan) copySpan.textContent = 'Copy MCQs';
+      renderNav();
+      renderFrsMcqsContent(scrollToTop);
+    }
+    function renderFrsMcqsContent(scrollToTop = false) {
+      renderInteractiveMcqBank({
+        mcqs: window.STAGE_GATE_FRS_MCQS || [],
+        storageKey: 'stage_gate_frs_mcq_answers',
+        filterKey: 'frsMcqTopicFilter',
+        revealKey: 'frsMcqRevealAll',
+        accent: 'teal',
+        idPrefix: 'frs-mcq',
+        onSelectFn: 'selectFrsMcqOption',
+        onFilterFn: 'filterFrsMcqs',
+        onRevealFn: 'toggleFrsMcqsReveal',
+        onResetFn: 'resetFrsMcqs',
+        onContextFn: 'openFrsMcqContext'
       }, scrollToTop);
     }
 
@@ -5110,6 +5281,7 @@
       window.isSqlMcqsActive = true;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -5185,6 +5357,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = true;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = false;
       hideRevisionReturnButton();
       try {
@@ -5351,6 +5524,7 @@
       window.isSqlMcqsActive = false;
       window.isPlsqlMcqsActive = false;
       window.isOtbiMcqsActive = false;
+      window.isFrsMcqsActive = false;
       window.isMockExamActive = true;
       hideRevisionReturnButton();
       try {
@@ -5569,6 +5743,8 @@
         if (!window.isBipMcqsActive) loadBipMcqsView();
       } else if (hash === 'otbi-mcqs') {
         if (!window.isOtbiMcqsActive) loadOtbiMcqsView();
+      } else if (hash === 'frs-mcqs') {
+        if (!window.isFrsMcqsActive) loadFrsMcqsView();
       } else if (hash === 'sql-mcqs') {
         if (!window.isSqlMcqsActive) loadSqlMcqsView();
       } else if (hash === 'plsql-mcqs') {
@@ -5577,7 +5753,7 @@
         if (!window.isMockExamActive) loadMockExamView();
       } else if (hash) {
         const foundIdx = topics.findIndex(t => t.id === hash);
-        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isOtbiMcqsActive || window.isMockExamActive || currentTopicIndex !== foundIdx)) {
+        if (foundIdx !== -1 && (window.isHardRevisionActive || window.isPracticalsActive || window.isBipMcqsActive || window.isSqlMcqsActive || window.isPlsqlMcqsActive || window.isOtbiMcqsActive || window.isFrsMcqsActive || window.isMockExamActive || currentTopicIndex !== foundIdx)) {
           loadTopic(foundIdx);
         }
       }

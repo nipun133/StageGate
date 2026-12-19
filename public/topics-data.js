@@ -2064,6 +2064,14 @@ window.STAGE_GATE_DATA = [
     "track": "ERP",
     "content": "# ERP Basics — 5-Minute Exam Cheat Sheet\n\n## 1. Core Definition, Extended Enterprise & BI\n- **ERP Breakdown**: **Enterprise** (economic unit) + **Resource** (money, material, staff, assets) + **Planning** (goals, policies, procedures).\n- **What ERP Does**: Real-time business-process management using **integrated modules** sharing **one central relational database**—eliminating **functional silos** and manual re-entry.\n- **Extended Enterprise**: ERP modules that support a business's **external operations** (customers, suppliers, partners) and extend core ERP performance.\n- **ERP vs. BI (Business Intelligence)**: **ERP** organizes and stores transactional data; **BI** mines that ERP data and presents usable visuals/reports (BI needs ERP to function fully).\n- **Integration Challenges**: Data Silos, Slow Manual Processes, Lack of Real-Time/Accurate Data, Inability to achieve Strategic Customer Experience.\n\n## 2. Evolution of ERP (Timeline MCQs)\n| Decade | Milestone |\n| :--- | :--- |\n| **1960s** | Basic **MRP** *(Material Requirement Planning)* introduced |\n| **1970s** | First commercial MRP software providers appeared |\n| **1980s** | **MRP II** (advanced manufacturing capabilities) |\n| **1990s** | **ERP** born — inter-functional integration (accounting, logistics, inventory) |\n| **2000s** | Extended add-ons (**SCM, CRM *(Customer Relationship Management)*, BI, Advanced Reporting**) |\n| **2010s** | Real-time processing + **Machine Learning & IoT** |\n| **2015s** | **Artificial Intelligence (AI)** mixed into ERP |\n| **2020s** | **Cloud ERP**, built-in intelligence, integrated security, mobile-friendly, modular |\n\n## 3. Core Modules & Oracle Cloud Process Flows\n- **Core ERP Modules**: Finance, Sales, Purchase, HRMS, CRM *(Customer Relationship Management)*, Inventory Management, Warehouse Management, e-Commerce.\n- **Key Module Groupings (MCQ Traps)**:\n  - **SCM (Supply Chain Management)**: Product Mgmt, Order Mgmt, **Inventory**, Manufacturing, Maintenance.\n  - **GRC (Governance, Risk & Compliance)**: **Financial Compliance**, Issue & Risk Manager, Access/Transaction/Configuration Controls.\n  - **EPM (Enterprise Performance Management)**: Reconciliation, Planning & Budgeting, Profitability Analysis.\n  - **HCM**: Global HR, Workforce Lifecycle, Recruitment, Payroll, Talent Mgmt, Compensation, Benefits.\n- **Oracle Cloud Financials — 4 Process Areas**:\n  1. **Order to Cash (O2C)**: Receivables, Cash Management\n  2. **Procure to Pay (P2P)**: Payables, Payments (+ Project Management)\n  3. **Projects to Close**: Project Costing, Project Billing\n  4. **Record to Report (R2R)**: Fixed Assets, General Ledger, Accounting Hub, Sub Ledger Accounting (SLA)\n- **Financials Data Flow**:\n  | Step | Source | ESS Job / Process | Destination |\n  | :--- | :--- | :--- | :--- |\n  | **1** | Subledgers (`AP, AR, PO, FA`) → `SLA` | **Create Accounting** | `GL Interface` |\n  | **2** | `GL Interface` | **Journal Import (JI)** | `GL Journals` |\n  | **3** | `GL Journals` | **Posting** | `GL_BALANCES` & `Essbase` |\n  | **4** | `GL_BALANCES` & `Essbase` | **Info Delivery** | `SmartView (Excel)`, `GAM Dashboard`, `Inquiry & Reporting`, `FR` |\n\n## 4. Implementation Approaches, Life Cycle & Challenges\n- **ERP Life Cycle**: `Initial Planning` -> `Planning` -> `Requirements` -> `Analysis & Design` -> `Implementation` -> `Test` -> `Deployment` -> `Evaluation`.\n- **Implementation Models Comparison**:\n  | Model | Quality Control & Testing | Risk Management | Feedback / Retrospection |\n  | :--- | :--- | :--- | :--- |\n  | **Waterfall** | At the **last phase** of project (`Analysis > Design > Code > Test`) | **No risk identification**; firefighting during testing | At the **end of project** |\n  | **Iterative (Hybrid)** | Early detection/fixing in each iteration + regression testing | Risk ID & mitigation in dev/test of each iteration | At end of each iteration |\n  | **Agile** | **Early detection & fixing in every sprint followed by stabilization** | Early ID & mitigation in **every sprint** | After every sprint (**retrospection meeting**) |\n  | **Spiral Model** *(Baseline Exam)* | Iterative cycles with prototyping | **Primary focus = Risk Management** | Evaluated each spiral loop |\n- **Top ERP Challenges**: Inadequate requirements (wrong package, **unnecessary customization**), Resistance to change, Lack of top management support / org readiness, Inadequate training, Unrealistic expectations (**underestimated cost & time**, **overestimated ROI**).\n\n## 5. Project Roles & Technical Consultant Deliverables\n- **Steering Committee**: Project Sponsor(s), Engagement Partner, Business Transformation Lead, Program/Project Managers.\n- **Client vs. Vendor Roles**:\n  - **Project Sponsor**: Key decision maker; approves budget, time, resources.\n  - **SMEs / Key Users**: Domain experts; define business requirements and validate data.\n  - **Change Management Team**: Handles stakeholder communication, eliminates fear/doubts, prepares users.\n- **Technical Consultant Deliverables Across Phases (4-Step Story)**:\n  | Phase | Mental Hook | What You Actually Do (With Full Forms) |\n  | :--- | :--- | :--- |\n  | **1. Design** | **Plan what to build** | • Identify **RICEW** (**R**eports, **I**nterfaces, **C**onversions, **E**xtensions, **W**orkflows) & track in **RICEW Tracker**<br>• Build **Technical POCs** *(Proof of Concepts)*<br>• Update **RTM** *(Requirement Traceability Matrix)* |\n  | **2. Configure / Build** | **Code it & move to TEST** | • Write **Technical Specs** from **FSD** *(Functional Specification Document)*<br>• **Dev Build** in DEV<br>• Run **Unit Testing & FUT** *(Functional Unit Testing)*<br>• Prepare **Migration Checklist** & **migrate custom objects to TEST** |\n  | **3. Test** | **Fix bugs** | • Fix defects found during **SIT** *(System Integration Testing)* & **UAT** *(User Acceptance Testing)* |\n  | **4. Deploy** | **Go live & babysit** | • **Migrate to Production**<br>• **Cutover Plan / Execution** *(go-live switchover)*<br>• **Hypercare** *(post go-live support)* |\n- **Phase Trap Cheatsheet**: Tech Spec from **FSD** → **Build** | **FUT** → **Build** | **SIT & UAT fixes** → **Test** | **Cutover & Hypercare** → **Deploy**.\n\n## 6. ERP Vendors (SAP, Oracle, Microsoft, Workday)\n- **SAP**: Founded in **1972** by **5 former IBM engineers**; **#1 Tier-I** ERP market leader (>30,000 relational tables; criticized for complexity for small/medium firms); offerings include **RISE with SAP** & **Business Technology Platform (BTP)**.\n- **Oracle**: **#2 Tier-I** ERP; originally the DB for SAP since late '70s; first ERP (**Oracle Financials**) released in **1989**; major ERP competitor post-**2004**.\n- **Microsoft Dynamics**: Focused on **Tier-II** clients; known for **great ease of use**.\n- **Workday**: Cloud-native ERP; products include **Workday Financial Mgmt**, **Workday HCM**, **Workday Adaptive Planning**, **Workday Peakon Employee Voice**, **Workday Strategic Sourcing**, and Professional Services Automation.\n\n## 7. PDF Knowledge Checks (Quick Self-Test)\n1. **When did basic MRP get introduced?** -> **1960s**\n2. **Which is NOT an advantage of ERP?** -> **Helps in creating walls and barriers within a company** *(ERP breaks down walls!)*\n3. **Inventory is part of which business process?** -> **Supply Chain Management (SCM)**\n4. **Which approach has early detection & fixing in each sprint followed by stabilization?** -> **Agile**\n5. **Five former _____ engineers founded SAP in 1972.** -> **IBM**\n6. **Financial Compliance is part of which Oracle Cloud offering?** -> **Governance, Risk, and Compliance (GRC)**\n",
     "examples": {}
+  },
+  {
+    "id": "frs_basics",
+    "title": "FRS Basics (5-Min Cheat Sheet)",
+    "folder": "frs_basics",
+    "track": "FRS",
+    "content": "# Financial Reporting Studio (FRS) — 5-Min Cheat Sheet\n\n## 1. FRS Overview, Functionality & Essbase Cube\n- **What Is FRS?**: **Financial Reporting Studio** *(now **Financial Reporting Web Studio**)* — Oracle Fusion Cloud tool for building **boardroom-ready, multi-dimensional financial statements** (Balance Sheet, Income Statement / P&L, Cash Flow).\n- **Key Functionality**:\n  - Connects directly to **GL Essbase Balances Cubes** (pre-aggregated OLAP balances — **no SQL required**, instant roll-ups/drill-downs).\n  - Supports **real-time GL balances** updated automatically when journals are **Posted**.\n  - Drag-and-drop **grids, formulas, charts, text boxes, images**, conditional formatting, and scheduled distribution (**Books & Batches**).\n- **What FRS Comprises**:\n  1. **Financial Reporting Workspace** *(Explorer / Repository)* — Run, view, organize folders, manage security, create **Books** & **Batches**, schedule jobs, and export/import reports.\n  2. **Financial Reporting Web Studio** *(Browser-based Designer)* — Create and edit report definitions (replaced the legacy Windows desktop FRS client).\n  3. **Financial Reporting Objects** — Reports, Grids, Text Boxes, Images, Charts, Snapshots, Books, Batches.\n- **Essbase Cube (Core Data Source)**:\n  - **Multidimensional OLAP cube** automatically created per **Chart of Accounts (COA)** in Oracle Fusion GL.\n  - Dimensions correspond to COA segments (**Entity, Account, Cost Center, Product, Intercompany**) + **Ledger, Currency, Accounting Period, Scenario (`Actual`/`Budget`), Balance Amount**.\n  - **Hierarchy Roll-ups**: Instant parent-level totals (e.g., Total Assets, Total Expenses) without writing complex SQL joins.\n- **FRS vs. OTBI vs. BI Publisher (Classic Exam Trap)**:\n  | Tool | Data Source | Best For |\n  | :--- | :--- | :--- |\n  | **FRS / Web Studio** | **GL Essbase Cubes** | Formatted **financial statements** (Balance Sheet, P&L, Cash Flow) |\n  | **OTBI** | **Subject Areas** (ADF VOs) | **Real-time ad-hoc operational analytics** & interactive dashboards |\n  | **BI Publisher (BIP)** | Raw **SQL Data Models** | **Pixel-perfect documents** (checks, invoices, POs), EFT eText, bursting |\n\n## 2. Workspace, Web Studio Components & User Point of View (POV)\n- **Financial Reporting Workspace** *(Tools → Reports and Analytics → Explore Repository / Workspace)*:\n  - Central portal to **browse/manage folders**, **set permissions**, **run reports (HTML/PDF/Excel)**, **bundle reports into Books**, **schedule Batches**, and **migrate (Import/Export)** objects.\n- **Financial Reporting Web Studio Components**:\n  - **Grid**: Core row/column matrix connected to a **Database Connection (Essbase Cube)** displaying balances, formulas, and member names.\n  - **Text Box**: Static or dynamic titles/footnotes (supports dynamic **text functions** like `<<GetHeading(...)>>`, `<<MemberAlias(...)>>`, `<<CurrDate()>>`).\n  - **Image**: Company logos or branding graphics.\n  - **Chart**: Visual bar/line/pie chart bound to data in a Grid.\n  - **Header / Footer**: Repeating page headers and footers (titles, page numbers, timestamps, POV selections).\n  - **Point of View (POV) Bar**: Global dimension selectors controlling what slice of data renders.\n- **User Point of View (POV)**:\n  - Dimensions **not** placed on Rows, Columns, or Pages live in the **POV** so users can pick a single slice dynamically (e.g., `Ledger`, `Accounting Period = Jun-26`, `Currency = USD`, `Scenario = Actual`).\n  - **Report / User POV** vs **Grid POV**:\n    - **User POV**: Allows end-users to change dimension values at runtime when viewing the report.\n    - **Grid POV**: Fixed or overridden specifically for one Grid inside a report (can lock a single Grid to a different Period/Scenario than another Grid).\n\n## 3. Row/Column Types, Formatting & Conditional Formatting\n- **4 Row & Column Types in FRS Grids (High-Yield MCQ)**:\n  | Type | Purpose |\n  | :--- | :--- |\n  | **Data** | Pulls live numeric balances from **Essbase Cube** members (e.g., `Actual` Revenue, `40000 - Sales`) |\n  | **Formula** | Computes math across other rows/columns (`Row[1] + Row[2]`, `Variance(Col[A], Col[B])`) |\n  | **Text** | Static labels, section headings, or blank spacer descriptions |\n  | **Separator** | Visual blank/line divider row or column for clean statement layout |\n- **Formatting in FR Web Studio**:\n  - **Appearance**: Font, color, cell shading, borders (e.g., single underline for subtotals, double underline for Grand Totals), alignment.\n  - **Number Formatting**: Currency symbols, decimal places, negative format `(123)`, **Scaling** (divide by `1,000` for Thousands / `1,000,000` for Millions).\n  - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns to keep statements compact.\n  - **Auto-Calculations & Sorting**: Insert automatic rollups/totals and sort members inside grids.\n- **Conditional Formatting**:\n  - Dynamically changes **font color, background shading, borders, or text replacement** when a cell meets a rule (e.g., if `Variance < 0` → highlight red; if `#MISSING` → display `\"N/A\"` or `0`).\n\n## 4. Functions in FR Web Studio (Math & Text Functions)\n- **Math / Numeric Functions** *(used in **Formula** rows/columns)*:\n  - `Sum`, `Average`, `Count`, `Min`, `Max`, `Abs`, `Round`, `Rank`, `Top`, `Bottom`, `PercentOfTotal` (`PctOfTotal`)\n  - **Financial Variance**: `Variance(A, B)` *(raw difference)* and **`VariancePercent(A, B)`** *(% change)*\n  - *Row/Column Syntax*: `Row[1]`, `Col[A]`, `Sum([1:5])`, `Col[A] - Col[B]`\n- **Text / Dynamic Functions** *(used in **Text Boxes, Headers/Footers, Custom Headings** — wrapped in `<< ... >>`)*:\n  - `<<MemberAlias(...)>>` — Displays member **Alias / Description** (e.g., `Cash and Equivalents`).\n  - `<<MemberName(...)>>` — Displays raw member **Code / Name** (e.g., `10100`).\n  - `<<POVAlias(...)>>` / `<<POVDescription(...)>>` — Prints the active **POV** value (e.g., `Jun-26`, `US Primary Ledger`).\n  - `<<CellText(...)>>` — Displays account/cell annotations or comments.\n  - `<<GetHeading(...)>>`, `<<CurrDate()>>` / `<<Date()>>`, `<<Page()>>` / `<<PageNumber()>>`, `<<PageCount()>>`.\n\n## 5. Migrating & Scheduling FR Web Studio Reports\n- **Migrating Reports (DEV → TEST → PROD)**:\n  - **Workspace Export / Import**: Export individual reports, folders, or objects from **Explore Repository / Workspace** into portable **`.des`** *(Report Designer definition)* files (or zip/archive via **Workspace Export / Import**), then import into the target pod.\n  - **Folder Best Practice**: Store custom reports under `/Shared Folders/Custom/` (never modify seeded reports directly — upgrades overwrite them).\n  - *Alternative*: **Migration / LCM** *(Lifecycle Management)* for bulk moving FR folders, permissions, and database connections across environments.\n- **Scheduling FR Web Studio Reports (Books, Batches & Scheduler)**:\n  - **Book**: Bundles multiple reports (and/or snapshots) into one single **PDF** deliverable with a Table of Contents.\n  - **Batch**: Groups one or more **Reports / Books** together to run automatically in sequence with defined **POV values** and output format (**PDF, HTML, Excel**).\n  - **Batch Scheduler** *(Workspace → Tools / Schedule)*: Schedules a Batch to run **once or recurring** (daily, monthly close, quarterly) and saves **Snapshots** in the Repository or **emails** results automatically.\n",
+    "examples": {}
   }
 ];
 window.STAGE_GATE_PRACTICALS = [
@@ -9802,5 +9810,187 @@ window.STAGE_GATE_OTBI_MCQS = [
     ],
     "answer": 2,
     "explanation": "Calculated Measures create arithmetic expressions across numeric Fact/Measure columns, whereas New Group and Calculated Item operate on Dimension members."
+  }
+];
+window.STAGE_GATE_FRS_MCQS = [
+  {
+    "id": 1,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "Which data source powers Oracle Fusion Financial Reporting Web Studio (FRS) reports?",
+    "code": "",
+    "options": [
+      "GL Essbase Balances Cubes",
+      "ADF View Objects (PVOs)",
+      "BI Publisher SQL Data Models",
+      "Raw AP/AR transactional tables"
+    ],
+    "answer": 0,
+    "explanation": "FRS connects directly to multidimensional GL Essbase Balances Cubes, which store pre-aggregated GL balances updated automatically when journals are posted."
+  },
+  {
+    "id": 2,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "In Oracle Fusion Cloud, which tool is best suited for formatted Balance Sheets, Income Statements (P&L), and Cash Flow statements?",
+    "code": "",
+    "options": [
+      "OTBI Subject Area Analysis",
+      "Financial Reporting Web Studio (FRS)",
+      "BI Publisher eText Template",
+      "BI Composer Guided Wizard"
+    ],
+    "answer": 1,
+    "explanation": "FRS / Financial Reporting Web Studio is built specifically for multidimensional, boardroom-ready financial statements from Essbase cubes."
+  },
+  {
+    "id": 3,
+    "topic": "FRS Basics",
+    "conceptId": "2.1",
+    "question": "What is the role of the Financial Reporting Workspace compared to Financial Reporting Web Studio?",
+    "code": "",
+    "options": [
+      "Workspace edits Grid formulas; Web Studio manages folder security",
+      "Workspace creates Essbase cubes; Web Studio posts GL journals",
+      "Workspace organizes, runs, schedules, and exports reports; Web Studio designs report layouts",
+      "Workspace builds SQL Data Models; Web Studio generates EFT flat files"
+    ],
+    "answer": 2,
+    "explanation": "Workspace is the portal/repository for browsing folders, running reports, creating Books/Batches, scheduling, and migrating; Web Studio is the browser-based report designer."
+  },
+  {
+    "id": 4,
+    "topic": "FRS Basics",
+    "conceptId": "2.1",
+    "question": "Inside Financial Reporting Web Studio, what is the difference between User POV and Grid POV?",
+    "code": "",
+    "options": [
+      "User POV works only in PDF exports; Grid POV works only in HTML",
+      "User POV stores SQL parameters; Grid POV controls font styles",
+      "User POV is read-only for consumers; Grid POV allows deleting Essbase members",
+      "User POV lets consumers switch dimension values at runtime; Grid POV can lock a specific Grid to its own slice"
+    ],
+    "answer": 3,
+    "explanation": "User POV gives end-users runtime dimension selectors (e.g., Period, Ledger), whereas Grid POV applies to a specific Grid and can override or lock a slice independently."
+  },
+  {
+    "id": 5,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "Which are the four Row and Column types available inside an FRS Web Studio Grid?",
+    "code": "",
+    "options": [
+      "Data, Formula, Text, Separator",
+      "Fact, Attribute, Hierarchy, Prompt",
+      "Static, Dynamic, Lexical, Bind",
+      "Measure, Group, Calculated Item, Total"
+    ],
+    "answer": 0,
+    "explanation": "FRS Grid rows and columns use four types: Data (Essbase balances), Formula (math calculations), Text (labels/headings), and Separator (blank/line dividers)."
+  },
+  {
+    "id": 6,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "Which FRS formatting setting hides empty rows that have no balance data (#MISSING) in a financial statement?",
+    "code": "",
+    "options": [
+      "Conditional Format -> Bold",
+      "Suppress Missing (#MISSING)",
+      "Scaling -> Thousands",
+      "Protect Filter"
+    ],
+    "answer": 1,
+    "explanation": "Suppress Missing (#MISSING) and Suppress Zero hide empty or zero-balance rows/columns so financial statements remain clean and compact."
+  },
+  {
+    "id": 7,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "You want negative variance cells to automatically appear in red and #MISSING cells to display as 'N/A'. Which FRS feature handles this?",
+    "code": "",
+    "options": [
+      "Row Type = Separator",
+      "Grid Point of View",
+      "Conditional Formatting",
+      "Batch Scheduler"
+    ],
+    "answer": 2,
+    "explanation": "Conditional Formatting dynamically changes font color, shading, borders, or replacement text when cell values satisfy a defined condition."
+  },
+  {
+    "id": 8,
+    "topic": "FRS Basics",
+    "conceptId": "4.1",
+    "question": "Which FR Web Studio math function calculates the percentage change between Actual and Budget columns?",
+    "code": "",
+    "options": [
+      "Variance(A, B)",
+      "PctOfTotal(A)",
+      "Average(A, B)",
+      "VariancePercent(A, B)"
+    ],
+    "answer": 3,
+    "explanation": "Variance(A, B) returns the raw numerical difference, while VariancePercent(A, B) calculates the percentage change between two values."
+  },
+  {
+    "id": 9,
+    "topic": "FRS Basics",
+    "conceptId": "4.1",
+    "question": "Inside an FRS Text Box or Header, which syntax prints the human-readable description/alias of a member rather than its raw account code?",
+    "code": "",
+    "options": [
+      "<<MemberAlias(...)>>",
+      "<<MemberName(...)>>",
+      "<<CurrDate()>>",
+      "<<PageCount()>>"
+    ],
+    "answer": 0,
+    "explanation": "<<MemberAlias(...)>> prints the descriptive alias (e.g., Cash and Equivalents), whereas <<MemberName(...)>> prints the raw member code (e.g., 10100)."
+  },
+  {
+    "id": 10,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "What file extension is typically produced when exporting an individual FR Web Studio report definition from Workspace for migration?",
+    "code": "",
+    "options": [
+      ".catalog",
+      ".des",
+      ".xdmz",
+      ".rtf"
+    ],
+    "answer": 1,
+    "explanation": "Individual FR report definitions are exported/imported as .des files via Workspace (or bulk-migrated using LCM / Archive)."
+  },
+  {
+    "id": 11,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "In Financial Reporting Workspace, what is the purpose of a Book?",
+    "code": "",
+    "options": [
+      "Replaces GL Essbase cubes with flat CSV tables",
+      "Writes PL/SQL formulas inside report headers",
+      "Bundles multiple reports into one PDF deliverable with a Table of Contents",
+      "Overrides Data Security roles during scheduling"
+    ],
+    "answer": 2,
+    "explanation": "A Book compiles multiple FR reports (and/or snapshots) into a single structured PDF package with a Table of Contents."
+  },
+  {
+    "id": 12,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "Which Workspace feature runs one or more Reports or Books in the background on a recurring schedule (e.g., monthly close) and saves snapshots or emails output?",
+    "code": "",
+    "options": [
+      "User Point of View",
+      "Member Selector",
+      "Grid Formatting",
+      "Batch & Batch Scheduler"
+    ],
+    "answer": 3,
+    "explanation": "Batches group Reports/Books with fixed POV values and output formats, and the Batch Scheduler executes them on a one-time or recurring schedule."
   }
 ];

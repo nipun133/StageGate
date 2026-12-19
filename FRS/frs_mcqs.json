@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "Which data source powers Oracle Fusion Financial Reporting Web Studio (FRS) reports?",
+    "code": "",
+    "options": [
+      "GL Essbase Balances Cubes",
+      "ADF View Objects (PVOs)",
+      "BI Publisher SQL Data Models",
+      "Raw AP/AR transactional tables"
+    ],
+    "answer": 0,
+    "explanation": "FRS connects directly to multidimensional GL Essbase Balances Cubes, which store pre-aggregated GL balances updated automatically when journals are posted."
+  },
+  {
+    "id": 2,
+    "topic": "FRS Basics",
+    "conceptId": "1.1",
+    "question": "In Oracle Fusion Cloud, which tool is best suited for formatted Balance Sheets, Income Statements (P&L), and Cash Flow statements?",
+    "code": "",
+    "options": [
+      "OTBI Subject Area Analysis",
+      "Financial Reporting Web Studio (FRS)",
+      "BI Publisher eText Template",
+      "BI Composer Guided Wizard"
+    ],
+    "answer": 1,
+    "explanation": "FRS / Financial Reporting Web Studio is built specifically for multidimensional, boardroom-ready financial statements from Essbase cubes."
+  },
+  {
+    "id": 3,
+    "topic": "FRS Basics",
+    "conceptId": "2.1",
+    "question": "What is the role of the Financial Reporting Workspace compared to Financial Reporting Web Studio?",
+    "code": "",
+    "options": [
+      "Workspace edits Grid formulas; Web Studio manages folder security",
+      "Workspace creates Essbase cubes; Web Studio posts GL journals",
+      "Workspace organizes, runs, schedules, and exports reports; Web Studio designs report layouts",
+      "Workspace builds SQL Data Models; Web Studio generates EFT flat files"
+    ],
+    "answer": 2,
+    "explanation": "Workspace is the portal/repository for browsing folders, running reports, creating Books/Batches, scheduling, and migrating; Web Studio is the browser-based report designer."
+  },
+  {
+    "id": 4,
+    "topic": "FRS Basics",
+    "conceptId": "2.1",
+    "question": "Inside Financial Reporting Web Studio, what is the difference between User POV and Grid POV?",
+    "code": "",
+    "options": [
+      "User POV works only in PDF exports; Grid POV works only in HTML",
+      "User POV stores SQL parameters; Grid POV controls font styles",
+      "User POV is read-only for consumers; Grid POV allows deleting Essbase members",
+      "User POV lets consumers switch dimension values at runtime; Grid POV can lock a specific Grid to its own slice"
+    ],
+    "answer": 3,
+    "explanation": "User POV gives end-users runtime dimension selectors (e.g., Period, Ledger), whereas Grid POV applies to a specific Grid and can override or lock a slice independently."
+  },
+  {
+    "id": 5,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "Which are the four Row and Column types available inside an FRS Web Studio Grid?",
+    "code": "",
+    "options": [
+      "Data, Formula, Text, Separator",
+      "Fact, Attribute, Hierarchy, Prompt",
+      "Static, Dynamic, Lexical, Bind",
+      "Measure, Group, Calculated Item, Total"
+    ],
+    "answer": 0,
+    "explanation": "FRS Grid rows and columns use four types: Data (Essbase balances), Formula (math calculations), Text (labels/headings), and Separator (blank/line dividers)."
+  },
+  {
+    "id": 6,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "Which FRS formatting setting hides empty rows that have no balance data (#MISSING) in a financial statement?",
+    "code": "",
+    "options": [
+      "Conditional Format -> Bold",
+      "Suppress Missing (#MISSING)",
+      "Scaling -> Thousands",
+      "Protect Filter"
+    ],
+    "answer": 1,
+    "explanation": "Suppress Missing (#MISSING) and Suppress Zero hide empty or zero-balance rows/columns so financial statements remain clean and compact."
+  },
+  {
+    "id": 7,
+    "topic": "FRS Basics",
+    "conceptId": "3.1",
+    "question": "You want negative variance cells to automatically appear in red and #MISSING cells to display as 'N/A'. Which FRS feature handles this?",
+    "code": "",
+    "options": [
+      "Row Type = Separator",
+      "Grid Point of View",
+      "Conditional Formatting",
+      "Batch Scheduler"
+    ],
+    "answer": 2,
+    "explanation": "Conditional Formatting dynamically changes font color, shading, borders, or replacement text when cell values satisfy a defined condition."
+  },
+  {
+    "id": 8,
+    "topic": "FRS Basics",
+    "conceptId": "4.1",
+    "question": "Which FR Web Studio math function calculates the percentage change between Actual and Budget columns?",
+    "code": "",
+    "options": [
+      "Variance(A, B)",
+      "PctOfTotal(A)",
+      "Average(A, B)",
+      "VariancePercent(A, B)"
+    ],
+    "answer": 3,
+    "explanation": "Variance(A, B) returns the raw numerical difference, while VariancePercent(A, B) calculates the percentage change between two values."
+  },
+  {
+    "id": 9,
+    "topic": "FRS Basics",
+    "conceptId": "4.1",
+    "question": "Inside an FRS Text Box or Header, which syntax prints the human-readable description/alias of a member rather than its raw account code?",
+    "code": "",
+    "options": [
+      "<<MemberAlias(...)>>",
+      "<<MemberName(...)>>",
+      "<<CurrDate()>>",
+      "<<PageCount()>>"
+    ],
+    "answer": 0,
+    "explanation": "<<MemberAlias(...)>> prints the descriptive alias (e.g., Cash and Equivalents), whereas <<MemberName(...)>> prints the raw member code (e.g., 10100)."
+  },
+  {
+    "id": 10,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "What file extension is typically produced when exporting an individual FR Web Studio report definition from Workspace for migration?",
+    "code": "",
+    "options": [
+      ".catalog",
+      ".des",
+      ".xdmz",
+      ".rtf"
+    ],
+    "answer": 1,
+    "explanation": "Individual FR report definitions are exported/imported as .des files via Workspace (or bulk-migrated using LCM / Archive)."
+  },
+  {
+    "id": 11,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "In Financial Reporting Workspace, what is the purpose of a Book?",
+    "code": "",
+    "options": [
+      "Replaces GL Essbase cubes with flat CSV tables",
+      "Writes PL/SQL formulas inside report headers",
+      "Bundles multiple reports into one PDF deliverable with a Table of Contents",
+      "Overrides Data Security roles during scheduling"
+    ],
+    "answer": 2,
+    "explanation": "A Book compiles multiple FR reports (and/or snapshots) into a single structured PDF package with a Table of Contents."
+  },
+  {
+    "id": 12,
+    "topic": "FRS Basics",
+    "conceptId": "5.1",
+    "question": "Which Workspace feature runs one or more Reports or Books in the background on a recurring schedule (e.g., monthly close) and saves snapshots or emails output?",
+    "code": "",
+    "options": [
+      "User Point of View",
+      "Member Selector",
+      "Grid Formatting",
+      "Batch & Batch Scheduler"
+    ],
+    "answer": 3,
+    "explanation": "Batches group Reports/Books with fixed POV values and output formats, and the Batch Scheduler executes them on a one-time or recurring schedule."
+  }
+]

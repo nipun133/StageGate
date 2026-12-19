@@ -133,6 +133,18 @@ if (fs.existsSync(erpNotePath)) {
   });
 }
 
+const frsNotePath = path.join(__dirname, 'FRS', 'frs_basics', 'NOTES.md');
+if (fs.existsSync(frsNotePath)) {
+  topicsData.push({
+    id: 'frs_basics',
+    title: 'FRS Basics (5-Min Cheat Sheet)',
+    folder: 'frs_basics',
+    track: 'FRS',
+    content: fs.readFileSync(frsNotePath, 'utf8'),
+    examples: {}
+  });
+}
+
 const publicDir = path.join(__dirname, 'public');
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
@@ -174,10 +186,16 @@ if (fs.existsSync(otbiMcqsPath)) {
   otbiMcqsData = JSON.parse(fs.readFileSync(otbiMcqsPath, 'utf8'));
 }
 
+const frsMcqsPath = path.join(__dirname, 'FRS', 'frs_mcqs.json');
+let frsMcqsData = [];
+if (fs.existsSync(frsMcqsPath)) {
+  frsMcqsData = JSON.parse(fs.readFileSync(frsMcqsPath, 'utf8'));
+}
+
 const buildTimestamp = Date.now();
 
 const dataJsPath = path.join(publicDir, 'topics-data.js');
-const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};\nwindow.STAGE_GATE_OTBI_MCQS = ${JSON.stringify(otbiMcqsData, null, 2)};`;
+const jsContent = `window.STAGE_GATE_DATA = ${JSON.stringify(topicsData, null, 2)};\nwindow.STAGE_GATE_PRACTICALS = ${JSON.stringify(practicalsData, null, 2)};\nwindow.STAGE_GATE_BIP_MCQS = ${JSON.stringify(bipMcqsData, null, 2)};\nwindow.STAGE_GATE_SQL_MCQS = ${JSON.stringify(sqlMcqsData, null, 2)};\nwindow.STAGE_GATE_PLSQL_MCQS = ${JSON.stringify(plsqlMcqsData, null, 2)};\nwindow.STAGE_GATE_ERP_MCQS = ${JSON.stringify(erpMcqsData, null, 2)};\nwindow.STAGE_GATE_OTBI_MCQS = ${JSON.stringify(otbiMcqsData, null, 2)};\nwindow.STAGE_GATE_FRS_MCQS = ${JSON.stringify(frsMcqsData, null, 2)};`;
 fs.writeFileSync(dataJsPath, jsContent, 'utf8');
 
 const indexPath = path.join(publicDir, 'index.html');
