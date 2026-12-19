@@ -43,6 +43,8 @@
     4. **Attribute dimensions** dragged to the POV area in the **Dimension Layout** dialog box.
   - **User POV vs Grid POV**: User POV lets end-users switch values at runtime; Grid POV can lock a single Grid independently.
 
+![Oracle FR Web Studio Layout: Header, Body, Grid1, Footer, POV Bar and Formula Bar](/images/frs/real/formula_example.jpg)
+
 ## 3. Row/Column Types, Formatting & Conditional Formatting
 - **3 Core Row & Column Types in FRS Grids (High-Yield MCQ)**:
   | Type | Purpose |
@@ -54,9 +56,17 @@
 - **Formatting in FR Web Studio (`Format Cells` — 6 Tabs)**:
   - **`Number`** (prefix/suffix, negative symbols `(123)` / red, decimal places, thousands separator, scaling), **`Alignment`**, **`Font`** (style, size, family), **`Borders & Shading`**, **`Replace`** *(replace a value based on requirement)*, and **`Inherit Formatting`** *(inherit existing formatting options)*.
   - **Suppression**: **Suppress Missing** (`#MISSING`), **Suppress Zero** (`0`), or **Suppress No Data** rows/columns.
+
+![Oracle FR Web Studio Format Cells — Font Tab](/images/frs/real/cf6.jpg)
+
+![Oracle FR Web Studio Format Cells — Borders & Shading Tab](/images/frs/real/cf5.jpg)
 - **Conditional Formatting**:
   - Dynamically changes formatting when a condition is met (**`Allow Not`**, **`Allow Parentheses`**, `Format Cells`).
   - **CRITICAL Rule**: **Conditional formatting takes precedence over ALL formatting defined by the user!**
+
+![Oracle FR Web Studio Conditional Format — Condition Dropdown](/images/frs/real/cf1.jpg)
+
+![Oracle FR Web Studio Conditional Format — Multi-Condition & Allow Parentheses](/images/frs/real/cf4.jpg)
 
 ![FRS Web Studio Grid — POV, Row/Column Types and Dynamic Text](/images/frs/frs_grid_row_col_types.svg)
 
