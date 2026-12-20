@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stage-gate-offline-v1797692676380';
+const CACHE_NAME = 'stage-gate-offline-v1797738878543';
 
 const PRECACHE_URLS = [
   '/',
@@ -33,44 +33,22 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-async function networkWithTimeoutFallback(request, timeoutMs = 2500) {
+async function staleWhileRevalidate(request, event) {
   const cache = await caches.open(CACHE_NAME);
   const cached = await cache.match(request, { ignoreSearch: true });
 
-  const fetchPromise = fetch(request).then((networkRes) => {
+  const networkPromise = fetch(request).then((networkRes) => {
     if (networkRes && networkRes.ok) {
       cache.put(request, networkRes.clone());
     }
     return networkRes;
-  });
+  }).catch(() => cached);
 
-  if (!cached) {
-    return fetchPromise;
+  if (cached) {
+    event.waitUntil(networkPromise);
+    return cached;
   }
-
-  return new Promise((resolve) => {
-    let settled = false;
-    const timer = setTimeout(() => {
-      if (!settled) {
-        settled = true;
-        resolve(cached);
-      }
-    }, timeoutMs);
-
-    fetchPromise.then((res) => {
-      if (!settled) {
-        settled = true;
-        clearTimeout(timer);
-        resolve(res);
-      }
-    }).catch(() => {
-      if (!settled) {
-        settled = true;
-        clearTimeout(timer);
-        resolve(cached);
-      }
-    });
-  });
+  return networkPromise;
 }
 
 self.addEventListener('fetch', (event) => {
@@ -82,7 +60,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(
-      networkWithTimeoutFallback(new Request('/index.html'), 2500)
+      staleWhileRevalidate(new Request('/index.html'), event)
         .catch(() => caches.match('/index.html', { ignoreSearch: true }))
     );
     return;
@@ -104,5 +82,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(networkWithTimeoutFallback(req, 2500));
+  event.respondWith(staleWhileRevalidate(req, event));
 });
