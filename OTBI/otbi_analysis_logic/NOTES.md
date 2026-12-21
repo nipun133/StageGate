@@ -17,10 +17,10 @@
 
 ![Edit Column Formula Dialog with Functions, Filter, Column and Variable Buttons](/images/otbi/real/analysis29.gif)
   - **Bins Tab**: No-code UI inside Edit Formula to bucket values into ranges/labels (e.g., Salary `< 5000 -> 'Low'`, `>= 5000 -> 'High'`)—generates a `CASE WHEN` expression behind the scenes!
-  - **Aggregation Rule (Default vs Explicit — inside `Edit Formula` below the formula box, or Pivot Measure Gear)**:
-    - **`Default`**: Uses the RPD's built-in rule on that Measure (usually `Sum` or `Count`).
-    - **Custom (`Avg`, `Min`, `Max`, `Count Distinct`, `Report-Based Total`)**: Overrides how OTBI rolls up totals/subtotals without rewriting SQL.
-    - **Why `Report-Based Total` matters (Non-Additive Ratios)**: For `Margin % = Profit / Revenue`, if IT is `50%` (`$50/$100`) and HR is `10%` (`$10/$100`), `Sum` wrongly totals `60%`. **`Report-Based Total`** forces BI Server to re-evaluate the ratio at the total level (`$60 / $200 = 30%`).
+  - **Aggregation Rule (`Edit Formula` → `Aggregation Rule (Totals Row)` dropdown, or Pivot Measure Gear)**:
+    - **`Default (Sum)` / `Server Determined`**: Uses the RPD's built-in rule on that Measure (usually `Sum` or `Count`).
+    - **Explicit options**: **`Sum`**, **`Average`** *(not `Avg`)*, **`Min`**, **`Max`**, **`Count`**, **`Count Distinct`**, **`Server Complex Aggregate`**, **`None`** — overrides how OTBI rolls up totals/subtotals without rewriting SQL.
+    - **`Report-Based Total (when applicable)`**: **NOT** in the regular base-measure `Aggregation Rule` dropdown — it's a **separate toggle** in the **Totals Row (`Σ`)** / applicable calculated-measure settings! For `Margin % = Profit / Revenue` (`IT = 50%` = `$50/$100`, `HR = 10%` = `$10/$100`), `Sum` wrongly totals `60%`; **`Report-Based Total`** re-evaluates the ratio at the total level (`$60 / $200 = 30%`) using the rows rendered in the report.
 - **Column Properties (Gear -> Column Properties — 6 Key Tabs)**:
 
 ![Criteria Column Gear Menu Highlighting Column Properties](/images/otbi/real/analysis17.gif)
