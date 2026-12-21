@@ -89,3 +89,16 @@
 | Compare clean small-multiple mini-charts per dimension pair | **Trellis Chart (Simple / Advanced)** |
 | Find correlation/outliers between 2–3 numeric measures | **Scatter Chart** |
 | Track sequential stage conversion / pipeline drop-off | **Funnel Chart** |
+
+## 7. How Many Measures Each View Takes (Layout Drop Zones)
+| View / Chart | Measure Count | Layout Slot(s) |
+| :--- | :---: | :--- |
+| **Performance Tile / Gauge** | **1** | Single KPI / current value vs. target |
+| **Pie Chart** | **1** *(per pie)* | `Slice Size` (% share of whole) |
+| **Scatter Chart** *(2D)* | **2** | `X-Axis` + `Y-Axis` |
+| **Bubble Chart** *(3D)* | **3** | `X-Axis` + `Y-Axis` + `Bubble Size` |
+| **Tree Map** | **2** | `Size By` + `Color By` |
+| **Funnel Chart** | **1–2** | `Actual` (+ optional `Target`) |
+| **Line-Bar Combo** | **2+** | Dual Y-axes (e.g., Bars = Revenue, Line = Margin %) |
+| **Bar / Line / Area / Trellis** | **1+ (Many)** | Multiple stacked/grouped series or mini-charts |
+| **Table / Pivot Table** | **Any (0+ / Many)** | Flat columns or Matrix cells (`Measure Labels`) |
