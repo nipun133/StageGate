@@ -1679,7 +1679,7 @@
   </script>
 
   <!-- Load Data and App Script with Cache-Buster -->
-  <script src="topics-data.js?v=1798003180356"></script>
+  <script src="topics-data.js?v=1798004437041"></script>
   <script>
     let currentTopicIndex = 0;
     window.activeTrack = 'SQL';
@@ -4404,14 +4404,15 @@
 
     window.activeRevisionView = 'SQL';
     window.loadRevisionSheet = function(track, shouldScroll = true, targetCardId = null, fallbackScrollY = null) {
-      if (track === 'SQL' || track === 'PLSQL' || track === 'BIP') {
+      if (['SQL', 'PLSQL', 'BIP', 'OTBI', 'OIC', 'FRS', 'SMARTVIEW'].includes(track)) {
         window.activeRevisionView = track;
       }
       window.loadHardRevision(shouldScroll, targetCardId, fallbackScrollY);
     };
 
     window.loadHardRevision = function(shouldScroll = true, targetCardId = null, fallbackScrollY = null) {
-      const revTrack = (window.activeRevisionView === 'OTBI') ? 'OTBI' : ((window.activeRevisionView === 'BIP') ? 'BIP' : ((window.activeRevisionView === 'PLSQL') ? 'PLSQL' : 'SQL'));
+      const validRevTracks = ['SQL', 'PLSQL', 'BIP', 'OTBI', 'OIC', 'FRS', 'SMARTVIEW'];
+      const revTrack = validRevTracks.includes(window.activeRevisionView) ? window.activeRevisionView : 'SQL';
       window.activeRevisionView = revTrack;
       window.isHardRevisionActive = true;
       window.isPracticalsActive = false;
@@ -4512,7 +4513,10 @@
         filteredRevTopics.forEach(t => {
           const isPl = t.track === 'PLSQL';
           const isBp = t.track === 'BIP';
-          const dotColor = isBp ? 'bg-violet-400' : (isPl ? 'bg-sky-400' : 'bg-emerald-400');
+          const isOt = t.track === 'OTBI';
+          const isOi = t.track === 'OIC';
+          const isTeal = t.track === 'FRS' || t.track === 'SMARTVIEW';
+          const dotColor = isTeal ? 'bg-teal-400' : (isOi ? 'bg-amber-400' : (isOt ? 'bg-rose-400' : (isBp ? 'bg-violet-400' : (isPl ? 'bg-sky-400' : 'bg-emerald-400'))));
           html += `
             <div class="topic-card bg-zinc-950/70 border border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
               <div class="px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between gap-3">
